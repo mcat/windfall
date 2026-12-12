@@ -4,12 +4,13 @@ windfall turns a plain-language request into a zsh command with Apple's on-devic
 
 ## Supported versions
 
-windfall has no releases yet: no tags and no published binaries. Fixes land on `main`, and you get them by pulling `main` and running `make install` again.
+Releases are tagged on GitHub, starting with v0.1.0. Each one has a built binary, which `brew install mcat/tap/windfall` installs. Fixes land on `main` and go out in the next release. To get a fix, run `brew upgrade windfall`, or pull `main` and run `make install` again.
 
 | Version | Supported |
 |---|---|
+| the latest release | yes |
 | `main` | yes |
-| any other branch or older commit | no |
+| older releases, other branches and older commits | no |
 
 `windfall --version` prints 0.1.0 (`Sources/WindfallCLI/Usage.swift`).
 
@@ -20,7 +21,7 @@ Report it privately through GitHub: <https://github.com/mcat/windfall/security/a
 Please include:
 
 - the output of `windfall --version` and of `sw_vers`;
-- the commit you built from, and whether you installed with `make install`;
+- how you installed windfall: with Homebrew, or with `make install` and from which commit;
 - whether the zsh integration (`eval "$(windfall init zsh)"`), `windfall shell` and the outcome log are on;
 - whether a remote endpoint is configured, and its `escalate` value;
 - the path you used: `windfall "request"`, `wf`, Ctrl-G or `wf ?`;
