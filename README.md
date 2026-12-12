@@ -36,11 +36,23 @@ This is version 0.1.0.
 ## Requirements
 
 - macOS 27 on a Mac that supports Apple Intelligence, with Apple Intelligence turned on and its model downloaded. `windfall doctor` says which of these is missing.
-- Xcode 27 to build. windfall is built and tested with Xcode 27.2 and Swift 6.4.2.
+- Homebrew for the `brew` install, on an Apple silicon Mac.
+- Xcode 27 to build from source. windfall is built and tested with Xcode 27.2 and Swift 6.4.2.
 - zsh for `wf`, Ctrl-G and windfall shell. `windfall "request"` works from any shell.
-- A network connection for the first build. Swift Package Manager fetches `apple/coreai-models` and its dependencies, about 230 MB under `.build`, although the `windfall` binary does not link them.
+- A network connection for the first build from source. Swift Package Manager fetches `apple/coreai-models` and its dependencies, about 230 MB under `.build`, although the `windfall` binary does not link them.
 
 ## Install
+
+With Homebrew:
+
+```sh
+brew install mcat/tap/windfall
+windfall doctor
+```
+
+This downloads a built binary and its recipe library, so it needs no Xcode and takes a few seconds. `brew upgrade windfall` gets a newer release.
+
+### From source
 
 ```sh
 git clone https://github.com/mcat/windfall.git
@@ -57,6 +69,8 @@ windfall doctor
 
 Make sure `~/.local/bin` is on your PATH. `make install PREFIX=/some/where` installs to `/some/where/bin` instead. windfall looks for the recipe library next to the binary, and also in `<prefix>/share/windfall` when the binary is in `<prefix>/bin`. A symlink to the binary works, because windfall follows it to the real file. If windfall finds no recipe library, it warns and works without examples.
 
+### Check the install
+
 `windfall doctor` checks the model, the recipes, your config and any remote endpoint. It exits 0 when the on-device model is ready and 1 when it is not:
 
 ```
@@ -69,7 +83,9 @@ remote   not configured
 fm       licence not agreed. Run "sudo fm license" once, then "fm serve --port 1976".
 ```
 
-To remove windfall, run `make uninstall` with the same `PREFIX`, delete the windfall lines from `~/.zshrc`, and delete `~/.windfall`.
+The `recipes` line names the folder windfall found, which is under Homebrew's folder after a `brew` install.
+
+To remove windfall, run `brew uninstall windfall`, or `make uninstall` with the same `PREFIX` after an install from source. Then delete the windfall lines from `~/.zshrc`, and delete `~/.windfall`.
 
 ## Zsh setup
 
@@ -252,7 +268,7 @@ windfall keeps these files in `~/.windfall`, or in the folder that `export WINDF
 - On a remote call windfall sends the request with its context, after redaction: the current folder path, up to 20 file names, the git branch and whether it has uncommitted changes, the last command and its status, piped input, the retrieved examples (personal history included) and, for questions, the captured output.
 - Captured output and piped input can hold text written to mislead the model. The risk classifier and your approval still decide what runs.
 
-`wf forget` deletes captured output only, and `windfall outcomes forget` the outcome log only, not a drafts file you exported. To remove everything, run `make uninstall`, delete the windfall lines from `~/.zshrc`, delete `~/.windfall`, and delete any drafts file you exported with `windfall outcomes export`.
+`wf forget` deletes captured output only, and `windfall outcomes forget` the outcome log only, not a drafts file you exported. To remove everything, run `brew uninstall windfall` or `make uninstall`, delete the windfall lines from `~/.zshrc`, delete `~/.windfall`, and delete any drafts file you exported with `windfall outcomes export`.
 
 ## Config and remote endpoints
 
@@ -298,7 +314,7 @@ Run `windfall doctor` first. `wf -v request` shows the retrieved examples and ev
 | `Apple Intelligence is off. Turn it on in System Settings > Apple Intelligence & Siri.` | turn it on, then wait for the model to download |
 | `The on-device model is still downloading or getting ready. Try again in a few minutes.` | wait, then run `windfall doctor` again |
 | `This Mac does not support Apple Intelligence.` | windfall needs a Mac that supports Apple Intelligence |
-| `windfall: no recipe library found, so commands get no examples. ...` | keep `windfall_WindfallRecall.bundle` next to the binary: run `make install` again, or export `WINDFALL_RECIPES_DIR` |
+| `windfall: no recipe library found, so commands get no examples. ...` | keep `windfall_WindfallRecall.bundle` next to the binary: run `brew reinstall windfall` or `make install` again, or export `WINDFALL_RECIPES_DIR` |
 | `windfall: ignoring /Users/you/.windfall/config.json: ...` | fix the JSON; until then windfall runs on-device only |
 | `on-device did not answer within 30 s` | the model stalled, often on a busy Mac; try again |
 | `The request and its context are too long for the on-device model. Try a shorter request.` | shorten the request or the piped input |

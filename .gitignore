@@ -6,6 +6,7 @@ Evals/runs/
 Evals/.cache/
 .worktrees/
 .lab-bin/
+dist/
 __pycache__/
 .idea/
 DerivedData/
