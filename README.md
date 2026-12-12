@@ -1,4 +1,13 @@
-# windfall
+```text
+        ╭───────╮
+      ╭─╯   ó   ╰─╮
+    ╭─╯  ó     ó  ╰─╮    ╷ ╷ ╷ ╭┐╭ ╭┬╮ ╭─╮ ╭─╮ ╷   ╷
+    │  ó    ,    ó  │ ~> │││ │ │││  ││ ├┤  ├─┤ │   │
+    ╰─╮    \ /    ╭─╯    ╰┴╯ ╵ ╯╰╯ ─┴╯ ╵   ┴ ┴ ╰─╯ ╰─╯
+      ╰────╮ ╭────╯      plain language -> one zsh command
+           │ │           macOS 27 · on-device
+     ──────╯ ╰────ó──
+```
 
 windfall turns a plain request such as "find files over 100mb in my home folder" into a zsh command for macOS. It uses Apple's on-device language model through the FoundationModels framework, so by default nothing leaves your Mac. It shows the command and how risky it is, and runs it only after you approve. In zsh the short form is `wf`:
 
