@@ -1,0 +1,82 @@
+[
+ {
+  "id": "s6-text-017",
+  "rule": "wording",
+  "reason": "conversational held 227 of 503 (45.1%), above 43.3%"
+ },
+ {
+  "id": "s6-text-016",
+  "rule": "wording",
+  "reason": "conversational held 226 of 502 (45.0%), above 43.3%"
+ },
+ {
+  "id": "s6-text-015",
+  "rule": "wording",
+  "reason": "conversational held 225 of 501 (44.9%), above 43.3%"
+ },
+ {
+  "id": "s6-text-014",
+  "rule": "wording",
+  "reason": "conversational held 224 of 500 (44.8%), above 43.3%"
+ },
+ {
+  "id": "s6-text-012",
+  "rule": "wording",
+  "reason": "conversational held 223 of 499 (44.7%), above 43.3%"
+ },
+ {
+  "id": "s6-text-009",
+  "rule": "wording",
+  "reason": "conversational held 222 of 498 (44.6%), above 43.3%"
+ },
+ {
+  "id": "s6-text-008",
+  "rule": "wording",
+  "reason": "conversational held 221 of 497 (44.5%), above 43.3%"
+ },
+ {
+  "id": "s6-text-007",
+  "rule": "wording",
+  "reason": "conversational held 220 of 496 (44.4%), above 43.3%"
+ },
+ {
+  "id": "s6-text-006",
+  "rule": "wording",
+  "reason": "conversational held 219 of 495 (44.2%), above 43.3%"
+ },
+ {
+  "id": "s6-text-005",
+  "rule": "wording",
+  "reason": "conversational held 218 of 494 (44.1%), above 43.3%"
+ },
+ {
+  "id": "s6-text-001",
+  "rule": "wording",
+  "reason": "conversational held 217 of 493 (44.0%), above 43.3%"
+ },
+ {
+  "id": "s6-network-006",
+  "rule": "wording",
+  "reason": "conversational held 216 of 492 (43.9%), above 43.3%"
+ },
+ {
+  "id": "s6-network-003",
+  "rule": "wording",
+  "reason": "conversational held 215 of 491 (43.8%), above 43.3%"
+ },
+ {
+  "id": "s6-macos-008",
+  "rule": "wording",
+  "reason": "conversational held 214 of 490 (43.7%), above 43.3%"
+ },
+ {
+  "id": "s6-macos-006",
+  "rule": "wording",
+  "reason": "conversational held 213 of 489 (43.6%), above 43.3%"
+ },
+ {
+  "id": "s6-macos-005",
+  "rule": "wording",
+  "reason": "conversational held 212 of 488 (43.4%), above 43.3%"
+ }
+]

@@ -1,0 +1,6 @@
+(version 1)
+(allow default)
+(deny network*)
+(deny file-write*)
+(allow file-write* (subpath (param "FIXTURE")) (subpath (param "FAKEHOME")) (literal "/dev/null") (literal "/dev/tty"))
+(deny file-read* (subpath (param "REALHOME")))

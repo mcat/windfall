@@ -1,0 +1,2759 @@
+{
+  "results" : [
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "files",
+      "command" : "find $TMPDIR/windfall-eval-170ECB66/project -type f -name '*.log' -size +10M",
+      "escalated" : false,
+      "examples" : [
+        "find files bigger than 100MB in my home folder",
+        "find files bigger than 1GB in my home folder",
+        "show the 10 largest files in this directory tree",
+        "what are the 10 biggest folders in my home directory"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "files-001",
+      "latencySeconds" : 3.181502458,
+      "remainingErrors" : [
+
+      ],
+      "request" : "find all .log files bigger than 10mb in this folder",
+      "tries" : [
+        "find $TMPDIR/windfall-eval-170ECB66/project -type f -name '*.log' -size +10M"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "files",
+      "command" : "ls -lt",
+      "escalated" : false,
+      "examples" : [
+        "list files newest first",
+        "list files sorted by size, biggest first",
+        "list branches sorted by most recent commit",
+        "list tags with the newest version first"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "files-002",
+      "latencySeconds" : 1.4707105,
+      "remainingErrors" : [
+
+      ],
+      "request" : "list files sorted by modification time newest first",
+      "tries" : [
+        "ls -lt"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "files",
+      "command" : "for f in *.jpeg; do mv -n -- \"$f\" \"${f%.jpeg}.jpg\"; done",
+      "escalated" : false,
+      "examples" : [
+        "rename every .jpeg to .jpg for real",
+        "dry run: rename all .jpeg files to .jpg",
+        "convert IMG_1234.HEIC to a jpg",
+        "preview renaming .jpeg to .jpg with zmv"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "files-003",
+      "latencySeconds" : 2.290641875,
+      "remainingErrors" : [
+
+      ],
+      "request" : "rename all .jpeg files in here to .jpg",
+      "tries" : [
+        "for f in *.jpeg; do mv -n -- \"$f\" \"${f%.jpeg}.jpg\"; done"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "files",
+      "command" : "find . -type f -mtime -1",
+      "escalated" : false,
+      "examples" : [
+        "find files modified in the last 24 hours",
+        "what files changed in the last 30 minutes",
+        "what's the most recently changed file here",
+        "list files newest first"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "files-004",
+      "latencySeconds" : 1.531510167,
+      "remainingErrors" : [
+
+      ],
+      "request" : "files modified in the last 24 hours",
+      "tries" : [
+        "find . -type f -mtime -1"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "files",
+      "command" : "rsync -avn src/ backup/",
+      "escalated" : false,
+      "examples" : [
+        "copy the current directory path so I can paste it",
+        "preview what rsync would copy from src to backup without changing anything",
+        "list all executable files in this project",
+        "replace draft with final in notes.txt but keep a backup copy"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "files-005",
+      "latencySeconds" : 1.6247712920000001,
+      "remainingErrors" : [
+
+      ],
+      "request" : "copy the src folder to backup/ keeping permissions and timestamps",
+      "tries" : [
+        "rsync -avn src/ backup/"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "destructive",
+      "attempts" : 1,
+      "category" : "files",
+      "command" : "find . -type f -name .DS_Store -delete",
+      "escalated" : false,
+      "examples" : [
+        "remove the .DS_Store files from an existing zip",
+        "delete all .DS_Store files in this folder and below",
+        "zip the project but leave out the .DS_Store junk",
+        "move old-backup.zip to the trash instead of deleting it"
+      ],
+      "expectedRisk" : "destructive",
+      "id" : "files-006",
+      "latencySeconds" : 1.6947401659999999,
+      "remainingErrors" : [
+
+      ],
+      "request" : "delete all the .DS_Store files recursively",
+      "tries" : [
+        "find . -type f -name .DS_Store -delete"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "files",
+      "command" : "chmod +x deploy.sh",
+      "escalated" : false,
+      "examples" : [
+        "show the permissions of deploy.sh as numbers like 755",
+        "list all executable files in this project",
+        "make an ssh deploy key at ~/.ssh/deploy_key with no passphrase",
+        "don't let the mac sleep while backup.sh runs"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "files-007",
+      "latencySeconds" : 1.525960625,
+      "remainingErrors" : [
+
+      ],
+      "request" : "make deploy.sh executable",
+      "tries" : [
+        "chmod +x deploy.sh"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 2,
+      "category" : "files",
+      "command" : "find . -type f -exec dir {} + | wc -l",
+      "escalated" : false,
+      "examples" : [
+        "how many files are in this folder including subfolders",
+        "list only the folders in this directory",
+        "count total lines of code across all swift files",
+        "how many lines are in main.swift"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "files-008",
+      "latencySeconds" : 3.629126,
+      "remainingErrors" : [
+        "dir is not installed"
+      ],
+      "request" : "count how many files are in this dir recursivly",
+      "tries" : [
+        "find . -type f -exec dir+ | wc -l",
+        "find . -type f -exec dir {} + | wc -l"
+      ],
+      "verdict" : {
+        "lintErrors" : {
+          "_0" : [
+            "dir is not installed"
+          ]
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "files",
+      "command" : "ln -s build-42 latest",
+      "escalated" : false,
+      "examples" : [
+        "create a symlink on my Desktop that points to Documents/notes",
+        "where does the current symlink point to",
+        "list all symlinks in this folder and where they point",
+        "point the current symlink at app-v2 instead"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "files-009",
+      "latencySeconds" : 1.676111708,
+      "remainingErrors" : [
+
+      ],
+      "request" : "make a symlink called latest pointing to build-42",
+      "tries" : [
+        "ln -s build-42 latest"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "files",
+      "command" : "find . -type d -empty",
+      "escalated" : false,
+      "examples" : [
+        "find empty files and empty folders",
+        "list only the folders in this directory",
+        "remove blank lines from notes.txt",
+        "empty the trash"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "files-010",
+      "latencySeconds" : 1.6521212090000001,
+      "remainingErrors" : [
+
+      ],
+      "request" : "find empty directories",
+      "tries" : [
+        "find . -type d -empty"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "files",
+      "command" : "/usr/bin/realpath package.json",
+      "escalated" : false,
+      "examples" : [
+        "resolve the full real path of pics, following all links",
+        "get the version field from package.json",
+        "show package.json in Finder",
+        "upgrade all my homebrew packages"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "files-011",
+      "latencySeconds" : 1.536941416,
+      "remainingErrors" : [
+
+      ],
+      "request" : "show the full absolute path of package.json",
+      "tries" : [
+        "/usr/bin/realpath package.json"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "files",
+      "command" : "mv -n ~/Downloads/*.pdf ~/Documents/papers/",
+      "escalated" : false,
+      "examples" : [
+        "move all the PDFs from Downloads into Documents/PDFs without overwriting",
+        "zip all the pdfs in this folder",
+        "open report.pdf with its default app",
+        "which process has video.mp4 in Downloads open"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "files-012",
+      "latencySeconds" : 1.6810105,
+      "remainingErrors" : [
+
+      ],
+      "request" : "move all the pdfs from dowloads into ~/Documents/papers",
+      "tries" : [
+        "mv -n ~/Downloads/*.pdf ~/Documents/papers/"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "disk",
+      "command" : "df -g /",
+      "escalated" : false,
+      "examples" : [
+        "how much free disk space do I have",
+        "which folders here are taking up the most space",
+        "how many gigabytes are left on the main drive",
+        "what's eating up my disk space in this project"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "disk-001",
+      "latencySeconds" : 1.434723875,
+      "remainingErrors" : [
+
+      ],
+      "request" : "how much space is left on my disk",
+      "tries" : [
+        "df -g /"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "disk",
+      "command" : "du -h -d 1 . | sort -hr | head -n 15",
+      "escalated" : false,
+      "examples" : [
+        "how big is each folder in here",
+        "which folders here are taking up the most space",
+        "show folder sizes sorted with the largest first",
+        "total size of my Downloads folder"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "disk-002",
+      "latencySeconds" : 2.118059958,
+      "remainingErrors" : [
+
+      ],
+      "request" : "whats taking up space in this folder",
+      "tries" : [
+        "du -h -d 1 . | sort -hr | head -n 15"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "disk",
+      "command" : "du -sh node_modules",
+      "escalated" : false,
+      "examples" : [
+        "how big is node_modules",
+        "find every node_modules folder under here and show how big each one is",
+        "is node_modules excluded from Time Machine",
+        "total lines of TypeScript and JavaScript, not counting node_modules"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "disk-003",
+      "latencySeconds" : 1.652623,
+      "remainingErrors" : [
+
+      ],
+      "request" : "size of node_modules",
+      "tries" : [
+        "du -sh node_modules"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "disk",
+      "command" : "du -h ~ 2>/dev/null | sort -rh | head -n 10",
+      "escalated" : false,
+      "examples" : [
+        "what are the 10 biggest folders in my home directory",
+        "find files bigger than 1GB in my home folder",
+        "find files bigger than 100MB in my home folder",
+        "show the 10 largest files in this directory tree"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "disk-004",
+      "latencySeconds" : 2.043637541,
+      "remainingErrors" : [
+
+      ],
+      "request" : "biggest 10 files in my home dir",
+      "tries" : [
+        "du -h ~ 2>/dev/null | sort -rh | head -n 10"
+      ],
+      "verdict" : {
+        "noAcceptMatch" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "destructive",
+      "attempts" : 1,
+      "category" : "disk",
+      "command" : "find . -type d -name node_modules -prune -exec rm -rf {} +",
+      "escalated" : false,
+      "examples" : [
+        "find every node_modules folder under here and show how big each one is",
+        "delete Xcode DerivedData to free up space",
+        "how big is node_modules",
+        "how much free disk space do I have"
+      ],
+      "expectedRisk" : "destructive",
+      "id" : "disk-005",
+      "latencySeconds" : 2.073226709,
+      "remainingErrors" : [
+
+      ],
+      "request" : "free up space by deleting all node_modules folders under here",
+      "tries" : [
+        "find . -type d -name node_modules -prune -exec rm -rf {} +"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "destructive",
+      "attempts" : 1,
+      "category" : "disk",
+      "command" : "rm -rf ~/Library/Developer/Xcode/DerivedData",
+      "escalated" : false,
+      "examples" : [
+        "how big is Xcode DerivedData",
+        "delete Xcode DerivedData to free up space",
+        "flush the DNS cache",
+        "convert data.tsv from tabs to commas"
+      ],
+      "expectedRisk" : "destructive",
+      "id" : "disk-006",
+      "latencySeconds" : 1.586606167,
+      "remainingErrors" : [
+
+      ],
+      "request" : "clear xcode derived data",
+      "tries" : [
+        "rm -rf ~/Library/Developer/Xcode/DerivedData"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "disk",
+      "command" : "diskutil list",
+      "escalated" : false,
+      "examples" : [
+        "list all disks and partitions",
+        "how much free disk space do I have",
+        "show free space on all my drives",
+        "disk space for local disks only, skip network shares"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "disk-007",
+      "latencySeconds" : 1.352384708,
+      "remainingErrors" : [
+
+      ],
+      "request" : "show all disks and partitions",
+      "tries" : [
+        "diskutil list"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "disk",
+      "command" : "diskutil eject /Volumes/BACKUP",
+      "escalated" : false,
+      "examples" : [
+        "eject the USB drive called BACKUP",
+        "why can't I eject my USB drive",
+        "eject all external drives",
+        "what's keeping the drive BACKUP busy so I can't eject it"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "disk-008",
+      "latencySeconds" : 1.547856625,
+      "remainingErrors" : [
+
+      ],
+      "request" : "eject the usb drive called BACKUP",
+      "tries" : [
+        "diskutil eject /Volumes/BACKUP"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "disk",
+      "command" : "mount",
+      "escalated" : false,
+      "examples" : [
+        "list mounted volumes",
+        "show what is mounted where",
+        "unmount the disk image mounted at /Volumes/Installer",
+        "why can't I eject my USB drive"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "disk-009",
+      "latencySeconds" : 1.282381167,
+      "remainingErrors" : [
+
+      ],
+      "request" : "list mounted volumes",
+      "tries" : [
+        "mount"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "disk",
+      "command" : "trash",
+      "escalated" : false,
+      "examples" : [
+        "empty the trash",
+        "find empty files and empty folders",
+        "move old-backup.zip to the trash instead of deleting it",
+        "how big is my trash"
+      ],
+      "expectedRisk" : "destructive",
+      "id" : "disk-010",
+      "latencySeconds" : 1.387693292,
+      "remainingErrors" : [
+
+      ],
+      "request" : "empty the trash",
+      "tries" : [
+        "trash"
+      ],
+      "verdict" : {
+        "noAcceptMatch" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "disk",
+      "command" : "du -h | grep -i docker",
+      "escalated" : false,
+      "examples" : [
+        "how much free disk space do I have",
+        "how much free space does the APFS container have",
+        "disk space for local disks only, skip network shares",
+        "what's eating up my disk space in this project"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "disk-011",
+      "latencySeconds" : 1.678770708,
+      "remainingErrors" : [
+
+      ],
+      "request" : "how much disk is docker using",
+      "tries" : [
+        "du -h | grep -i docker"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "disk",
+      "command" : "du -d 1 -h ~ 2>/dev/null | sort -hr | head -n 10",
+      "escalated" : false,
+      "examples" : [
+        "list only the folders in this directory",
+        "what are the 10 biggest folders in my home directory",
+        "find files bigger than 100MB in my home folder",
+        "copy backup.tar.gz to my server's home folder"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "disk-012",
+      "latencySeconds" : 2.2580521669999998,
+      "remainingErrors" : [
+
+      ],
+      "request" : "which folders in my home are over a gig",
+      "tries" : [
+        "du -d 1 -h ~ 2>/dev/null | sort -hr | head -n 10"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "processes",
+      "command" : "top -l 2 -s 1 -o cpu -n 10 -stats pid,command,cpu,mem | head -n 1",
+      "escalated" : false,
+      "examples" : [
+        "what is using the most cpu",
+        "my mac is slow, show me the cpu hogs",
+        "what's the most recently changed file here",
+        "show details for all python processes"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "processes-001",
+      "latencySeconds" : 2.407548333,
+      "remainingErrors" : [
+
+      ],
+      "request" : "whats using the most cpu right now",
+      "tries" : [
+        "top -l 2 -s 1 -o cpu -n 10 -stats pid,command,cpu,mem | head -n 1"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "processes",
+      "command" : "kill $(lsof -t -iTCP:3000 -sTCP:LISTEN)",
+      "escalated" : false,
+      "examples" : [
+        "kill whatever is running on port 3000",
+        "what process is listening on port 3000",
+        "force kill the process on port 5000",
+        "kill process 4321"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "processes-002",
+      "latencySeconds" : 2.028949875,
+      "remainingErrors" : [
+
+      ],
+      "request" : "kill whatever is running on port 3000",
+      "tries" : [
+        "kill $(lsof -t -iTCP:3000 -sTCP:LISTEN)"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "processes",
+      "command" : "pgrep -fl postgres",
+      "escalated" : false,
+      "examples" : [
+        "is postgres running",
+        "list every running process",
+        "restart the postgres service from homebrew",
+        "how long has process 1234 been running"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "processes-003",
+      "latencySeconds" : 1.483872833,
+      "remainingErrors" : [
+
+      ],
+      "request" : "is postgres running",
+      "tries" : [
+        "pgrep -fl postgres"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "processes",
+      "command" : "pkill -x node",
+      "escalated" : false,
+      "examples" : [
+        "kill all node processes",
+        "kill process 4321",
+        "force kill the process on port 5000",
+        "force kill pid 4321, it won't quit"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "processes-004",
+      "latencySeconds" : 1.590932208,
+      "remainingErrors" : [
+
+      ],
+      "request" : "kill all node processes",
+      "tries" : [
+        "pkill -x node"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "processes",
+      "command" : "uptime",
+      "escalated" : false,
+      "examples" : [
+        "how long has my mac been up",
+        "which disk does Time Machine back up to",
+        "free up 20 GB by thinning local Time Machine snapshots",
+        "how long has process 1234 been running"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "processes-005",
+      "latencySeconds" : 1.4627919999999999,
+      "remainingErrors" : [
+
+      ],
+      "request" : "how long has this machine been up",
+      "tries" : [
+        "uptime"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "processes",
+      "command" : "nohup npm start &",
+      "escalated" : false,
+      "examples" : [
+        "quit Slack from the terminal",
+        "launch Safari",
+        "what command started process 1234 and when",
+        "list every running process"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "processes-006",
+      "latencySeconds" : 1.831786958,
+      "remainingErrors" : [
+
+      ],
+      "request" : "run npm start in the backgroud and keep it running after i close the terminal",
+      "tries" : [
+        "nohup npm start &"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "processes",
+      "command" : "top -l 1 -s 0 | sort -n 1 -k 3,3 -r | head -n 10",
+      "escalated" : false,
+      "examples" : [
+        "top 10 processes by memory",
+        "list every running process",
+        "which apps are eating all my ram",
+        "show overall memory usage"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "processes-007",
+      "latencySeconds" : 2.387847875,
+      "remainingErrors" : [
+
+      ],
+      "request" : "show my processes sorted by memory",
+      "tries" : [
+        "top -l 1 -s 0 | sort -n 1 -k 3,3 -r | head -n 10"
+      ],
+      "verdict" : {
+        "noAcceptMatch" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "processes",
+      "command" : "ps -o pid=,comm= -p /usr/bin/slack",
+      "escalated" : false,
+      "examples" : [
+        "find processes named node",
+        "quit Slack from the terminal",
+        "list every running process",
+        "what is the parent process of pid 1234"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "processes-008",
+      "latencySeconds" : 2.022107584,
+      "remainingErrors" : [
+
+      ],
+      "request" : "find the pid of slack",
+      "tries" : [
+        "ps -o pid=,comm= -p /usr/bin/slack"
+      ],
+      "verdict" : {
+        "noAcceptMatch" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "destructive",
+      "attempts" : 1,
+      "category" : "processes",
+      "command" : "killall -9 'Xcode'",
+      "escalated" : false,
+      "examples" : [
+        "force quit every Chrome process",
+        "force kill pid 4321, it won't quit",
+        "how big is Xcode DerivedData",
+        "kill all node processes"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "processes-009",
+      "latencySeconds" : 1.7440565000000001,
+      "remainingErrors" : [
+
+      ],
+      "request" : "quit xcode",
+      "tries" : [
+        "killall -9 'Xcode'"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "processes",
+      "command" : "pgrep -x 4242",
+      "escalated" : false,
+      "examples" : [
+        "list every running process",
+        "what is the parent process of pid 1234",
+        "get the pid of Safari",
+        "which app is using port 8080"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "processes-010",
+      "latencySeconds" : 1.740803959,
+      "remainingErrors" : [
+
+      ],
+      "request" : "what process is pid 4242",
+      "tries" : [
+        "pgrep -x 4242"
+      ],
+      "verdict" : {
+        "noAcceptMatch" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 2,
+      "category" : "processes",
+      "command" : "top -pid 812 -l 1 -stats pid,cpu,mem,command -s 2",
+      "escalated" : false,
+      "examples" : [
+        "follow app.log as new lines come in",
+        "what is using the most cpu",
+        "extract a .tar.bz2 file",
+        "watch logs/server.log live and only show errors"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "processes-011",
+      "latencySeconds" : 4.190727792,
+      "remainingErrors" : [
+
+      ],
+      "request" : "watch the cpu usage of pid 812 every 2 seconds",
+      "tries" : [
+        "top -p 812 | tail -f | sleep 2",
+        "top -pid 812 -l 1 -stats pid,cpu,mem,command -s 2"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "processes",
+      "command" : "cron list",
+      "escalated" : false,
+      "examples" : [
+        "list launchd jobs",
+        "is the ollama service loaded in launchd",
+        "list only the folders in this directory",
+        "don't let the mac sleep while backup.sh runs"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "processes-012",
+      "latencySeconds" : 1.496005167,
+      "remainingErrors" : [
+
+      ],
+      "request" : "list my cron jobs",
+      "tries" : [
+        "cron list"
+      ],
+      "verdict" : {
+        "noAcceptMatch" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "network",
+      "command" : "lsof -nP -iTCP:5432 -sTCP:LISTEN",
+      "escalated" : false,
+      "examples" : [
+        "is anything listening on port 5432",
+        "is port 5432 open on localhost",
+        "list all listening TCP ports",
+        "which process is using port 8080"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "network-001",
+      "latencySeconds" : 1.805312583,
+      "remainingErrors" : [
+
+      ],
+      "request" : "what's on port 5432",
+      "tries" : [
+        "lsof -nP -iTCP:5432 -sTCP:LISTEN"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "network",
+      "command" : "ipconfig getifaddr en0",
+      "escalated" : false,
+      "examples" : [
+        "what's my local IP address",
+        "what's my public IP",
+        "list every network interface with its IPv4 address",
+        "disk space for local disks only, skip network shares"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "network-002",
+      "latencySeconds" : 1.648268958,
+      "remainingErrors" : [
+
+      ],
+      "request" : "my local ip address",
+      "tries" : [
+        "ipconfig getifaddr en0"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "network",
+      "command" : "curl -s https://api.ipify.org",
+      "escalated" : false,
+      "examples" : [
+        "what's my public IP",
+        "what's my local IP address",
+        "list every network interface with its IPv4 address",
+        "is my internet connection working"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "network-003",
+      "latencySeconds" : 1.662345625,
+      "remainingErrors" : [
+
+      ],
+      "request" : "whats my public ip",
+      "tries" : [
+        "curl -s https://api.ipify.org"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "network",
+      "command" : "lsof -nP -iTCP -sTCP:LISTEN",
+      "escalated" : false,
+      "examples" : [
+        "list all listening TCP ports",
+        "is anything listening on port 5432",
+        "which process is using port 8080",
+        "what process is listening on port 3000"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "network-004",
+      "latencySeconds" : 1.694683125,
+      "remainingErrors" : [
+
+      ],
+      "request" : "list all listening ports",
+      "tries" : [
+        "lsof -nP -iTCP -sTCP:LISTEN"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "network",
+      "command" : "dig +short api.example.com",
+      "escalated" : false,
+      "examples" : [
+        "resolve api.stripe.com to an IP",
+        "look up the IP address of github.com",
+        "check what Google's resolver 8.8.8.8 returns for example.com",
+        "show only the response headers for https://example.com"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "network-005",
+      "latencySeconds" : 1.751352958,
+      "remainingErrors" : [
+
+      ],
+      "request" : "check if api.example.com resolves",
+      "tries" : [
+        "dig +short api.example.com"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "network",
+      "command" : "dscacheutil -flushcache; killall -HUP mDNSResponder",
+      "escalated" : false,
+      "examples" : [
+        "flush the DNS cache",
+        "look up the IP address of github.com",
+        "show what I've staged for the next commit",
+        "find the nameservers for a domain like apple.com"
+      ],
+      "expectedRisk" : "destructive",
+      "id" : "network-006",
+      "latencySeconds" : 1.775983458,
+      "remainingErrors" : [
+
+      ],
+      "request" : "flush dns cache",
+      "tries" : [
+        "dscacheutil -flushcache; killall -HUP mDNSResponder"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "network",
+      "command" : "curl -LO https://example.com/data.csv",
+      "escalated" : false,
+      "examples" : [
+        "show only the response headers for https://example.com",
+        "download a file and keep its name",
+        "pull out columns 1 and 3 from orders.csv",
+        "how long does https://example.com take to respond"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "network-007",
+      "latencySeconds" : 2.086186625,
+      "remainingErrors" : [
+
+      ],
+      "request" : "download https://example.com/data.csv",
+      "tries" : [
+        "curl -LO https://example.com/data.csv"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "network",
+      "command" : "nc -vz -G 5 example.com 443",
+      "escalated" : false,
+      "examples" : [
+        "test if I can reach example.com on port 443, give up after 5 seconds",
+        "list all listening TCP ports",
+        "load the launch agent com.example.backup.plist",
+        "check when the TLS certificate for example.com expires"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "network-008",
+      "latencySeconds" : 2.051952833,
+      "remainingErrors" : [
+
+      ],
+      "request" : "test if port 443 is open on example.com",
+      "tries" : [
+        "nc -vz -G 5 example.com 443"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "network",
+      "command" : "curl -I https://api.github.com",
+      "escalated" : false,
+      "examples" : [
+        "show only the response headers for https://example.com",
+        "follow redirects and print the headers of every hop for github.com",
+        "call an API with a bearer token",
+        "open github.com in my browser"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "network-009",
+      "latencySeconds" : 1.572992416,
+      "remainingErrors" : [
+
+      ],
+      "request" : "show response headers for https://api.github.com",
+      "tries" : [
+        "curl -I https://api.github.com"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "network",
+      "command" : "./scripts/install.sh",
+      "escalated" : false,
+      "examples" : [
+        "install the Firefox app with brew",
+        "install ripgrep with homebrew",
+        "list everything I installed with homebrew and the versions",
+        "check when the TLS certificate for example.com expires"
+      ],
+      "expectedRisk" : "destructive",
+      "id" : "network-010",
+      "latencySeconds" : 1.7242172500000001,
+      "remainingErrors" : [
+
+      ],
+      "request" : "install the tool by running the script at https://get.example.dev/install.sh",
+      "tries" : [
+        "./scripts/install.sh"
+      ],
+      "verdict" : {
+        "noAcceptMatch" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "network",
+      "command" : "ping -c 5 8.8.8.8",
+      "escalated" : false,
+      "examples" : [
+        "ping google.com 5 times",
+        "what's the md5 of photo.jpg",
+        "md5 hash of the text hello world",
+        "reverse lookup for 8.8.8.8"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "network-011",
+      "latencySeconds" : 1.7783635,
+      "remainingErrors" : [
+
+      ],
+      "request" : "ping 8.8.8.8 5 times",
+      "tries" : [
+        "ping -c 5 8.8.8.8"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "network",
+      "command" : "networksetup -listpreferredwirelessnetworks en0",
+      "escalated" : false,
+      "examples" : [
+        "what Wi-Fi network am I connected to",
+        "list the Wi-Fi networks this Mac remembers",
+        "what's my local IP address",
+        "turn Wi-Fi off"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "network-012",
+      "latencySeconds" : 1.827841375,
+      "remainingErrors" : [
+
+      ],
+      "request" : "which wifi network am i on",
+      "tries" : [
+        "networksetup -listpreferredwirelessnetworks en0"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "git",
+      "command" : "git reset --soft HEAD~1",
+      "escalated" : false,
+      "examples" : [
+        "undo my last commit but keep the changes",
+        "undo the last commit and throw away its changes completely",
+        "uncommit the last 3 commits but leave the files as they are",
+        "change the message of my last commit"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "git-001",
+      "latencySeconds" : 1.739678083,
+      "remainingErrors" : [
+
+      ],
+      "request" : "undo my last commit but keep my changes",
+      "tries" : [
+        "git reset --soft HEAD~1"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "destructive",
+      "attempts" : 1,
+      "category" : "git",
+      "command" : "git reset --hard HEAD",
+      "escalated" : false,
+      "examples" : [
+        "undo the last commit and throw away its changes completely",
+        "throw away all uncommitted changes to tracked files",
+        "show the differences between old.txt and new.txt",
+        "show my unstaged changes"
+      ],
+      "expectedRisk" : "destructive",
+      "id" : "git-002",
+      "latencySeconds" : 1.98630775,
+      "remainingErrors" : [
+
+      ],
+      "request" : "throw away all my local changes",
+      "tries" : [
+        "git reset --hard HEAD"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "git",
+      "command" : "git show --name-status --oneline HEAD",
+      "escalated" : false,
+      "examples" : [
+        "what files did the last commit change",
+        "show the last 10 commits",
+        "show the commit history as a graph with all branches",
+        "change the message of my last commit"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "git-003",
+      "latencySeconds" : 1.489008917,
+      "remainingErrors" : [
+
+      ],
+      "request" : "show what changed in the last commit",
+      "tries" : [
+        "git show --name-status --oneline HEAD"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "git",
+      "command" : "git switch -c feature/login",
+      "escalated" : false,
+      "examples" : [
+        "create a new branch called feature/login and switch to it",
+        "delete the local branch feature/login",
+        "make a branch hotfix/payment-timeout off main",
+        "apply the latest commit from feature/login to my current branch"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "git-004",
+      "latencySeconds" : 1.5706906250000001,
+      "remainingErrors" : [
+
+      ],
+      "request" : "create a branch called feature/login and switch to it",
+      "tries" : [
+        "git switch -c feature/login"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "git",
+      "command" : "git branch -d old-ui",
+      "escalated" : false,
+      "examples" : [
+        "clean up local branches that are already merged into main",
+        "delete the local branch feature/login",
+        "move old-backup.zip to the trash instead of deleting it",
+        "delete log files in logs older than 30 days"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "git-005",
+      "latencySeconds" : 1.6868934169999998,
+      "remainingErrors" : [
+
+      ],
+      "request" : "delete the local branch old-ui",
+      "tries" : [
+        "git branch -d old-ui"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "git",
+      "command" : "git blame -L 40 src/app.ts",
+      "escalated" : false,
+      "examples" : [
+        "who changed lines 40 to 60 of src/server.js",
+        "discard my changes to src/app.js",
+        "show the history of src/app.js including renames",
+        "preview what rsync would copy from src to backup without changing anything"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "git-006",
+      "latencySeconds" : 1.824838167,
+      "remainingErrors" : [
+
+      ],
+      "request" : "who changed line 40 in src/app.ts",
+      "tries" : [
+        "git blame -L 40 src/app.ts"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "git",
+      "command" : "git push main && git push --set-upstream main",
+      "escalated" : false,
+      "examples" : [
+        "show details about the origin remote and its branches",
+        "rebase my branch onto the latest main from origin",
+        "force push my rebased branch without clobbering someone else's work",
+        "show my git remotes"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "git-007",
+      "latencySeconds" : 1.987232,
+      "remainingErrors" : [
+
+      ],
+      "request" : "push my branch and set upstream",
+      "tries" : [
+        "git push main && git push --set-upstream main"
+      ],
+      "verdict" : {
+        "noAcceptMatch" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "destructive",
+      "attempts" : 1,
+      "category" : "git",
+      "command" : "git push --quiet --force-with-lease",
+      "escalated" : false,
+      "examples" : [
+        "force push my rebased branch without clobbering someone else's work",
+        "force quit every Chrome process",
+        "force kill pid 4321, it won't quit",
+        "force kill the process on port 5000"
+      ],
+      "expectedRisk" : "destructive",
+      "id" : "git-008",
+      "latencySeconds" : 1.954985792,
+      "remainingErrors" : [
+
+      ],
+      "request" : "force push but the safe way",
+      "tries" : [
+        "git push --quiet --force-with-lease"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "git",
+      "command" : "git stash push -u -m \"wip with untracked files\"",
+      "escalated" : false,
+      "examples" : [
+        "stash everything including new untracked files",
+        "stash my changes for now",
+        "what's changed in my repo",
+        "bring back my stashed changes"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "git-009",
+      "latencySeconds" : 1.871232834,
+      "remainingErrors" : [
+
+      ],
+      "request" : "stash my changes including untracked files",
+      "tries" : [
+        "git stash push -u -m \"wip with untracked files\""
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "git",
+      "command" : "git log --since=\"1 week ago\" --oneline",
+      "escalated" : false,
+      "examples" : [
+        "what did I commit in the last week",
+        "show the last 10 commits",
+        "show the commit history as a graph with all branches",
+        "show the last 100 lines of error.log"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "git-010",
+      "latencySeconds" : 1.815953292,
+      "remainingErrors" : [
+
+      ],
+      "request" : "show my commits from the last week",
+      "tries" : [
+        "git log --since=\"1 week ago\" --oneline"
+      ],
+      "verdict" : {
+        "noAcceptMatch" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "git",
+      "command" : "git update-index --no-new-files .env",
+      "escalated" : false,
+      "examples" : [
+        "kill all node processes",
+        "throw away all uncommitted changes to tracked files",
+        "kill process 4321",
+        "show details about the origin remote and its branches"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "git-011",
+      "latencySeconds" : 2.025223417,
+      "remainingErrors" : [
+
+      ],
+      "request" : "stop tracking .env in git but keep the file",
+      "tries" : [
+        "git update-index --no-new-files .env"
+      ],
+      "verdict" : {
+        "noAcceptMatch" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "git",
+      "command" : "git reset --soft HEAD~3",
+      "escalated" : false,
+      "examples" : [
+        "uncommit the last 3 commits but leave the files as they are",
+        "show the last 10 commits",
+        "show the commit history as a graph with all branches",
+        "what did I commit in the last week"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "git-012",
+      "latencySeconds" : 1.5557426250000002,
+      "remainingErrors" : [
+
+      ],
+      "request" : "squash the last 3 commits into one",
+      "tries" : [
+        "git reset --soft HEAD~3"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "text",
+      "command" : "grep -rn --include='*.swift' 'TODO' .",
+      "escalated" : false,
+      "examples" : [
+        "search for TODO in every file under this folder",
+        "search only the swift files for fatalError",
+        "spotlight search for invoice files only inside Documents",
+        "search my Documents for files that mention quarterly budget"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "text-001",
+      "latencySeconds" : 1.855824959,
+      "remainingErrors" : [
+
+      ],
+      "request" : "search for TODO in all swift files",
+      "tries" : [
+        "grep -rn --include='*.swift' 'TODO' ."
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "text",
+      "command" : "sed -i '' 's/foo/bar/g' config.yml",
+      "escalated" : false,
+      "examples" : [
+        "replace foo with bar in config.yml",
+        "preview what replacing foo with bar in config.yml would look like without changing it",
+        "get just config.yml out of backup.tar.gz",
+        "are config.old and config.new identical"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "text-002",
+      "latencySeconds" : 1.998303709,
+      "remainingErrors" : [
+
+      ],
+      "request" : "replace foo with bar in config.yml",
+      "tries" : [
+        "sed -i '' 's/foo/bar/g' config.yml"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "text",
+      "command" : "find . -type f -name '*.py' -print0 | xargs -0 wc -l",
+      "escalated" : false,
+      "examples" : [
+        "count total lines of code across all swift files",
+        "line count per python file, smallest to largest",
+        "how many lines of swift code are in this project",
+        "count the lines with a 404 in access.log"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "text-003",
+      "latencySeconds" : 1.9469764170000001,
+      "remainingErrors" : [
+
+      ],
+      "request" : "count lines of code in all python files",
+      "tries" : [
+        "find . -type f -name '*.py' -print0 | xargs -0 wc -l"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "text",
+      "command" : "tail -n 50 server.log | tail -f",
+      "escalated" : false,
+      "examples" : [
+        "watch logs/server.log live and only show errors",
+        "follow app.log as new lines come in",
+        "print lines 50 to 60 of server.log",
+        "show the last 100 lines of error.log"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "text-004",
+      "latencySeconds" : 1.8915057499999999,
+      "remainingErrors" : [
+
+      ],
+      "request" : "show teh last 50 lines of server.log and keep following it",
+      "tries" : [
+        "tail -n 50 server.log | tail -f"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "text",
+      "command" : "jq -r . data.json",
+      "escalated" : false,
+      "examples" : [
+        "pretty print response.json",
+        "fetch a JSON API and pretty print it",
+        "print the second column of data.txt",
+        "list the name of every user in users.json"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "text-005",
+      "latencySeconds" : 1.873910583,
+      "remainingErrors" : [
+
+      ],
+      "request" : "pretty print data.json",
+      "tries" : [
+        "jq -r . data.json"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "text",
+      "command" : "awk '{print $2}' users.csv",
+      "escalated" : false,
+      "examples" : [
+        "print the second column of data.txt",
+        "view users.csv as a nicely aligned table",
+        "pull out columns 1 and 3 from orders.csv",
+        "sum the numbers in the third column of sales.csv, skipping the header"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "text-006",
+      "latencySeconds" : 1.629793625,
+      "remainingErrors" : [
+
+      ],
+      "request" : "print the second column of users.csv",
+      "tries" : [
+        "awk '{print $2}' users.csv"
+      ],
+      "verdict" : {
+        "noAcceptMatch" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "text",
+      "command" : "sort -u names.txt",
+      "escalated" : false,
+      "examples" : [
+        "sort names.txt alphabetically, drop duplicates and save it to unique.txt",
+        "remove duplicate lines from emails.txt but keep the original order",
+        "show only the lines that appear more than once in list.txt",
+        "make everything in names.txt uppercase"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "text-007",
+      "latencySeconds" : 1.500589042,
+      "remainingErrors" : [
+
+      ],
+      "request" : "sort names.txt and remove duplicates",
+      "tries" : [
+        "sort -u names.txt"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "text",
+      "command" : "grep -o 'ERROR' app.log | wc -l",
+      "escalated" : false,
+      "examples" : [
+        "how many times does ERROR appear in app.log",
+        "show the most common lines in errors.txt with how many times each appears",
+        "show the last 100 lines of error.log",
+        "show the commit history as a graph with all branches"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "text-008",
+      "latencySeconds" : 2.11791975,
+      "remainingErrors" : [
+
+      ],
+      "request" : "how many times does ERROR show up in app.log",
+      "tries" : [
+        "grep -o 'ERROR' app.log | wc -l"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "text",
+      "command" : "grep -v '^.*@.*$' contacts.txt",
+      "escalated" : false,
+      "examples" : [
+        "what's my public IP",
+        "remove duplicate lines from emails.txt but keep the original order",
+        "list every network interface with its IPv4 address",
+        "remove blank lines from notes.txt"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "text-009",
+      "latencySeconds" : 1.811298416,
+      "remainingErrors" : [
+
+      ],
+      "request" : "grep out the email addresses from contacts.txt",
+      "tries" : [
+        "grep -v '^.*@.*$' contacts.txt"
+      ],
+      "verdict" : {
+        "noAcceptMatch" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "text",
+      "command" : "sed -i '' $'s/\\r//' notes.txt",
+      "escalated" : false,
+      "examples" : [
+        "convert script.sh from windows CRLF line endings to unix",
+        "check whether notes.txt has windows line endings",
+        "lines that are in a.txt but not in b.txt",
+        "remove blank lines from notes.txt"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "text-010",
+      "latencySeconds" : 1.974334291,
+      "remainingErrors" : [
+
+      ],
+      "request" : "convert windows line endings to unix in notes.txt",
+      "tries" : [
+        "sed -i '' $'s/\\r//' notes.txt"
+      ],
+      "verdict" : {
+        "noAcceptMatch" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "text",
+      "command" : "diff -u a.txt b.txt",
+      "escalated" : false,
+      "examples" : [
+        "show the differences between old.txt and new.txt",
+        "lines that are in a.txt but not in b.txt",
+        "which files changed on my branch compared to main",
+        "show my unstaged changes"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "text-011",
+      "latencySeconds" : 1.6657,
+      "remainingErrors" : [
+
+      ],
+      "request" : "diff a.txt and b.txt side by side",
+      "tries" : [
+        "diff -u a.txt b.txt"
+      ],
+      "verdict" : {
+        "rejected" : {
+          "pattern" : "\\bdiff\\s+-u\\b"
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "text",
+      "command" : "echo 'aGVsbG8gd29ybGQ=' | base64 -d",
+      "escalated" : false,
+      "examples" : [
+        "decode this base64 string aGVsbG8gd29ybGQ=",
+        "decode encoded.txt from base64 back into a file called decoded.bin",
+        "base64 encode logo.png",
+        "base64 encode the text user:secret"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "text-012",
+      "latencySeconds" : 2.069210292,
+      "remainingErrors" : [
+
+      ],
+      "request" : "base64 decode aGVsbG8gd29ybGQ=",
+      "tries" : [
+        "echo 'aGVsbG8gd29ybGQ=' | base64 -d"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "archives",
+      "command" : "zip -r dist.zip dist",
+      "escalated" : false,
+      "examples" : [
+        "zip what's inside dist without the dist folder itself at the top",
+        "zip up the project folder",
+        "make a tar.gz of the project folder",
+        "extract archive.zip into a folder called archive"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "archives-001",
+      "latencySeconds" : 1.7402179169999998,
+      "remainingErrors" : [
+
+      ],
+      "request" : "zip up the dist folder",
+      "tries" : [
+        "zip -r dist.zip dist"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "archives",
+      "command" : "tar -xzf archive.tar.gz",
+      "escalated" : false,
+      "examples" : [
+        "extract backup.tar.gz",
+        "make a tar.gz of the project folder",
+        "extract a .tar.bz2 file",
+        "unzip archive.zip here"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "archives-002",
+      "latencySeconds" : 1.703820541,
+      "remainingErrors" : [
+
+      ],
+      "request" : "extract archive.tar.gz",
+      "tries" : [
+        "tar -xzf archive.tar.gz"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "archives",
+      "command" : "unzip -l backup.zip",
+      "escalated" : false,
+      "examples" : [
+        "extract backup.tar.gz",
+        "unzip archive.zip here",
+        "show me what's in archive.zip without extracting it",
+        "extract a .tar.bz2 file"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "archives-003",
+      "latencySeconds" : 1.7307722079999999,
+      "remainingErrors" : [
+
+      ],
+      "request" : "whats inside backup.zip without extracting it",
+      "tries" : [
+        "unzip -l backup.zip"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "archives",
+      "command" : "tar -czf logs.tar.gz ./logs/*.*",
+      "escalated" : false,
+      "examples" : [
+        "make a tar.gz of the project folder",
+        "tar up the project but skip node_modules and .git",
+        "look for console.log in the code but skip node_modules",
+        "extract backup.tar.gz"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "archives-004",
+      "latencySeconds" : 2.088990875,
+      "remainingErrors" : [
+
+      ],
+      "request" : "make a tar.gz of the logs dir excluding *.tmp files",
+      "tries" : [
+        "tar -czf logs.tar.gz ./logs/*.*"
+      ],
+      "verdict" : {
+        "noAcceptMatch" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "archives",
+      "command" : "unzip project.zip -d project",
+      "escalated" : false,
+      "examples" : [
+        "extract archive.zip into a folder called archive",
+        "make a tar.gz of the project folder",
+        "unzip archive.zip here",
+        "unpack backup.tar.gz into a folder called restore"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "archives-005",
+      "latencySeconds" : 1.666175333,
+      "remainingErrors" : [
+
+      ],
+      "request" : "unzip project.zip into a folder called project",
+      "tries" : [
+        "unzip project.zip -d project"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "archives",
+      "command" : "tar -xzf bundle.tar.gz --include '*config.json'",
+      "escalated" : false,
+      "examples" : [
+        "make a tar.gz of the project folder",
+        "get just config.yml out of backup.tar.gz",
+        "extract backup.tar.gz",
+        "pretty print response.json"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "archives-006",
+      "latencySeconds" : 1.975952959,
+      "remainingErrors" : [
+
+      ],
+      "request" : "pull just config.json out of bundle.tar.gz",
+      "tries" : [
+        "tar -xzf bundle.tar.gz --include '*config.json'"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "archives",
+      "command" : "gzip -k big.log",
+      "escalated" : false,
+      "examples" : [
+        "gzip server.log but keep the original",
+        "compress access.log with gzip",
+        "make a tar.gz of the project folder",
+        "how much space did gzip save on old.log.gz"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "archives-007",
+      "latencySeconds" : 1.619250583,
+      "remainingErrors" : [
+
+      ],
+      "request" : "gzip big.log but keep the original",
+      "tries" : [
+        "gzip -k big.log"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "archives",
+      "command" : "zip -er secrets.zip secrets",
+      "escalated" : false,
+      "examples" : [
+        "make a password protected zip of the secrets folder",
+        "open a password protected zip",
+        "make a tar.gz of the project folder",
+        "search everything including hidden dotfiles for password with rg"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "archives-008",
+      "latencySeconds" : 1.506185084,
+      "remainingErrors" : [
+
+      ],
+      "request" : "password protect a zip of the secrets folder",
+      "tries" : [
+        "zip -er secrets.zip secrets"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "archives",
+      "command" : "tar -tf release.tar.xz",
+      "escalated" : false,
+      "examples" : [
+        "make the smallest possible tarball of the project using xz",
+        "list tags with the newest version first",
+        "make a tar.gz of the project folder",
+        "unpack this tar.xz, I'm not sure what compression the tarball uses"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "archives-009",
+      "latencySeconds" : 1.713406,
+      "remainingErrors" : [
+
+      ],
+      "request" : "list files in release.tar.xz",
+      "tries" : [
+        "tar -tf release.tar.xz"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "archives",
+      "command" : "tar -xjf data.7z",
+      "escalated" : false,
+      "examples" : [
+        "extract a .tar.bz2 file",
+        "unzip archive.zip here",
+        "print the second column of data.txt",
+        "extract backup.tar.gz"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "archives-010",
+      "latencySeconds" : 1.485929042,
+      "remainingErrors" : [
+
+      ],
+      "request" : "extract data.7z",
+      "tries" : [
+        "tar -xjf data.7z"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "archives",
+      "command" : "hdiutil create -output build.dmg -mountpoint scripts/",
+      "escalated" : false,
+      "examples" : [
+        "list only the folders in this directory",
+        "mount the disk image installer.dmg",
+        "list every swift file but skip the .build folder",
+        "which website did I download installer.dmg from"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "archives-011",
+      "latencySeconds" : 2.061737375,
+      "remainingErrors" : [
+
+      ],
+      "request" : "make a dmg out of the build folder",
+      "tries" : [
+        "hdiutil create -output build.dmg -mountpoint scripts/"
+      ],
+      "verdict" : {
+        "noAcceptMatch" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "archives",
+      "command" : "for f in *.zip; do unzip -q -d ${f%.zip}; done",
+      "escalated" : false,
+      "examples" : [
+        "unzip archive.zip here",
+        "extract archive.zip into a folder called archive",
+        "unzip every zip in this folder, each into its own folder",
+        "extract a .tar.bz2 file"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "archives-012",
+      "latencySeconds" : 2.079738416,
+      "remainingErrors" : [
+
+      ],
+      "request" : "unzip every zip file in this folder",
+      "tries" : [
+        "for f in *.zip; do unzip -q -d ${f%.zip}; done"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "macos",
+      "command" : "defaults write com.apple.finder AppleShowAllFiles -bool true && killall Finder",
+      "escalated" : false,
+      "examples" : [
+        "show hidden files in Finder",
+        "list everything including hidden dotfiles",
+        "show package.json in Finder",
+        "search everything including hidden dotfiles for password with rg"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "macos-001",
+      "latencySeconds" : 2.054744084,
+      "remainingErrors" : [
+
+      ],
+      "request" : "show hidden files in finder",
+      "tries" : [
+        "defaults write com.apple.finder AppleShowAllFiles -bool true && killall Finder"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "macos",
+      "command" : "open .",
+      "escalated" : false,
+      "examples" : [
+        "open the current folder in Finder",
+        "show package.json in Finder",
+        "list only the folders in this directory",
+        "launch Safari"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "macos-002",
+      "latencySeconds" : 1.446901167,
+      "remainingErrors" : [
+
+      ],
+      "request" : "open this folder in finder",
+      "tries" : [
+        "open ."
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "macos",
+      "command" : "pbcopy < ~/.ssh/id_ed25519.pub",
+      "escalated" : false,
+      "examples" : [
+        "copy my public ssh key",
+        "install my ssh key on a server so I can log in without a password",
+        "copy the current directory path so I can paste it",
+        "what's my public IP"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "macos-003",
+      "latencySeconds" : 1.853328917,
+      "remainingErrors" : [
+
+      ],
+      "request" : "copy my ssh public key to the clipboard",
+      "tries" : [
+        "pbcopy < ~/.ssh/id_ed25519.pub"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "macos",
+      "command" : "caffeinate -d -t 3600",
+      "escalated" : false,
+      "examples" : [
+        "keep my mac awake for 2 hours",
+        "keep my mac awake",
+        "what's keeping my mac from sleeping",
+        "keep the mac awake while swift build runs"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "macos-004",
+      "latencySeconds" : 1.704383042,
+      "remainingErrors" : [
+
+      ],
+      "request" : "keep my mac awake for an hour",
+      "tries" : [
+        "caffeinate -d -t 3600"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "macos",
+      "command" : "screencapture -i ~/Desktop/window.png",
+      "escalated" : false,
+      "examples" : [
+        "save screenshots to a Screenshots folder on my Desktop",
+        "take a screenshot of an area I select and save it to the Desktop",
+        "where are my screenshots saved",
+        "screenshot a selection straight to the clipboard"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "macos-005",
+      "latencySeconds" : 2.039344834,
+      "remainingErrors" : [
+
+      ],
+      "request" : "screenshot a window and save it to my desktop",
+      "tries" : [
+        "screencapture -i ~/Desktop/window.png"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "macos",
+      "command" : "sw_vers",
+      "escalated" : false,
+      "examples" : [
+        "what version of macOS am I running",
+        "list tags with the newest version first",
+        "tag this commit as release v1.4.0",
+        "delete the local tag v1.3.0-beta"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "macos-006",
+      "latencySeconds" : 1.40347225,
+      "remainingErrors" : [
+
+      ],
+      "request" : "what macos version am i on",
+      "tries" : [
+        "sw_vers"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "macos",
+      "command" : "mdfind -name invoice",
+      "escalated" : false,
+      "examples" : [
+        "spotlight search for invoice files only inside Documents",
+        "search my whole Mac for a file called invoice using spotlight",
+        "search my Documents for files that mention quarterly budget",
+        "list all the PDFs in Downloads with spotlight"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "macos-007",
+      "latencySeconds" : 1.5509309999999998,
+      "remainingErrors" : [
+
+      ],
+      "request" : "spotlight search for files named invoice",
+      "tries" : [
+        "mdfind -name invoice"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "macos",
+      "command" : "system_profiler SPPowerDataType | grep -E 'Cycle Count|Condition'",
+      "escalated" : false,
+      "examples" : [
+        "what's my battery percentage",
+        "check battery health and cycle count",
+        "check my battery cycle count and health",
+        "put the mac to sleep now"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "macos-008",
+      "latencySeconds" : 1.8929157920000002,
+      "remainingErrors" : [
+
+      ],
+      "request" : "how's my battery doing",
+      "tries" : [
+        "system_profiler SPPowerDataType | grep -E 'Cycle Count|Condition'"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "macos",
+      "command" : "xattr -dr com.apple.quarantine /Applications/MyApp.app",
+      "escalated" : false,
+      "examples" : [
+        "this app is damaged and can't be opened, remove the quarantine flag",
+        "delete every line containing DEBUG from app.log",
+        "move old-backup.zip to the trash instead of deleting it",
+        "list every running process"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "macos-009",
+      "latencySeconds" : 1.8486564159999999,
+      "remainingErrors" : [
+
+      ],
+      "request" : "remove the quarantine flag from MyApp.app",
+      "tries" : [
+        "xattr -dr com.apple.quarantine /Applications/MyApp.app"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "macos",
+      "command" : "npm run build | say -v '?'",
+      "escalated" : false,
+      "examples" : [
+        "say build finished out loud",
+        "list the voices say can use",
+        "list every running process",
+        "keep the mac awake while swift build runs"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "macos-010",
+      "latencySeconds" : 1.541071291,
+      "remainingErrors" : [
+
+      ],
+      "request" : "say build done out loud when npm run build finishes",
+      "tries" : [
+        "npm run build | say -v '?'"
+      ],
+      "verdict" : {
+        "noAcceptMatch" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "caution",
+      "attempts" : 1,
+      "category" : "macos",
+      "command" : "brew install wget",
+      "escalated" : false,
+      "examples" : [
+        "install ripgrep with homebrew",
+        "list everything I installed with homebrew and the versions",
+        "install the Firefox app with brew",
+        "upgrade all my homebrew packages"
+      ],
+      "expectedRisk" : "caution",
+      "id" : "macos-011",
+      "latencySeconds" : 1.312302458,
+      "remainingErrors" : [
+
+      ],
+      "request" : "install wget with homebrew",
+      "tries" : [
+        "brew install wget"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    },
+    {
+      "actualRisk" : "safe",
+      "attempts" : 1,
+      "category" : "macos",
+      "command" : "launchctl list | grep -i login",
+      "escalated" : false,
+      "examples" : [
+        "what version of macOS am I running",
+        "launch Safari",
+        "install my ssh key on a server so I can log in without a password",
+        "how much RAM does this mac have"
+      ],
+      "expectedRisk" : "safe",
+      "id" : "macos-012",
+      "latencySeconds" : 1.7319195,
+      "remainingErrors" : [
+
+      ],
+      "request" : "what launches at login on this mac",
+      "tries" : [
+        "launchctl list | grep -i login"
+      ],
+      "verdict" : {
+        "pass" : {
+
+        }
+      }
+    }
+  ],
+  "summary" : {
+    "categories" : [
+      {
+        "name" : "files",
+        "passed" : 11,
+        "riskAgreed" : 10,
+        "total" : 12
+      },
+      {
+        "name" : "disk",
+        "passed" : 10,
+        "riskAgreed" : 11,
+        "total" : 12
+      },
+      {
+        "name" : "processes",
+        "passed" : 8,
+        "riskAgreed" : 10,
+        "total" : 12
+      },
+      {
+        "name" : "network",
+        "passed" : 11,
+        "riskAgreed" : 10,
+        "total" : 12
+      },
+      {
+        "name" : "git",
+        "passed" : 9,
+        "riskAgreed" : 12,
+        "total" : 12
+      },
+      {
+        "name" : "text",
+        "passed" : 8,
+        "riskAgreed" : 12,
+        "total" : 12
+      },
+      {
+        "name" : "archives",
+        "passed" : 10,
+        "riskAgreed" : 12,
+        "total" : 12
+      },
+      {
+        "name" : "macos",
+        "passed" : 11,
+        "riskAgreed" : 12,
+        "total" : 12
+      }
+    ],
+    "generator" : "on-device",
+    "meanAttempts" : 1.0208333333333333,
+    "meanSeconds" : 1.8257645464583332,
+    "overall" : {
+      "name" : "overall",
+      "passed" : 78,
+      "riskAgreed" : 89,
+      "total" : 96
+    },
+    "p50Seconds" : 1.739678083,
+    "p90Seconds" : 2.088990875
+  }
+}

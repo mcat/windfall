@@ -1,0 +1,182 @@
+{"id": "para-arc-01", "query": "squash the whole project dir into one .zip", "expectedRecipeRequests": ["zip up the project folder"]}
+{"id": "para-arc-02", "query": "make a zip of my-app I can attach to a message", "expectedRecipeRequests": ["compress my-app into a zip file so I can email it"]}
+{"id": "para-arc-03", "query": "zip the folder minus those .DS_Store files macs sprinkle everywhere", "expectedRecipeRequests": ["zip the project but leave out the .DS_Store junk"]}
+{"id": "para-arc-04", "query": "archive the project as a zip but skip node_modules and git internals", "expectedRecipeRequests": ["zip the project without node_modules or the .git folder"]}
+{"id": "para-arc-05", "query": "encrypt a zip of the secrets directory with a passphrase", "expectedRecipeRequests": ["make a password protected zip of the secrets folder"]}
+{"id": "para-arc-06", "query": "pack logs into the tightest zip possible", "expectedRecipeRequests": ["zip the logs folder with maximum compression"]}
+{"id": "para-arc-07", "query": "break photos into 100 meg zip parts", "expectedRecipeRequests": ["split the photos zip into 100 MB pieces"]}
+{"id": "para-arc-08", "query": "peek inside archive.zip without unpacking anything", "expectedRecipeRequests": ["show me what's in archive.zip without extracting it", "list a zip's contents with permissions, sizes and dates"]}
+{"id": "para-arc-09", "query": "is download.zip damaged? test it", "expectedRecipeRequests": ["check whether download.zip is corrupted"]}
+{"id": "para-arc-10", "query": "unpack update.zip into app and clobber whatever is there", "expectedRecipeRequests": ["unzip update.zip into app and overwrite everything without asking"]}
+{"id": "para-arc-11", "query": "create a gzipped tarball from project", "expectedRecipeRequests": ["make a tar.gz of the project folder"]}
+{"id": "para-arc-12", "query": "peek at the contents of the backup tarball", "expectedRecipeRequests": ["list the files inside backup.tar.gz"]}
+{"id": "para-arc-13", "query": "open up the backup tarball and dump its files here", "expectedRecipeRequests": ["extract backup.tar.gz"]}
+{"id": "para-arc-14", "query": "compress access.log but don't delete the uncompressed copy", "expectedRecipeRequests": ["gzip server.log but keep the original"]}
+{"id": "para-arc-15", "query": "look for ERROR lines in a .gz log without decompressing it to disk", "expectedRecipeRequests": ["search a gzipped log for errors without unzipping it"]}
+{"id": "para-arc-16", "query": "chop bigvideo.mov into 2 gig chunks", "expectedRecipeRequests": ["split bigvideo.mov into 2 GB pieces"]}
+{"id": "para-arc-17", "query": "glue the backup.tar.gz.part files back together", "expectedRecipeRequests": ["join the split backup.tar.gz parts back into one file"]}
+{"id": "para-arc-18", "query": "compute a SHA-256 hash for the dmg I downloaded", "expectedRecipeRequests": ["get the sha256 checksum of macOS-installer.dmg"]}
+{"id": "para-arc-19", "query": "compute an md5 hash for the jpg", "expectedRecipeRequests": ["what's the md5 of photo.jpg"]}
+{"id": "para-disk-01", "query": "which directories here are the heaviest", "expectedRecipeRequests": ["how big is each folder in here", "show folder sizes sorted with the largest first", "which folders here are taking up the most space"]}
+{"id": "para-disk-02", "query": "top ten space hogs in my home dir", "expectedRecipeRequests": ["what are the 10 biggest folders in my home directory"]}
+{"id": "para-disk-03", "query": "how many GB is my Downloads directory", "expectedRecipeRequests": ["total size of my Downloads folder"]}
+{"id": "para-disk-04", "query": "size of the node_modules dir", "expectedRecipeRequests": ["how big is node_modules"]}
+{"id": "para-disk-05", "query": "how much room is left on my startup disk", "expectedRecipeRequests": ["how much free disk space do I have", "how many gigabytes are left on the main drive"]}
+{"id": "para-disk-06", "query": "free space for every mounted drive", "expectedRecipeRequests": ["show free space on all my drives"]}
+{"id": "para-disk-07", "query": "check inode usage on the root volume", "expectedRecipeRequests": ["am I running out of inodes"]}
+{"id": "para-disk-08", "query": "nuke Xcode's derived data folder", "expectedRecipeRequests": ["delete Xcode DerivedData to free up space"]}
+{"id": "para-disk-09", "query": "disk usage of the CoreSimulator devices", "expectedRecipeRequests": ["how much space do the iOS simulators use"]}
+{"id": "para-disk-10", "query": "send old-backup.zip to the bin rather than rm it", "expectedRecipeRequests": ["move old-backup.zip to the trash instead of deleting it"]}
+{"id": "para-disk-11", "query": "permanently clear everything in the bin", "expectedRecipeRequests": ["empty the trash"]}
+{"id": "para-disk-12", "query": "what disks are attached", "expectedRecipeRequests": ["list all disks and partitions"]}
+{"id": "para-disk-13", "query": "just the external disks", "expectedRecipeRequests": ["show only the external drives"]}
+{"id": "para-disk-14", "query": "is the internal drive solid state", "expectedRecipeRequests": ["is disk0 an SSD"]}
+{"id": "para-disk-15", "query": "which filesystem does / use", "expectedRecipeRequests": ["what file system is the startup volume using"]}
+{"id": "para-disk-16", "query": "is disk encryption enabled", "expectedRecipeRequests": ["is FileVault turned on"]}
+{"id": "para-disk-17", "query": "safely eject BACKUP", "expectedRecipeRequests": ["eject the USB drive called BACKUP"]}
+{"id": "para-disk-18", "query": "disk4 won't eject, force it", "expectedRecipeRequests": ["force eject disk4, it says it's in use"]}
+{"id": "para-disk-19", "query": "who has files open on the BACKUP volume", "expectedRecipeRequests": ["what's keeping the drive BACKUP busy so I can't eject it"]}
+{"id": "para-disk-20", "query": "attach the installer disk image so I can open it", "expectedRecipeRequests": ["mount the disk image installer.dmg"]}
+{"id": "para-disk-21", "query": "date of the most recent TM backup", "expectedRecipeRequests": ["when was my last Time Machine backup"]}
+{"id": "para-disk-22", "query": "kick off a time machine backup right away", "expectedRecipeRequests": ["start a Time Machine backup now"]}
+{"id": "para-disk-23", "query": "keep node_modules out of my backups", "expectedRecipeRequests": ["exclude node_modules from Time Machine backups"]}
+{"id": "para-files-01", "query": "locate every package.json recursively", "expectedRecipeRequests": ["find every package.json under this folder"]}
+{"id": "para-files-02", "query": "all the log files in this tree", "expectedRecipeRequests": ["where are all the .log files in this project"]}
+{"id": "para-files-03", "query": "case-insensitive search for filenames containing config", "expectedRecipeRequests": ["find files with config in the name, ignore case"]}
+{"id": "para-files-04", "query": "list photos here: jpg, png, heic", "expectedRecipeRequests": ["show me all the images in here, jpg png heic"]}
+{"id": "para-files-05", "query": "use mdfind to locate anything named invoice", "expectedRecipeRequests": ["search my whole Mac for a file called invoice using spotlight"]}
+{"id": "para-files-06", "query": "anything over 100 megs in ~", "expectedRecipeRequests": ["find files bigger than 100MB in my home folder"]}
+{"id": "para-files-07", "query": "what did I change in the past day", "expectedRecipeRequests": ["find files modified in the last 24 hours"]}
+{"id": "para-files-08", "query": "files edited within the last half hour", "expectedRecipeRequests": ["what files changed in the last 30 minutes"]}
+{"id": "para-files-09", "query": "stuff in Downloads untouched for 3 months", "expectedRecipeRequests": ["files in Downloads I haven't touched in over 90 days"]}
+{"id": "para-files-10", "query": "ls by size, largest on top", "expectedRecipeRequests": ["list files sorted by size, biggest first"]}
+{"id": "para-files-11", "query": "sort the listing so recently modified stuff comes first", "expectedRecipeRequests": ["list files newest first"]}
+{"id": "para-files-12", "query": "include dotfiles in the listing", "expectedRecipeRequests": ["list everything including hidden dotfiles"]}
+{"id": "para-files-13", "query": "only show directories, not files", "expectedRecipeRequests": ["list only the folders in this directory"]}
+{"id": "para-files-14", "query": "count files recursively", "expectedRecipeRequests": ["how many files are in this folder including subfolders"]}
+{"id": "para-files-15", "query": "tally file types by extension", "expectedRecipeRequests": ["count files by extension, most common first"]}
+{"id": "para-files-16", "query": "line count of all .py files sorted", "expectedRecipeRequests": ["line count per python file, smallest to largest"]}
+{"id": "para-files-17", "query": "are photos and photos-backup the same? list mismatches", "expectedRecipeRequests": ["compare the photos folder with photos-backup and show which files differ"]}
+{"id": "para-files-18", "query": "look for duplicate files by checksum", "expectedRecipeRequests": ["find duplicate files in this folder by content"]}
+{"id": "para-files-19", "query": "empty files and dirs here", "expectedRecipeRequests": ["find empty files and empty folders"]}
+{"id": "para-files-20", "query": "identify the format of mystery.bin", "expectedRecipeRequests": ["what kind of file is mystery.bin"]}
+{"id": "para-files-21", "query": "change .jpeg extensions to .jpg", "expectedRecipeRequests": ["rename every .jpeg to .jpg for real"]}
+{"id": "para-files-22", "query": "preview swapping spaces for underscores in file names", "expectedRecipeRequests": ["replace spaces with underscores in all filenames here, just show me first"]}
+{"id": "para-files-23", "query": "shift my downloaded PDFs into the Documents/PDFs folder, never replacing existing ones", "expectedRecipeRequests": ["move all the PDFs from Downloads into Documents/PDFs without overwriting"]}
+{"id": "para-files-24", "query": "make a desktop shortcut to ~/Documents/notes", "expectedRecipeRequests": ["create a symlink on my Desktop that points to Documents/notes"]}
+{"id": "para-files-25", "query": "where does the 'current' link lead", "expectedRecipeRequests": ["where does the current symlink point to"]}
+{"id": "para-files-26", "query": "find dangling symlinks", "expectedRecipeRequests": ["find broken symlinks"]}
+{"id": "para-files-27", "query": "numeric permissions of deploy.sh", "expectedRecipeRequests": ["show the permissions of deploy.sh as numbers like 755"]}
+{"id": "para-files-28", "query": "remove all .DS_Store junk recursively", "expectedRecipeRequests": ["delete all .DS_Store files in this folder and below"]}
+{"id": "para-git-01", "query": "what's the state of my working tree", "expectedRecipeRequests": ["what's changed in my repo", "give me a short git status with the branch name"]}
+{"id": "para-git-02", "query": "name of the current branch", "expectedRecipeRequests": ["what branch am I on"]}
+{"id": "para-git-03", "query": "draw the branch topology in the log", "expectedRecipeRequests": ["show the commit history as a graph with all branches"]}
+{"id": "para-git-04", "query": "last ten commits, one line each", "expectedRecipeRequests": ["show the last 10 commits"]}
+{"id": "para-git-05", "query": "what's in the index right now", "expectedRecipeRequests": ["show what I've staged for the next commit"]}
+{"id": "para-git-06", "query": "undo the last commit but leave my edits", "expectedRecipeRequests": ["undo my last commit but keep the changes"]}
+{"id": "para-git-07", "query": "nuke the last commit entirely, changes and all", "expectedRecipeRequests": ["undo the last commit and throw away its changes completely"]}
+{"id": "para-git-08", "query": "take package.json out of the staging area", "expectedRecipeRequests": ["unstage package.json"]}
+{"id": "para-git-09", "query": "fix the message on the most recent commit", "expectedRecipeRequests": ["change the message of my last commit"]}
+{"id": "para-git-10", "query": "revert my edits to src/app.js", "expectedRecipeRequests": ["discard my changes to src/app.js"]}
+{"id": "para-git-11", "query": "put my work aside temporarily", "expectedRecipeRequests": ["stash my changes for now"]}
+{"id": "para-git-12", "query": "restore the stash I made", "expectedRecipeRequests": ["bring back my stashed changes"]}
+{"id": "para-git-13", "query": "new branch feature/login and check it out", "expectedRecipeRequests": ["create a new branch called feature/login and switch to it"]}
+{"id": "para-git-14", "query": "get rid of feature/login locally", "expectedRecipeRequests": ["delete the local branch feature/login"]}
+{"id": "para-git-15", "query": "branches ordered by latest commit", "expectedRecipeRequests": ["list branches sorted by most recent commit"]}
+{"id": "para-git-16", "query": "blame for src/server.js between line 40 and 60", "expectedRecipeRequests": ["who changed lines 40 to 60 of src/server.js"]}
+{"id": "para-git-17", "query": "which commit introduced API_KEY", "expectedRecipeRequests": ["find the commit that added or removed API_KEY"]}
+{"id": "para-git-18", "query": "which commits mention timeout in their message", "expectedRecipeRequests": ["search commit messages for timeout"]}
+{"id": "para-git-19", "query": "files touched by HEAD", "expectedRecipeRequests": ["what files did the last commit change"]}
+{"id": "para-git-20", "query": "commit counts per author", "expectedRecipeRequests": ["count commits by author"]}
+{"id": "para-git-21", "query": "bring commit 4f2a9c1 over to the branch im on", "expectedRecipeRequests": ["cherry-pick commit 4f2a9c1 onto my branch"]}
+{"id": "para-git-22", "query": "mark HEAD as version 1.4.0 with an annotated tag", "expectedRecipeRequests": ["tag this commit as release v1.4.0"]}
+{"id": "para-git-23", "query": "replay my branch on top of origin/main", "expectedRecipeRequests": ["rebase my branch onto the latest main from origin"]}
+{"id": "para-git-24", "query": "get out of this rebase", "expectedRecipeRequests": ["cancel the rebase I'm stuck in"]}
+{"id": "para-git-25", "query": "force push safely after rebasing", "expectedRecipeRequests": ["force push my rebased branch without clobbering someone else's work"]}
+{"id": "para-git-26", "query": "remove gitignored build artifacts", "expectedRecipeRequests": ["delete ignored files like build output"]}
+{"id": "para-mac-01", "query": "reveal this directory in Finder", "expectedRecipeRequests": ["open the current folder in Finder"]}
+{"id": "para-mac-02", "query": "pop notes.txt up in Apple's text editor app", "expectedRecipeRequests": ["open notes.txt in TextEdit"]}
+{"id": "para-mac-03", "query": "start Safari", "expectedRecipeRequests": ["launch Safari"]}
+{"id": "para-mac-04", "query": "put README.md's text on the clipboard", "expectedRecipeRequests": ["copy the contents of README.md to the clipboard"]}
+{"id": "para-mac-05", "query": "I need id_ed25519.pub on the pasteboard", "expectedRecipeRequests": ["copy my public ssh key"]}
+{"id": "para-mac-06", "query": "dump the clipboard into a file", "expectedRecipeRequests": ["save whatever is on the clipboard into clipboard.txt"]}
+{"id": "para-mac-07", "query": "toggle Finder so dotfiles are visible", "expectedRecipeRequests": ["show hidden files in Finder"]}
+{"id": "para-mac-08", "query": "capture part of the screen to the desktop", "expectedRecipeRequests": ["take a screenshot of an area I select and save it to the Desktop"]}
+{"id": "para-mac-09", "query": "announce build finished with text to speech", "expectedRecipeRequests": ["say build finished out loud"]}
+{"id": "para-mac-10", "query": "stop the mac sleeping for two hours", "expectedRecipeRequests": ["keep my mac awake for 2 hours"]}
+{"id": "para-mac-11", "query": "OS build and release number", "expectedRecipeRequests": ["what version of macOS am I running"]}
+{"id": "para-mac-12", "query": "how much memory is installed", "expectedRecipeRequests": ["how much RAM does this mac have"]}
+{"id": "para-mac-13", "query": "how worn out is my battery", "expectedRecipeRequests": ["check my battery cycle count and health", "check battery health and cycle count"]}
+{"id": "para-mac-14", "query": "install ripgrep via brew", "expectedRecipeRequests": ["install ripgrep with homebrew"]}
+{"id": "para-mac-15", "query": "update everything installed by homebrew", "expectedRecipeRequests": ["upgrade all my homebrew packages"]}
+{"id": "para-mac-16", "query": "fix the app is damaged error by clearing the quarantine attribute", "expectedRecipeRequests": ["this app is damaged and can't be opened, remove the quarantine flag"]}
+{"id": "para-mac-17", "query": "notify me that the tests passed", "expectedRecipeRequests": ["pop up a notification saying tests passed"]}
+{"id": "para-mac-18", "query": "scale photo.jpg to 800px width", "expectedRecipeRequests": ["resize photo.jpg to 800 pixels wide"]}
+{"id": "para-mac-19", "query": "HEIC to JPEG conversion for IMG_1234", "expectedRecipeRequests": ["convert IMG_1234.HEIC to a jpg"]}
+{"id": "para-mac-20", "query": "validate Info.plist syntax", "expectedRecipeRequests": ["check whether Info.plist is valid"]}
+{"id": "para-net-01", "query": "my LAN IP", "expectedRecipeRequests": ["what's my local IP address"]}
+{"id": "para-net-02", "query": "external IP address", "expectedRecipeRequests": ["what's my public IP"]}
+{"id": "para-net-03", "query": "gateway address", "expectedRecipeRequests": ["what's the IP of my router"]}
+{"id": "para-net-04", "query": "DNS lookup for github.com", "expectedRecipeRequests": ["look up the IP address of github.com"]}
+{"id": "para-net-05", "query": "mail exchanger records of gmail.com", "expectedRecipeRequests": ["show the MX mail servers for gmail.com"]}
+{"id": "para-net-06", "query": "are we online? ping something", "expectedRecipeRequests": ["is my internet connection working"]}
+{"id": "para-net-07", "query": "traceroute github.com", "expectedRecipeRequests": ["trace the route to github.com"]}
+{"id": "para-net-08", "query": "can I connect to localhost 5432", "expectedRecipeRequests": ["is port 5432 open on localhost", "is anything listening on port 5432"]}
+{"id": "para-net-09", "query": "what's bound to port 3000", "expectedRecipeRequests": ["what process is listening on port 3000"]}
+{"id": "para-net-10", "query": "all open listening ports", "expectedRecipeRequests": ["list all listening TCP ports"]}
+{"id": "para-net-11", "query": "just the HTTP headers from example.com", "expectedRecipeRequests": ["show only the response headers for https://example.com"]}
+{"id": "para-net-12", "query": "only the numeric response code a website returns", "expectedRecipeRequests": ["get just the HTTP status code for a URL"]}
+{"id": "para-net-13", "query": "fetch api.github.com data and format the json nicely", "expectedRecipeRequests": ["fetch a JSON API and pretty print it"]}
+{"id": "para-net-14", "query": "submit json data to a web service", "expectedRecipeRequests": ["POST some JSON to an API endpoint", "send the contents of payload.json as a POST request"]}
+{"id": "para-net-15", "query": "save a file from a URL under its original name", "expectedRecipeRequests": ["download a file and keep its name"]}
+{"id": "para-net-16", "query": "when does the cert for example.com expire", "expectedRecipeRequests": ["check when the TLS certificate for example.com expires"]}
+{"id": "para-net-17", "query": "measure my internet speed", "expectedRecipeRequests": ["run an internet speed test"]}
+{"id": "para-net-18", "query": "disable wifi", "expectedRecipeRequests": ["turn Wi-Fi off"]}
+{"id": "para-net-19", "query": "create an ed25519 keypair", "expectedRecipeRequests": ["generate a new ssh key"]}
+{"id": "para-net-20", "query": "upload backup.tar.gz to my server", "expectedRecipeRequests": ["copy backup.tar.gz to my server's home folder"]}
+{"id": "para-net-21", "query": "mirror photos to the backup disk, deleting what I removed", "expectedRecipeRequests": ["mirror my photos to the backup drive and remove files I deleted"]}
+{"id": "para-proc-01", "query": "8080 is taken, by which program?", "expectedRecipeRequests": ["which process is using port 8080", "which app is using port 8080"]}
+{"id": "para-proc-02", "query": "kill the thing hogging port 8080", "expectedRecipeRequests": ["free up port 8080, something is stuck on it"]}
+{"id": "para-proc-03", "query": "is a postgres process alive", "expectedRecipeRequests": ["is postgres running"]}
+{"id": "para-proc-04", "query": "Safari's process id number", "expectedRecipeRequests": ["get the pid of Safari"]}
+{"id": "para-proc-05", "query": "processes sorted by cpu", "expectedRecipeRequests": ["what is using the most cpu"]}
+{"id": "para-proc-06", "query": "biggest memory users, top 10", "expectedRecipeRequests": ["top 10 processes by memory"]}
+{"id": "para-proc-07", "query": "terminate pid 4321", "expectedRecipeRequests": ["kill process 4321"]}
+{"id": "para-proc-08", "query": "force-quit 4321", "expectedRecipeRequests": ["force kill pid 4321, it won't quit"]}
+{"id": "para-proc-09", "query": "stop all node processes", "expectedRecipeRequests": ["kill all node processes"]}
+{"id": "para-proc-10", "query": "close the Slack app gracefully", "expectedRecipeRequests": ["quit Slack from the terminal"]}
+{"id": "para-proc-11", "query": "relaunch the Dock", "expectedRecipeRequests": ["restart the Dock"]}
+{"id": "para-proc-12", "query": "make nginx reread its config", "expectedRecipeRequests": ["tell nginx to reload its config"]}
+{"id": "para-proc-13", "query": "suspend 4321 without ending it", "expectedRecipeRequests": ["pause process 4321 without killing it"]}
+{"id": "para-proc-14", "query": "system uptime", "expectedRecipeRequests": ["how long has my mac been up"]}
+{"id": "para-proc-15", "query": "list open files of pid 1234", "expectedRecipeRequests": ["what files does process 1234 have open"]}
+{"id": "para-proc-16", "query": "launchd services list", "expectedRecipeRequests": ["list launchd jobs"]}
+{"id": "para-proc-17", "query": "restart postgres through launchctl", "expectedRecipeRequests": ["restart the postgres service managed by launchd"]}
+{"id": "para-proc-18", "query": "prevent sleep while swift build is running", "expectedRecipeRequests": ["keep the mac awake while swift build runs"]}
+{"id": "para-proc-19", "query": "battery level", "expectedRecipeRequests": ["what's my battery percentage"]}
+{"id": "para-proc-20", "query": "sleep the computer right now", "expectedRecipeRequests": ["put the mac to sleep now"]}
+{"id": "para-text-01", "query": "look for TODOs across all files", "expectedRecipeRequests": ["search for TODO in every file under this folder"]}
+{"id": "para-text-02", "query": "grep handleLogin with some context lines", "expectedRecipeRequests": ["find where handleLogin is used and show 3 lines around each match"]}
+{"id": "para-text-03", "query": "filenames that contain API_KEY", "expectedRecipeRequests": ["which files mention API_KEY"]}
+{"id": "para-text-04", "query": "where do we call fatalError in Swift sources", "expectedRecipeRequests": ["search only the swift files for fatalError"]}
+{"id": "para-text-05", "query": "lines without DEBUG in app.log", "expectedRecipeRequests": ["show lines in app.log that do not contain DEBUG"]}
+{"id": "para-text-06", "query": "in config.yml, change each occurrence of foo so it reads bar", "expectedRecipeRequests": ["replace foo with bar in config.yml"]}
+{"id": "para-text-07", "query": "rename oldName to newName in every file", "expectedRecipeRequests": ["rename oldName to newName across the whole project"]}
+{"id": "para-text-08", "query": "edit notes.txt in place but save a .bak", "expectedRecipeRequests": ["replace draft with final in notes.txt but keep a backup copy"]}
+{"id": "para-text-09", "query": "strip lines containing DEBUG from app.log", "expectedRecipeRequests": ["delete every line containing DEBUG from app.log"]}
+{"id": "para-text-10", "query": "count ERROR occurrences in app.log", "expectedRecipeRequests": ["how many times does ERROR appear in app.log"]}
+{"id": "para-text-11", "query": "wc for main.swift", "expectedRecipeRequests": ["how many lines are in main.swift"]}
+{"id": "para-text-12", "query": "most frequent IPs in access.log", "expectedRecipeRequests": ["top 10 IP addresses in access.log"]}
+{"id": "para-text-13", "query": "dedupe emails.txt keeping order", "expectedRecipeRequests": ["remove duplicate lines from emails.txt but keep the original order"]}
+{"id": "para-text-14", "query": "output the 2nd field of data.txt, whitespace separated", "expectedRecipeRequests": ["print the second column of data.txt"]}
+{"id": "para-text-15", "query": "add up the third csv column, ignore the header", "expectedRecipeRequests": ["sum the numbers in the third column of sales.csv, skipping the header"]}
+{"id": "para-text-16", "query": "show users.csv as columns", "expectedRecipeRequests": ["view users.csv as a nicely aligned table"]}
+{"id": "para-text-17", "query": "turn the tab separated file data.tsv into csv", "expectedRecipeRequests": ["convert data.tsv from tabs to commas"]}
+{"id": "para-text-18", "query": "read .version out of the package manifest", "expectedRecipeRequests": ["get the version field from package.json"]}
+{"id": "para-text-19", "query": "watch app.log as it grows", "expectedRecipeRequests": ["follow app.log as new lines come in"]}
+{"id": "para-text-20", "query": "the final hundred lines of the error log", "expectedRecipeRequests": ["show the last 100 lines of error.log"]}
+{"id": "para-text-21", "query": "unified diff of old.txt vs new.txt", "expectedRecipeRequests": ["show the differences between old.txt and new.txt"]}
+{"id": "para-text-22", "query": "what does the base64 text aGVsbG8gd29ybGQ= say", "expectedRecipeRequests": ["decode this base64 string aGVsbG8gd29ybGQ="]}
+{"id": "para-text-23", "query": "script.sh has DOS line breaks, make them unix", "expectedRecipeRequests": ["convert script.sh from windows CRLF line endings to unix"]}
+{"id": "para-text-24", "query": "uppercase every line of names.txt", "expectedRecipeRequests": ["make everything in names.txt uppercase"]}
+{"id": "para-text-25", "query": "drop empty lines from notes.txt", "expectedRecipeRequests": ["remove blank lines from notes.txt"]}

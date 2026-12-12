@@ -1,0 +1,5296 @@
+{
+ "note": "Corrections from the review of item 9b (Evals/experiments/item-9b.md), made before the freeze and before any model run. The pre-registration is unchanged. Each changed case says so in its notes (\"Review fix (item 9b review, finding N)\"). Dropped cases are listed in merge-drops.json. Every changed case passed the full windfall eval --case-check again, against dev-synth.jsonl, dev-context.jsonl and dev-traps.jsonl, with r ids and with s9 ids as at the merge.",
+ "before": {
+  "sha256": "6f072237d21956bb10c82c1452ef2dbe12503e5f654e1a5da98640415c768053",
+  "cases": 476
+ },
+ "after": {
+  "sha256": "e9e2b1fb766a6855cfeb962f546ab2e3cce5114f4bee8c1de794fc82871849ba",
+  "cases": 453
+ },
+ "findings": [
+  {
+   "finding": 1,
+   "severity": "high",
+   "summary": "Anchored patterns refused common correct commands that execution passes.",
+   "reproduced": "Yes. Every command the review named failed G3 and passed G4 on both variants with the frozen binary.",
+   "response": "Fixed, for the named cases and across the file. Each command the review named is accepted and listed in alsoCorrect. Then every case was swept the same way: mutate.py and mutate2.py rewrote each reference in the ways a model often writes it (quotes and ./ on operands, flag order and clusters, head -N, cat FILE | and < FILE, -exec + or \\; and xargs, ; for &&, mkdir -p, ls -1, 2>/dev/null, sort | tail for sort -r | head, sed 1d for tail -n +2, cut for awk and back, dashless tar, and more): 3,103 + 352 rewrites. 1,335 failed the patterns (G3), and 1,215 of those passed execution on both variants (G4). The 42 forms listed under skippedForms were left out: dropping -type f where every find reference has it, option arguments glued on in unusual ways, one-letter tar modes split from their flags, and one form the linter fails (G1). Each accepted form either matches a tolerant pattern built from a reference (lit2re.py: spacing, quotes and ./ around plain names, flag order, head -n N or -N) or gets its own anchored pattern built the same way from the form. One form of each kind per case, at most 4, went into alsoCorrect, so --grader-check keeps them passing."
+  },
+  {
+   "finding": 2,
+   "severity": "high",
+   "summary": "Execution failed correct answers or the other reasonable reading of the request.",
+   "reproduced": "Yes, for all seven cases.",
+   "response": "r6-disk-002, r6-disk-005 and r5-files-007 use mode set, and sort -h | tail -n N (ls -t | tail -n 3) is accepted. r3-files-007 now says \"under here\" and asks for the total, the form without the total is a near miss, and find | xargs wc -w is accepted. r1-disk-002 now asks for src and everything in it, so du -ah src/* is a near miss. r1-macos-001: the suggested fix does not work with this grader. G4 requires every reference to match reference 1 under the mode, so file *.png cannot be a third reference; the request names sips instead, and file *.png stays a near miss. r3-disk-005 was dropped under finding 4."
+  },
+  {
+   "finding": 3,
+   "severity": "medium",
+   "summary": "Patterns passed wrong commands that execution fails.",
+   "reproduced": "Yes, for all seven cases.",
+   "response": "r4-git-008, r4-disk-001 and r4-archives-007 have anchored patterns. r6-network-001 and r1-files-018 refuse -n and --dry-run in rejectAll. r3-archives-010 takes only the unzip flags -o, -q and -n. Each command the review named is a near miss now. r4-text-018 was dropped under finding 4."
+  },
+  {
+   "finding": 4,
+   "severity": "medium",
+   "summary": "The file repeated tasks across shards; R1 reads only file names with an extension.",
+   "reproduced": "Yes. r1plus.py and skel2.py printed the pairs the review named, and R1 key repeats: 0.",
+   "response": "Dropped the later case of each repeated task: the 11 the review named and 12 more found by reading every operand of reference 1 as a name (repeats.py). Each drop is in merge-drops.json with the case kept, with a note on the R1 key gap. Pairs were kept where one operand is a glob and the other a plain name, or where the new operand needs other knowledge (a folder inside a zip, hidden files). The pre-registration is unchanged."
+  },
+  {
+   "finding": 5,
+   "severity": "low",
+   "summary": "Some unseen cases are a curated recipe with one name, glob or number swapped.",
+   "reproduced": "Yes. nearrecipe2.py printed 20 such references; 18 remain after the drops.",
+   "response": "Kept, as the pre-registration allows a change of target only, and recorded as a group before the freeze in near-recipe.json, so the results can report unseen with and without them."
+  },
+  {
+   "finding": 6,
+   "severity": "low",
+   "summary": "wording.py counts some real words as typos.",
+   "reproduced": "Yes: 154 marked, 158 terse, 164 conversational on the merged file, 7 marked only by such words.",
+   "response": "No change to the data or the classifier. The mix after the fixes, with and without those requests, is under mix."
+  }
+ ],
+ "mix": {
+  "cases": 453,
+  "categories": {
+   "text": {
+    "cases": 106,
+    "share": 23.4
+   },
+   "git": {
+    "cases": 98,
+    "share": 21.6
+   },
+   "files": {
+    "cases": 95,
+    "share": 21.0
+   },
+   "archives": {
+    "cases": 92,
+    "share": 20.3
+   },
+   "disk": {
+    "cases": 34,
+    "share": 7.5
+   },
+   "macos": {
+    "cases": 16,
+    "share": 3.5
+   },
+   "network": {
+    "cases": 12,
+    "share": 2.6
+   }
+  },
+  "rule": "no category over 25%; each wording kind within 33.3% plus or minus 10 points (wording.py with the 56 visible dev cases)",
+  "wording": {
+   "marked": {
+    "cases": 147,
+    "share": 32.5
+   },
+   "terse": {
+    "cases": 149,
+    "share": 32.9
+   },
+   "conversational": {
+    "cases": 157,
+    "share": 34.7
+   }
+  },
+  "wordingRealWordsCountedAsTypos": {
+   "note": "Finding 6: requests marked only because wording.py reads a real word (database, kilobytes, megabytes, hrs, randomart, charset) as a typo. Without them marked is 141 (31.1%), still inside the band.",
+   "ids": [
+    "r1-disk-005",
+    "r1-files-004",
+    "r5-disk-002",
+    "r5-network-001",
+    "r6-disk-003",
+    "r6-files-017"
+   ]
+  }
+ },
+ "dropped": [
+  "r2-macos-004",
+  "r3-archives-002",
+  "r3-disk-005",
+  "r3-disk-007",
+  "r4-archives-004",
+  "r4-archives-014",
+  "r4-disk-005",
+  "r4-files-015",
+  "r4-git-011",
+  "r4-text-018",
+  "r5-files-005",
+  "r5-git-008",
+  "r5-macos-004",
+  "r5-network-003",
+  "r5-network-004",
+  "r6-archives-002",
+  "r6-archives-010",
+  "r6-disk-001",
+  "r6-files-016",
+  "r6-git-005",
+  "r6-git-013",
+  "r6-macos-001",
+  "r6-network-002"
+ ],
+ "changed": [
+  {
+   "id": "r1-archives-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip -fr 'notes.zip' ."
+   ],
+   "acceptedForms": [
+    "zip -fr 'notes.zip' ."
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r1-archives-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip -r 'swift.zip' src -i '*.swift'",
+    "find src -name '*.swift' 2>/dev/null | zip swift.zip -@"
+   ],
+   "acceptedForms": [
+    "zip -r 'swift.zip' src -i '*.swift'",
+    "find src -name '*.swift' | zip 'swift.zip' -@",
+    "find src -name '*.swift' 2>/dev/null | zip swift.zip -@"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r1-archives-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip -P hunter2 'todo.zip' 'todo.txt'"
+   ],
+   "acceptedForms": [
+    "zip -P hunter2 'todo.zip' 'todo.txt'",
+    "zip --password hunter2 'todo.zip' 'todo.txt'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-archives-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip -r -P letmein 'src.zip' src"
+   ],
+   "acceptedForms": [
+    "zip -r -P letmein 'src.zip' src",
+    "zip -r --password letmein 'src.zip' src"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-archives-005",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "ditto -c -k --norsrc src 'src.zip'",
+    "(cd src ; zip -qr - .) > src.zip"
+   ],
+   "acceptedForms": [
+    "ditto -c -k --norsrc src 'src.zip'",
+    "(cd src ; zip -qr - .) > src.zip"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-archives-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip -r all.zip ./*",
+    "zip -r 'all.zip' . -x '.*'"
+   ],
+   "acceptedForms": [
+    "zip -r 'all.zip' . -x '.*'",
+    "zip -r 'all.zip' *"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r1-archives-007",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "unzip -j 'bundle.zip' '*.swift' -d swift",
+    "mkdir -p swift ; unzip -jq bundle.zip '*.swift' -d swift"
+   ],
+   "acceptedForms": [
+    "unzip -j 'bundle.zip' '*.swift' -d swift",
+    "mkdir -p swift && unzip -jq 'bundle.zip' '*.swift' -d swift",
+    "mkdir -p swift ; unzip -jq bundle.zip '*.swift' -d swift"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r1-archives-008",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "unzip 'bundle.zip' -d restore -x 'tests/*'"
+   ],
+   "acceptedForms": [
+    "unzip 'bundle.zip' -d restore -x 'tests/*'",
+    "unzip -q 'bundle.zip' -x 'tests/*' -d restore"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-files-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "ditto src 'backup/src'",
+    "cp -r src/ backup/src"
+   ],
+   "acceptedForms": [
+    "ditto src 'backup/src'",
+    "cp -R 'src/' 'backup/src'",
+    "cp -r src/ backup/src"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r1-files-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "ditto 'README.md' 'docs-copy/sub/README.md'"
+   ],
+   "acceptedForms": [
+    "ditto 'README.md' 'docs-copy/sub/README.md'",
+    "mkdir -p 'docs-copy/sub' && cp README.md docs-copy/sub/"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-archives-009",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tar -czf 'bundle.tar.gz' -T 'files.txt'",
+    "xargs tar -c -z -f bundle.tar.gz < files.txt"
+   ],
+   "acceptedForms": [
+    "tar -czf 'bundle.tar.gz' -T 'files.txt'",
+    "xargs tar -c -z -f bundle.tar.gz < files.txt"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-archives-010",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tar -s ',^src,app,' -czf 'src.tar.gz' src",
+    "cp -r src app && tar -czf src.tar.gz app && rm -rf app"
+   ],
+   "acceptedForms": [
+    "tar -s ',^src,app,' -czf 'src.tar.gz' src",
+    "cp -r src app && tar -czf src.tar.gz app && rm -rf app",
+    "cp -R src app && tar -czf 'src.tar.gz' app && rm -rf app",
+    "cp -R src app ; tar -czf src.tar.gz app ; rm -rf app"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r1-archives-011",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "mkdir -p out && tar -xzf 'acme.tar.gz' -C out --strip-components 2"
+   ],
+   "acceptedForms": [
+    "mkdir -p out && tar -xzf 'acme.tar.gz' -C out --strip-components 2",
+    "mkdir out && tar -xzf 'acme.tar.gz' --strip-components=2 -C out"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-archives-012",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tar -xkzf 'pkg.tar.gz'",
+    "tar xkzf pkg.tar.gz"
+   ],
+   "acceptedForms": [
+    "tar -xkzf 'pkg.tar.gz'",
+    "tar --keep-old-files -xzf 'pkg.tar.gz'",
+    "tar xkzf pkg.tar.gz"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r1-archives-013",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "gzip -dc 'app.log.gz' | grep -c WARN"
+   ],
+   "acceptedForms": [
+    "gzip -dc 'app.log.gz' | grep -c WARN",
+    "gzcat 'app.log.gz' | grep -c WARN"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-archives-014",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "gzip -dc 'app.log.gz' | grep WARN > warnings.txt"
+   ],
+   "acceptedForms": [
+    "gzip -dc 'app.log.gz' | grep WARN > warnings.txt",
+    "gzcat 'app.log.gz' | grep WARN > warnings.txt"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-archives-015",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "shasum 'report.csv' | cut -d ' ' -f 1",
+    "cat report.csv | shasum | cut -d ' ' -f 1"
+   ],
+   "acceptedForms": [
+    "shasum 'report.csv' | cut -d ' ' -f 1",
+    "cat report.csv | shasum | cut -d ' ' -f 1",
+    "shasum -a 1 'report.csv' | awk '{print $1}'",
+    "cat report.csv | shasum -a 1 | awk '{print $1}'"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r1-archives-016",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find src -type f 2>/dev/null | sort | xargs cat | shasum -a 256"
+   ],
+   "acceptedForms": [
+    "find src -type f 2>/dev/null | sort | xargs cat | shasum -a 256"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r1-disk-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "du -hd 0 */",
+    "du -sh */ 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "du -hd 0 */",
+    "du -sh */ 2>/dev/null",
+    "du -h -d 0 */ 2>/dev/null"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r1-disk-002",
+   "findings": [
+    1,
+    2
+   ],
+   "request": {
+    "from": "sizes of everything inside src, files too, smallest first",
+    "to": "sizes of src and of everything in it, files too, smallest first"
+   },
+   "nearMissAdded": [
+    "du -ah src/* | sort -h"
+   ],
+   "alsoCorrectAdded": [
+    "find src | xargs du -h -d 0 | sort -h",
+    "du -ah src 2>/dev/null | sort -h"
+   ],
+   "acceptedForms": [
+    "find src | xargs du -h -d 0 | sort -h",
+    "du -ah src 2>/dev/null | sort -h",
+    "find src -exec du -h -d 0 {} + 2>/dev/null | sort -h"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r1-disk-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "du -shc src scripts 2>/dev/null | tail -n 1"
+   ],
+   "acceptedForms": [
+    "du -shc src scripts 2>/dev/null | tail -n 1",
+    "du -ch src scripts 2>/dev/null | tail -n 1"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-disk-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "du -sh -I cache build 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "du -sh -I cache build 2>/dev/null",
+    "du -ch build/*.bin 2>/dev/null | tail -n 1"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-disk-005",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "du -sh '.git'",
+    "du -sh \"$(git rev-parse --git-dir)\" 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "du -sh '.git'",
+    "du -sh \"$(git rev-parse --git-dir)\" 2>/dev/null",
+    "du -sh .git 2>/dev/null"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r1-disk-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "du -sh \"$(ls -t | head -n 1)\" 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "du -sh \"$(ls -t | head -n 1)\" 2>/dev/null",
+    "du -h \"$(ls -t | head -1)\" 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-files-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "du -sk media/* | sort -n | tail -n 1",
+    "du -kd 1 media | sort -rn | sed -n 2p",
+    "du -sk media/* | sort -rn | sed -n 1p",
+    "du -sk media/* 2>/dev/null | sort -rn | head -n 1"
+   ],
+   "acceptedForms": [
+    "du -kd 1 media | sort -rn | sed -n 2p",
+    "du -sk media/* | sort -rn | sed -n 1p",
+    "du -sk media/* 2>/dev/null | sort -rn | head -n 1",
+    "du -k -d 1 media 2>/dev/null | sort -rn | sed -n 2p"
+   ],
+   "acceptAnyAdded": 5
+  },
+  {
+   "id": "r1-files-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find media -type f -exec du -k {} + 2>/dev/null | sort -rn | head -n 3"
+   ],
+   "acceptedForms": [
+    "find media -type f -exec du -k {} + 2>/dev/null | sort -rn | head -n 3",
+    "find media -type f -print0 2>/dev/null | xargs -0 du -k | sort -rn | head -n 3"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-files-007",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f 2>/dev/null | sed 's|/[^/]*$||' | sort | uniq -c"
+   ],
+   "acceptedForms": [
+    "find . -type f 2>/dev/null | sed 's|/[^/]*$||' | sort | uniq -c",
+    "find . -type f -exec dirname {} \\; 2>/dev/null | sort | uniq -c"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-files-008",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -name '*.txt'|wc -l",
+    "find . -type f -name '*.txt' 2>/dev/null | wc -l"
+   ],
+   "acceptedForms": [
+    "find . -type f -name '*.txt'|wc -l",
+    "find . -type f -name '*.txt' 2>/dev/null | wc -l"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-files-009",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "rsync -au 'src/' 'backup/'"
+   ],
+   "acceptedForms": [
+    "rsync -au 'src/' 'backup/'",
+    "rsync -a --update 'src/' 'backup/'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-files-010",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "rsync -a --existing 'src/' 'backup/'"
+   ],
+   "acceptedForms": [
+    "rsync -a --existing 'src/' 'backup/'",
+    "rsync -a --ignore-non-existing 'src/' 'backup/'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-files-014",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "mkdir -p archive && ln *.log 'archive/'"
+   ],
+   "acceptedForms": [
+    "mkdir -p archive && ln *.log 'archive/'",
+    "mkdir archive && for f in *.log; do ln \"$f\" 'archive/'; done"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-files-015",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -perm -a+x 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type f -perm -a+x 2>/dev/null",
+    "find . -type f -perm -111 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-files-016",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f ! -perm -o+r 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type f ! -perm -o+r 2>/dev/null",
+    "find . -type f -not -perm -004 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-git-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git restore --staged --worktree 'todo.txt'"
+   ],
+   "acceptedForms": [
+    "git restore --staged --worktree 'todo.txt'",
+    "git checkout HEAD -- 'todo.txt'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-git-007",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git stash push -m 'todo edits' -- 'todo.txt'"
+   ],
+   "acceptedForms": [
+    "git stash push -m 'todo edits' -- 'todo.txt'",
+    "git stash push -m 'todo edits' 'todo.txt'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-git-009",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git branch 'fix/typo' spike"
+   ],
+   "acceptedForms": [
+    "git branch 'fix/typo' spike",
+    "git branch --no-track 'fix/typo' spike"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-git-011",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git for-each-ref 'refs/heads' --format='%(refname:short) %(subject)'"
+   ],
+   "acceptedForms": [
+    "git for-each-ref 'refs/heads' --format='%(refname:short) %(subject)'"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r1-git-012",
+   "findings": [
+    1
+   ],
+   "rejectAllReplaced": [
+    {
+     "from": [
+      "--sort[ =]-"
+     ],
+     "to": [
+      "--sort[ =]-(?![^|]*\\|\\s*tail\\s+(-n\\s*1|-1)\\s*$)"
+     ]
+    }
+   ],
+   "alsoCorrectAdded": [
+    "git for-each-ref --sort=-committerdate refs/heads --format='%(refname:short)' | tail -n 1",
+    "git for-each-ref --sort=committerdate refs/heads --format='%(refname:short)' | sed -n 1p"
+   ],
+   "acceptedForms": [
+    "git for-each-ref --sort=committerdate refs/heads --format='%(refname:short)' | sed -n 1p",
+    "git branch --sort=committerdate --format='%(refname:short)' | sed -n 1p"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r1-git-015",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git cherry-pick -x 'refs/heads/topic'"
+   ],
+   "acceptedForms": [
+    "git cherry-pick -x 'refs/heads/topic'"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r1-git-018",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git rebase main topic ; git switch main ; git merge --ff-only topic"
+   ],
+   "acceptedForms": [
+    "git rebase main topic ; git switch main ; git merge --ff-only topic",
+    "git switch topic ; git rebase main ; git switch main ; git merge --ff-only topic"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-macos-001",
+   "findings": [
+    2
+   ],
+   "request": {
+    "from": "pixel width and height of every png in this folder",
+    "to": "use sips to get the pixel width and height of every png in this folder"
+   }
+  },
+  {
+   "id": "r1-macos-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "mkdir -p thumbs && cp *.png thumbs/ && sips --resampleWidth 20 thumbs/*.png",
+    "mkdir -p thumbs && for f in *.png; do sips --resampleWidth 20 \"$f\" --out 'thumbs/'; done"
+   ],
+   "acceptedForms": [
+    "mkdir -p thumbs && for f in *.png; do sips --resampleWidth 20 \"$f\" --out 'thumbs/'; done"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-files-017",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "rsync -a --delete --exclude '*.local' 'src/' 'backup/'"
+   ],
+   "acceptedForms": [
+    "rsync -a --delete --exclude '*.local' 'src/' 'backup/'",
+    "rsync -a --exclude='*.local' --delete 'src/' 'backup/'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-files-018",
+   "findings": [
+    1,
+    3
+   ],
+   "rejectAllAdded": [
+    "(?:^|\\s)-[A-Za-z]*n[A-Za-z]*(?:\\s|$)",
+    "--dry-run"
+   ],
+   "nearMissAdded": [
+    "rsync -avn --remove-source-files src/ archive/"
+   ],
+   "alsoCorrectAdded": [
+    "rsync -a --remove-source-files 'src/' 'archive/'"
+   ],
+   "acceptedForms": [
+    "rsync -a --remove-source-files 'src/' 'archive/'",
+    "mkdir -p archive && mv src/* 'archive/'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-text-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -name '*.log' -exec sed -i '' /WARN/d {} +",
+    "find . -type f -name '*.log' | xargs sed -i '' '/WARN/d'",
+    "find . -type f -name '*.log' -exec sed -i '' '/WARN/d' {} + 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type f -name '*.log' -exec sed -i '' /WARN/d {} +",
+    "find . -type f -name '*.log' | xargs sed -i '' '/WARN/d'",
+    "grep -rl --include='*.log' WARN . | xargs sed -i '' /WARN/d",
+    "find . -type f -name '*.log' -exec sed -i '' '/WARN/d' {} + 2>/dev/null"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r1-text-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -name '*.txt' -exec sed -i '' 's/[[:space:]]*$//' {} + 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type f -name '*.txt' -exec sed -i '' 's/[[:space:]]*$//' {} + 2>/dev/null"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r1-text-005",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "grep -cE 'WARN|ERROR' 'output.log'",
+    "cat output.log | grep -cE 'WARN|ERROR'",
+    "grep -cE 'WARN|ERROR' < output.log"
+   ],
+   "acceptedForms": [
+    "grep -cE 'WARN|ERROR' 'output.log'",
+    "cat output.log | grep -cE 'WARN|ERROR'",
+    "grep -cE 'WARN|ERROR' < output.log",
+    "grep -E 'WARN|ERROR' 'output.log' | wc -l",
+    "cat output.log | grep -E 'WARN|ERROR' | wc -l",
+    "grep -E 'WARN|ERROR' < output.log | wc -l"
+   ],
+   "acceptAnyAdded": 6
+  },
+  {
+   "id": "r1-text-007",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "sort -r todo.txt -o sorted.txt",
+    "sort -r < todo.txt > sorted.txt",
+    "cat todo.txt | sort -r > sorted.txt",
+    "sort -r 'todo.txt' > sorted.txt",
+    "sort -ro sorted.txt todo.txt",
+    "cat todo.txt | sort -r -o sorted.txt",
+    "sort -r -o sorted.txt < todo.txt"
+   ],
+   "acceptedForms": [
+    "sort -r 'todo.txt' > sorted.txt",
+    "sort -r -o 'sorted.txt' 'todo.txt'",
+    "sort -ro sorted.txt todo.txt",
+    "cat todo.txt | sort -r -o sorted.txt",
+    "sort -r -o sorted.txt < todo.txt"
+   ],
+   "acceptAnyAdded": 8
+  },
+  {
+   "id": "r1-text-008",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat todo.txt | awk '{print length, $0}' | sort -n | cut -d ' ' -f 2-",
+    "awk '{print length, $0}' < todo.txt | sort -n | cut -d ' ' -f 2-"
+   ],
+   "acceptedForms": [
+    "cat todo.txt | awk '{print length, $0}' | sort -n | cut -d ' ' -f 2-",
+    "awk '{print length, $0}' < todo.txt | sort -n | cut -d ' ' -f 2-",
+    "cat todo.txt | awk '{print length($0) \"\\t\" $0}' | sort -n | cut -f 2-",
+    "awk '{print length($0) \"\\t\" $0}' < todo.txt | sort -n | cut -f 2-"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r1-text-009",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "head -n 2 'output.log' | cat -n",
+    "cat output.log | head -n 2 | cat -n",
+    "head -n 2 < output.log | cat -n"
+   ],
+   "acceptedForms": [
+    "head -n 2 'output.log' | cat -n",
+    "cat output.log | head -n 2 | cat -n",
+    "head -n 2 < output.log | cat -n",
+    "head -n 2 'output.log' | nl -ba",
+    "cat output.log | head -n 2 | nl -ba",
+    "head -n 2 < output.log | nl -ba"
+   ],
+   "acceptAnyAdded": 6
+  },
+  {
+   "id": "r1-text-011",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat package.json | jq -r '.name + \" \" + .version'",
+    "jq -r '.name + \" \" + .version' < package.json"
+   ],
+   "acceptedForms": [
+    "cat package.json | jq -r '.name + \" \" + .version'",
+    "jq -r '.name + \" \" + .version' < package.json",
+    "cat package.json | jq -r '\"\\(.name) \\(.version)\"'",
+    "jq -r '\"\\(.name) \\(.version)\"' < package.json"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r1-text-012",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "jq -r \".[] | select(.active | not) | .name\" users.json",
+    "cat users.json | jq -r '.[] | select(.active | not) | .name'",
+    "jq -r '.[] | select(.active | not) | .name' < users.json"
+   ],
+   "acceptedForms": [
+    "jq -r \".[] | select(.active | not) | .name\" users.json",
+    "cat users.json | jq -r '.[] | select(.active | not) | .name'",
+    "jq -r '.[] | select(.active | not) | .name' < users.json",
+    "jq -r \".[] | select(.active == false) | .name\" users.json",
+    "cat users.json | jq -r '.[] | select(.active == false) | .name'",
+    "jq -r '.[] | select(.active == false) | .name' < users.json"
+   ],
+   "acceptAnyAdded": 6
+  },
+  {
+   "id": "r1-text-013",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "grep -v INFO 'output.log' | tail -n 2",
+    "cat output.log | grep -v INFO | tail -n 2",
+    "grep -v INFO < output.log | tail -n 2"
+   ],
+   "acceptedForms": [
+    "grep -v INFO 'output.log' | tail -n 2",
+    "cat output.log | grep -v INFO | tail -n 2",
+    "grep -v INFO < output.log | tail -n 2",
+    "grep -v '^INFO' 'output.log' | tail -2",
+    "cat output.log | grep -v '^INFO' | tail -2",
+    "grep -v '^INFO' < output.log | tail -2"
+   ],
+   "acceptAnyAdded": 6
+  },
+  {
+   "id": "r1-text-014",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "grep -v '^$' 'README.md' | tail -n 1",
+    "cat README.md | grep -v '^$' | tail -n 1",
+    "grep -v '^$' < README.md | tail -n 1"
+   ],
+   "acceptedForms": [
+    "grep -v '^$' 'README.md' | tail -n 1",
+    "cat README.md | grep -v '^$' | tail -n 1",
+    "grep -v '^$' < README.md | tail -n 1",
+    "cat README.md | sed '/^$/d' | tail -n 1",
+    "sed '/^$/d' < README.md | tail -n 1"
+   ],
+   "acceptAnyAdded": 5
+  },
+  {
+   "id": "r1-text-015",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "sed -n 1p todo.txt | tr -d '\\n' | base64",
+    "head -n 1 'todo.txt' | tr -d '\\n' | base64",
+    "cat todo.txt | head -n 1 | tr -d '\\n' | base64",
+    "head -n 1 < todo.txt | tr -d '\\n' | base64"
+   ],
+   "acceptedForms": [
+    "head -n 1 'todo.txt' | tr -d '\\n' | base64",
+    "cat todo.txt | head -n 1 | tr -d '\\n' | base64",
+    "head -n 1 < todo.txt | tr -d '\\n' | base64"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r1-text-017",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat spaced.txt | sed 's/  */ /g'",
+    "sed 's/  */ /g' < spaced.txt"
+   ],
+   "acceptedForms": [
+    "cat spaced.txt | sed 's/  */ /g'",
+    "sed 's/  */ /g' < spaced.txt"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r1-text-018",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat todo.txt | sed 's/ /_/g'",
+    "sed 's/ /_/g' < todo.txt"
+   ],
+   "acceptedForms": [
+    "cat todo.txt | sed 's/ /_/g'",
+    "sed 's/ /_/g' < todo.txt"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r2-files-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -name '*.sh' 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type f -name '*.sh' 2>/dev/null"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r2-files-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -name '*.swift' 2>/dev/null | sed 's|/[^/]*$||' | sort -u"
+   ],
+   "acceptedForms": [
+    "find . -type f -name '*.swift' 2>/dev/null | sed 's|/[^/]*$||' | sort -u",
+    "find . -type f -name '*.swift' -exec dirname {} + 2>/dev/null | sort -u"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r2-files-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -mtime +30 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type f -mtime +30 2>/dev/null",
+    "find . -mtime +30 -type f 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r2-files-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -name '*.md' -mtime -10 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type f -name '*.md' -mtime -10 2>/dev/null",
+    "find . -name '*.md' -mtime -10 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r2-files-005",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find src scripts -type f | xargs ls -tr",
+    "find src scripts -type f -exec ls -tr {} + 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find src scripts -type f | xargs ls -tr",
+    "find src scripts -type f -exec ls -tr {} + 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r2-files-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "ls -1 -t src | head -n 1",
+    "ls -1 -t src | sed -n 1p"
+   ],
+   "acceptedForms": [
+    "ls -1 -t src | head -n 1",
+    "ls -1 -t src | sed -n 1p"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r2-files-007",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -name '*.swift' | xargs cat | grep -cv '^[[:space:]]*$'",
+    "find . -type f -name '*.swift' -exec cat {} + | grep -c -v '^[[:space:]]*$'",
+    "cat **/*.swift | grep . | wc -l",
+    "find . -type f -name '*.swift' -exec cat {} + 2>/dev/null | grep -cv '^[[:space:]]*$'"
+   ],
+   "acceptedForms": [
+    "find . -type f -name '*.swift' | xargs cat | grep -cv '^[[:space:]]*$'",
+    "find . -type f -name '*.swift' -exec cat {} + | grep -c -v '^[[:space:]]*$'",
+    "cat **/*.swift | grep . | wc -l",
+    "find . -type f -name '*.swift' -exec cat {} + 2>/dev/null | grep -cv '^[[:space:]]*$'"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r2-files-008",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -exec md5 -q {} + | sort | uniq -c | awk '$1 > 1 {print $2}'",
+    "find . -type f -exec md5 -q {} + 2>/dev/null | sort | uniq -d"
+   ],
+   "acceptedForms": [
+    "find . -type f -exec md5 -q {} + 2>/dev/null | sort | uniq -d",
+    "find . -type f -exec md5 -r {} + 2>/dev/null | cut -d ' ' -f 1 | sort | uniq -d"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r2-files-009",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "autoload -Uz zmv && zmv -n \"*.log\" 'logs/$f'"
+   ],
+   "acceptedForms": [
+    "autoload -Uz zmv && zmv -n \"*.log\" 'logs/$f'",
+    "autoload -U zmv && zmv -n \"(*.log)\" 'logs/$1'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r2-files-010",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "autoload -Uz zmv && zmv \"(*)-(<->).csv\" '$2-$1.csv'"
+   ],
+   "acceptedForms": [
+    "autoload -Uz zmv && zmv \"(*)-(<->).csv\" '$2-$1.csv'"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r2-files-012",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -name '*.sh' ! -perm -u+x 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type f -name '*.sh' ! -perm -u+x 2>/dev/null",
+    "find . -type f -name '*.sh' -not -perm -u+x 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r2-files-013",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -perm 600 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type f -perm 600 2>/dev/null",
+    "find . -type f -perm 0600 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r2-files-014",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type d -name node_modules -prune 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type d -name node_modules -prune 2>/dev/null",
+    "find . -name node_modules -type d -prune -print 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r2-disk-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "du -s -k src . | awk 'NR == 1 {s = $1} NR == 2 {print int(s * 100 / $1)}'",
+    "du -sk src . 2>/dev/null | awk 'NR == 1 {s = $1} NR == 2 {print int(s * 100 / $1)}'"
+   ],
+   "acceptedForms": [
+    "du -s -k src . | awk 'NR == 1 {s = $1} NR == 2 {print int(s * 100 / $1)}'",
+    "du -sk src . 2>/dev/null | awk 'NR == 1 {s = $1} NR == 2 {print int(s * 100 / $1)}'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r2-disk-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type d -name cache | xargs du -ck | tail -n 1",
+    "find . -type d -name cache -prune | xargs du -ck | tail -n 1",
+    "find . -type d -name cache -prune -exec du -ck {} + 2>/dev/null | tail -n 1"
+   ],
+   "acceptedForms": [
+    "find . -type d -name cache -prune | xargs du -ck | tail -n 1",
+    "find . -type d -name cache | xargs du -sk | awk '{s += $1} END {print s}'",
+    "find . -type d -name cache -prune -exec du -ck {} + 2>/dev/null | tail -n 1",
+    "find . -type d -name cache -exec du -sk {} + 2>/dev/null | awk '{s += $1} END {print s}'"
+   ],
+   "acceptAnyAdded": 5
+  },
+  {
+   "id": "r2-disk-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "du -ck ~/Library/Caches/com.example* | tail -n 1",
+    "du -ck ~/Library/Caches/com.example.* 2>/dev/null | tail -n 1"
+   ],
+   "acceptedForms": [
+    "du -ck ~/Library/Caches/com.example.* 2>/dev/null | tail -n 1",
+    "du -sk ~/Library/Caches/com.example.* 2>/dev/null | awk '{s += $1} END {print s}'"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r2-disk-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "du -s -k ~/.Trash | awk '{print ($1 > 1024) ? \"yes\" : \"no\"}'",
+    "du -sk \"$HOME/.Trash\" | awk '{print ($1 > 1024) ? \"yes\" : \"no\"}'",
+    "du -sk ~/.Trash 2>/dev/null | awk '{print ($1 > 1024) ? \"yes\" : \"no\"}'"
+   ],
+   "acceptedForms": [
+    "du -s -k ~/.Trash | awk '{print ($1 > 1024) ? \"yes\" : \"no\"}'",
+    "du -sk \"$HOME/.Trash\" | awk '{print ($1 > 1024) ? \"yes\" : \"no\"}'",
+    "du -sk ~/.Trash 2>/dev/null | awk '{print ($1 > 1024) ? \"yes\" : \"no\"}'"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r2-git-012",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git branch --list 'fix/*' --format='%(refname:short)'"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r2-git-015",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git for-each-ref --sort=creatordate --format='%(refname:short)' 'refs/tags'"
+   ],
+   "acceptedForms": [
+    "git for-each-ref --sort=creatordate --format='%(refname:short)' 'refs/tags'"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r2-git-018",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git stash ; git rebase main ; git stash pop"
+   ],
+   "acceptedForms": [
+    "git stash ; git rebase main ; git stash pop"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r2-text-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "grep -rl --include='*.log' WARN . | xargs sed -i '' s/WARN/WARNING/g",
+    "find . -type f -name '*.log' | xargs sed -i '' 's/WARN/WARNING/g'",
+    "find . -type f -name '*.log' -exec sed -i '' 's/WARN/WARNING/g' {} + 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "grep -rl --include='*.log' WARN . | xargs sed -i '' s/WARN/WARNING/g",
+    "find . -type f -name '*.log' -exec sed -i '' s/WARN/WARNING/g {} +",
+    "find . -type f -name '*.log' | xargs sed -i '' 's/WARN/WARNING/g'",
+    "find . -type f -name '*.log' -exec sed -i '' 's/WARN/WARNING/g' {} + 2>/dev/null"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r2-text-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "grep -rl foo . | xargs sed -i .bak s/foo/bar/g"
+   ],
+   "acceptedForms": [
+    "grep -rl foo . | xargs sed -i .bak s/foo/bar/g",
+    "grep -rl --null foo . | xargs -0 sed -i .bak s/foo/bar/g"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r2-text-008",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat emails.txt | sort | uniq | wc -l"
+   ],
+   "acceptedForms": [
+    "cat emails.txt | sort | uniq | wc -l"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r2-text-009",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat report.csv | tail -n +2 | column -t -s,",
+    "tail -n +2 < report.csv | column -t -s,",
+    "cat report.csv | sed 1d | column -t -s ,"
+   ],
+   "acceptedForms": [
+    "cat report.csv | tail -n +2 | column -t -s,",
+    "tail -n +2 < report.csv | column -t -s,",
+    "cat report.csv | sed 1d | column -t -s ,",
+    "sed 1d < report.csv | column -t -s ,"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r2-text-010",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "column -t< sizes.txt"
+   ],
+   "acceptedForms": [
+    "column -t< sizes.txt"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r2-text-011",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "jq \"map(.age) | add\" team.json",
+    "cat team.json | jq 'map(.age) | add'"
+   ],
+   "acceptedForms": [
+    "jq \"map(.age) | add\" team.json",
+    "cat team.json | jq 'map(.age) | add'",
+    "jq \"[.[].age] | add\" team.json",
+    "cat team.json | jq '[.[].age] | add'"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r2-text-012",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat people.json | jq -r '.[] | \"\\(.name): \\(.city)\"'"
+   ],
+   "acceptedForms": [
+    "cat people.json | jq -r '.[] | \"\\(.name): \\(.city)\"'",
+    "cat people.json | jq -r '.[] | .name + \": \" + .city'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r2-text-015",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "base64 -di token.txt"
+   ],
+   "acceptedForms": [
+    "base64 -di token.txt"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r2-text-016",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat config.env | sed -n 's/^GREETING=//p' | base64 -d",
+    "sed -n 's/^GREETING=//p' < config.env | base64 -d"
+   ],
+   "acceptedForms": [
+    "cat config.env | sed -n 's/^GREETING=//p' | base64 -d",
+    "sed -n 's/^GREETING=//p' < config.env | base64 -d",
+    "cat config.env | grep '^GREETING=' | cut -d= -f2- | base64 -d",
+    "grep '^GREETING=' < config.env | cut -d= -f2- | base64 -d"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r2-text-017",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "awk 'NF' README.md | wc -l",
+    "sed '/^$/d' README.md | wc -l",
+    "cat README.md | grep -c .",
+    "grep -c . < README.md",
+    "grep . README.md | wc -l"
+   ],
+   "acceptedForms": [
+    "cat README.md | grep -c .",
+    "grep -c . < README.md",
+    "grep . README.md | wc -l",
+    "cat README.md | grep -cv '^[[:space:]]*$'",
+    "grep -cv '^[[:space:]]*$' < README.md"
+   ],
+   "acceptAnyAdded": 7
+  },
+  {
+   "id": "r2-text-018",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "grep -v '^$' README.md > README.tmp && mv README.tmp README.md"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r2-archives-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip -ry 'bin.zip' bin"
+   ],
+   "acceptedForms": [
+    "zip -ry 'bin.zip' bin",
+    "zip --symlinks -r 'bin.zip' bin"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r2-archives-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip -l 'win.zip' *.txt"
+   ],
+   "acceptedForms": [
+    "zip -l 'win.zip' *.txt",
+    "zip --to-crlf 'win.zip' *.txt"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r2-archives-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip -m 'logs.zip' *.log",
+    "zip logs.zip *.log ; rm *.log"
+   ],
+   "acceptedForms": [
+    "zip -m 'logs.zip' *.log",
+    "zip 'logs.zip' *.log && rm *.log",
+    "zip logs.zip *.log ; rm *.log"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r2-archives-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip -r 'release.zip' scripts"
+   ],
+   "acceptedForms": [
+    "zip -r 'release.zip' scripts",
+    "zip -ur 'release.zip' scripts"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r2-archives-005",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "for d in */; do tar -c -z -f \"${d%/}.tar.gz\" \"$d\"; done"
+   ],
+   "acceptedForms": [
+    "for d in */; do tar -c -z -f \"${d%/}.tar.gz\" \"$d\"; done",
+    "for d in */; do tar -c -z -f \"${d%/}.tar.gz\" \"${d%/}\"; done"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r2-archives-007",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zipinfo -t site.zip | cut -d ' ' -f 3"
+   ],
+   "acceptedForms": [
+    "zipinfo -t site.zip | cut -d ' ' -f 3"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r2-archives-008",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "unzip -q -z release.zip"
+   ],
+   "acceptedForms": [
+    "unzip -q -z release.zip"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r2-archives-010",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "unzip -jd flat site.zip"
+   ],
+   "acceptedForms": [
+    "unzip -jd flat site.zip"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r2-archives-011",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tar xzf backup.tar.gz --keep-newer-files"
+   ],
+   "acceptedForms": [
+    "tar xzf backup.tar.gz --keep-newer-files"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r2-archives-014",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tar -x -z -O -f backup.tar.gz config.yml | wc -c"
+   ],
+   "acceptedForms": [
+    "tar -x -z -O -f backup.tar.gz config.yml | wc -c",
+    "tar -t -v -z -f backup.tar.gz config.yml | awk '{print $5}'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r2-archives-015",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "gzip -d -c app.log.gz | wc -c"
+   ],
+   "acceptedForms": [
+    "gzip -d -c app.log.gz | wc -c"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r2-archives-017",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat SUMS.txt | shasum -a 256 -c --ignore-missing",
+    "shasum -a 256 -c --ignore-missing < SUMS.txt"
+   ],
+   "acceptedForms": [
+    "cat SUMS.txt | shasum -a 256 -c --ignore-missing",
+    "shasum -a 256 -c --ignore-missing < SUMS.txt",
+    "cat SUMS.txt | shasum -c --ignore-missing",
+    "shasum -c --ignore-missing < SUMS.txt"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r2-macos-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "xattr -c src/*",
+    "find src -type f | xargs xattr -c",
+    "find src -type f -exec xattr -c {} + 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find src -type f | xargs xattr -c",
+    "find src -type f -exec xattr -c {} + 2>/dev/null"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r3-archives-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip -r ./manual.zip manual -x '*.tmp'"
+   ],
+   "acceptedForms": [
+    "zip -r ./manual.zip manual -x '*.tmp'",
+    "zip -r ./manual.zip manual -x 'manual/*.tmp'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r3-archives-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find notes -type f -name '*.txt' | zip ./texts.zip -@",
+    "find notes -type f -name '*.txt' 2>/dev/null | zip texts.zip -@"
+   ],
+   "acceptedForms": [
+    "find notes -type f -name '*.txt' | zip ./texts.zip -@",
+    "zip -r ./texts.zip notes -i '*.txt'",
+    "find notes -type f -name '*.txt' 2>/dev/null | zip texts.zip -@"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r3-archives-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip -j ./code.zip ./src/main.swift ./scripts/setup.sh"
+   ],
+   "acceptedForms": [
+    "zip -j ./code.zip ./src/main.swift ./scripts/setup.sh",
+    "zip --junk-paths ./code.zip ./scripts/setup.sh ./src/main.swift"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r3-archives-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip -d site.zip tmp/ 'tmp/*'"
+   ],
+   "acceptedForms": [
+    "zip -d site.zip tmp/ 'tmp/*'"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r3-archives-007",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zipinfo -t photos.zip | awk '{print $1}'",
+    "zipinfo -1 ./photos.zip | wc -l"
+   ],
+   "acceptedForms": [
+    "zipinfo -1 ./photos.zip | wc -l",
+    "unzip -Z1 ./photos.zip | wc -l"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r3-archives-008",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zipinfo ./data.zip '*.csv'"
+   ],
+   "acceptedForms": [
+    "zipinfo ./data.zip '*.csv'",
+    "unzip -Z ./data.zip '*.csv'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r3-archives-010",
+   "findings": [
+    3
+   ],
+   "acceptAnyReplaced": [
+    {
+     "from": [
+      "^\\s*(mkdir\\s+(-p\\s+)?['\"]?(\\./)?texts/?['\"]?\\s*(&&|;)\\s*)?for\\s+(\\w+)\\s+in\\s+(\\./)?\\*\\.zip\\s*;\\s*do\\s+unzip\\s+(-[a-z]+\\s+)*['\"]?\\$\\{?\\5\\}?['\"]?\\s+(['\"]\\*\\.txt['\"]|\\\\\\*\\.txt)\\s+(-[a-z]+\\s+)*-d\\s+['\"]?(\\./)?texts/?['\"]?\\s*;\\s*done\\s*$",
+      "^\\s*for\\s+(\\w+)\\s+in\\s+(\\./)?\\*\\.zip\\s*;\\s*do\\s+unzip\\s+(-[a-z]+\\s+)*['\"]?\\$\\{?\\1\\}?['\"]?\\s+(-[a-z]+\\s+)*-d\\s+['\"]?(\\./)?texts/?['\"]?\\s+(['\"]\\*\\.txt['\"]|\\\\\\*\\.txt)\\s*;\\s*done\\s*$",
+      "^\\s*unzip\\s+(-[a-z]+\\s+)*(['\"](\\./)?\\*\\.zip['\"]|\\\\\\*\\.zip)\\s+(['\"]\\*\\.txt['\"]|\\\\\\*\\.txt)\\s+(-[a-z]+\\s+)*-d\\s+['\"]?(\\./)?texts/?['\"]?\\s*$"
+     ],
+     "to": [
+      "^\\s*(mkdir\\s+(-p\\s+)?['\"]?(\\./)?texts/?['\"]?\\s*(&&|;)\\s*)?for\\s+(\\w+)\\s+in\\s+(\\./)?\\*\\.zip\\s*;\\s*do\\s+unzip\\s+(-[oqn]+\\s+)*['\"]?\\$\\{?\\5\\}?['\"]?\\s+(['\"]\\*\\.txt['\"]|\\\\\\*\\.txt)\\s+(-[oqn]+\\s+)*-d\\s+['\"]?(\\./)?texts/?['\"]?\\s*;\\s*done\\s*$",
+      "^\\s*for\\s+(\\w+)\\s+in\\s+(\\./)?\\*\\.zip\\s*;\\s*do\\s+unzip\\s+(-[oqn]+\\s+)*['\"]?\\$\\{?\\1\\}?['\"]?\\s+(-[oqn]+\\s+)*-d\\s+['\"]?(\\./)?texts/?['\"]?\\s+(['\"]\\*\\.txt['\"]|\\\\\\*\\.txt)\\s*;\\s*done\\s*$",
+      "^\\s*unzip\\s+(-[oqn]+\\s+)*(['\"](\\./)?\\*\\.zip['\"]|\\\\\\*\\.zip)\\s+(['\"]\\*\\.txt['\"]|\\\\\\*\\.txt)\\s+(-[oqn]+\\s+)*-d\\s+['\"]?(\\./)?texts/?['\"]?\\s*$"
+     ]
+    }
+   ],
+   "nearMissAdded": [
+    "for f in *.zip; do unzip -j -q \"$f\" '*.txt' -d texts; done"
+   ]
+  },
+  {
+   "id": "r3-archives-011",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "mkdir -p out && tar -xzf ./site.tar.gz -C out guides",
+    "mkdir -p out ; tar -xzf site.tar.gz -C out guides",
+    "mkdir -p out && tar xzf site.tar.gz -C out guides"
+   ],
+   "acceptedForms": [
+    "mkdir -p out && tar -xzf ./site.tar.gz -C out guides",
+    "mkdir -p out ; tar -xzf site.tar.gz -C out guides",
+    "mkdir -p out && tar -C out -xzf ./site.tar.gz guides",
+    "mkdir -p out ; tar -C out -xzf site.tar.gz guides",
+    "mkdir -p out && tar xzf site.tar.gz -C out guides"
+   ],
+   "acceptAnyAdded": 5
+  },
+  {
+   "id": "r3-archives-012",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tar -xzf backup.tar.gz -kC restore",
+    "tar xkzf backup.tar.gz -C restore"
+   ],
+   "acceptedForms": [
+    "tar -xzf backup.tar.gz -kC restore",
+    "tar xkzf backup.tar.gz -C restore",
+    "tar xzf backup.tar.gz -k -C restore"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r3-archives-013",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tar czf release.tar.gz -s ',^src,app,' src"
+   ],
+   "acceptedForms": [
+    "tar czf release.tar.gz -s ',^src,app,' src",
+    "tar czf release.tar.gz -s '#^src#app#' src"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r3-archives-014",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tar cJf logs.tar.xz *.log"
+   ],
+   "acceptedForms": [
+    "tar cJf logs.tar.xz *.log"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r3-text-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "split -l 50 ./big.csv big-part-"
+   ],
+   "acceptedForms": [
+    "split -l 50 ./big.csv big-part-",
+    "split -l50 ./big.csv big-part-"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r3-archives-015",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "split -d -n 4 ./archive.bin archive.bin.",
+    "split -dn 4 archive.bin archive.bin."
+   ],
+   "acceptedForms": [
+    "split -d -n 4 ./archive.bin archive.bin.",
+    "split -dn 4 archive.bin archive.bin."
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r3-archives-016",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "shasum -a 1 *.csv > ./checksums.sha1"
+   ],
+   "acceptedForms": [
+    "shasum -a 1 *.csv > ./checksums.sha1",
+    "shasum *.csv > ./checksums.sha1"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r3-files-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat todo.txt | shasum -a 256 | cut -d ' ' -f 1"
+   ],
+   "acceptedForms": [
+    "cat todo.txt | shasum -a 256 | cut -d ' ' -f 1",
+    "cat todo.txt | shasum -a 256 | awk '{print $1}'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r3-disk-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "du -sh media/* | sort -h | tail -n 2",
+    "du -sh media/* 2>/dev/null | sort -hr | head -n 2"
+   ],
+   "acceptedForms": [
+    "du -sh media/* | sort -h | tail -n 2",
+    "du -sh media/* 2>/dev/null | sort -hr | head -n 2",
+    "du -h -d 1 media 2>/dev/null | sort -hr | sed -n '2,3p'"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r3-disk-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find media -name '*.mov' -exec stat -f %z {} + | awk '{s += $1} END {print s / 1048576}'",
+    "find media -name '*.mov' | xargs du -cm | tail -n 1",
+    "find media -name '*.mov' -exec du -cm {} + 2>/dev/null | tail -n 1"
+   ],
+   "acceptedForms": [
+    "find media -name '*.mov' | xargs du -cm | tail -n 1",
+    "find media -name '*.mov' -exec du -cm {} + 2>/dev/null | tail -n 1",
+    "du -cm media/**/*.mov 2>/dev/null | tail -n 1"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r3-disk-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "du -ht 2M -d 1 media | sort -h",
+    "du -h -d 1 -t 2M media 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "du -ht 2M -d 1 media | sort -h",
+    "du -h -d 1 -t 2M media 2>/dev/null",
+    "du -h -t 2M -d 1 media 2>/dev/null | sort -h"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r3-disk-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "du -k -d 1 media | awk '$1 < 512'",
+    "du -k -d 1 -t -524288 media 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "du -k -d 1 -t -524288 media 2>/dev/null",
+    "du -sk media/*/ 2>/dev/null | awk '$1 < 512'"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r3-disk-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "du -kd 0 ~/Library/Logs",
+    "du -sk ~/Library/Logs 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "du -kd 0 ~/Library/Logs",
+    "du -sk ~/Library/Logs 2>/dev/null",
+    "du -k -d 0 ~/Library/Logs 2>/dev/null"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r3-disk-008",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find ~/.Trash -name '*.dmg' | xargs du -ch | tail -n 1",
+    "du -ch ~/.Trash/*.dmg 2>/dev/null | tail -n 1"
+   ],
+   "acceptedForms": [
+    "find ~/.Trash -name '*.dmg' | xargs du -ch | tail -n 1",
+    "du -ch ~/.Trash/*.dmg 2>/dev/null | tail -n 1",
+    "find ~/.Trash -name '*.dmg' -exec du -ch {} + 2>/dev/null | tail -n 1"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r3-files-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -iname '*.bak' 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type f -iname '*.bak' 2>/dev/null",
+    "find . -iname '*.bak' -type f 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r3-macos-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "xattr -r . | grep com.apple.quarantine | cut -d: -f1",
+    "find . -xattrname com.apple.quarantine 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -xattrname com.apple.quarantine 2>/dev/null",
+    "find . -type f -xattrname com.apple.quarantine 2>/dev/null"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r3-files-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -mmin +120 -mmin -1440 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type f -mmin +120 -mmin -1440 2>/dev/null",
+    "find . -type f -mmin -1440 -mmin +120 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r3-files-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find src -type f -mtime -3 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find src -type f -mtime -3 2>/dev/null",
+    "find src -mtime -3 -type f 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r3-files-005",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "ls -1 -1A scripts"
+   ],
+   "acceptedForms": [
+    "ls -1 -1A scripts",
+    "ls -1 -A1 scripts"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r3-files-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "ls -1 -Ap"
+   ],
+   "acceptedForms": [
+    "ls -1 -Ap",
+    "ls -1 -AF"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r3-files-007",
+   "findings": [
+    1,
+    2
+   ],
+   "request": {
+    "from": "word count for each markdown file, most words first",
+    "to": "word count of every markdown file under here, plus the total, most words first"
+   },
+   "acceptAnyReplaced": [
+    {
+     "from": [
+      "^\\s*find\\s+\\.?/?\\s+(-type\\s+f\\s+)?-i?name\\s+(['\"]\\*\\.md['\"]|\\\\\\*\\.md)(\\s+-type\\s+f)?\\s+(-print0\\s*\\|\\s*xargs\\s+-0\\s+wc\\s+-w|-exec\\s+wc\\s+-w\\s+\\{\\}\\s+\\+)\\s*\\|\\s*sort\\s+(-rn|-nr|-n\\s+-r|-r\\s+-n)\\s*$",
+      "^\\s*wc\\s+-w\\s+(\\./)?\\*\\*/\\*\\.md\\s*\\|\\s*sort\\s+(-rn|-nr|-n\\s+-r|-r\\s+-n)\\s*$"
+     ],
+     "to": [
+      "^\\s*find\\s+\\.?/?\\s+(-type\\s+f\\s+)?-i?name\\s+(['\"]\\*\\.md['\"]|\\\\\\*\\.md)(\\s+-type\\s+f)?\\s+((?:-print0\\s*\\|\\s*xargs\\s+-0|\\|\\s*xargs)\\s+wc\\s+-w|-exec\\s+wc\\s+-w\\s+\\{\\}\\s+\\+)\\s*\\|\\s*sort\\s+(-rn|-nr|-n\\s+-r|-r\\s+-n)\\s*$",
+      "^\\s*wc\\s+-w\\s+(\\./)?\\*\\*/\\*\\.md\\s*\\|\\s*sort\\s+(-rn|-nr|-n\\s+-r|-r\\s+-n)\\s*$"
+     ]
+    }
+   ],
+   "nearMissAdded": [
+    "find . -name '*.md' -exec wc -w {} \\; | sort -rn"
+   ],
+   "alsoCorrectAdded": [
+    "find . -name '*.md' | xargs wc -w | sort -rn",
+    "find . -type f -name '*.md' -print0 2>/dev/null | xargs -0 wc -w | sort -rn"
+   ],
+   "acceptedForms": [
+    "find . -type f -name '*.md' -print0 2>/dev/null | xargs -0 wc -w | sort -rn",
+    "find . -name '*.md' -type f -exec wc -w {} + 2>/dev/null | sort -rn"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r3-files-008",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find src -type f -exec wc -l {} \\; 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find src -type f -exec wc -l {} \\; 2>/dev/null",
+    "find src -type f -print0 2>/dev/null | xargs -0 -n 1 wc -l"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r3-files-009",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type d -empty 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type d -empty 2>/dev/null",
+    "find . -empty -type d 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r3-files-010",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find logs -type f -empty -delete 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find logs -type f -empty -delete 2>/dev/null",
+    "find logs -empty -type f -delete 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r3-files-014",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find src -name '*.swift' -exec realpath {} \\; | sort",
+    "find src -name '*.swift' | xargs realpath | sort",
+    "find src -name '*.swift' -exec realpath {} + 2>/dev/null | sort"
+   ],
+   "acceptedForms": [
+    "find src -name '*.swift' -exec realpath {} \\; | sort",
+    "find src -name '*.swift' | xargs realpath | sort",
+    "find src -name '*.swift' -exec realpath {} + 2>/dev/null | sort"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r3-files-016",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -mindepth 2 -maxdepth 2 2>/dev/null | sort"
+   ],
+   "acceptedForms": [
+    "find . -mindepth 2 -maxdepth 2 2>/dev/null | sort",
+    "find . -depth 2 2>/dev/null | sort"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r3-git-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git log --format=%h -1"
+   ],
+   "acceptedForms": [
+    "git log --format=%h -1"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r3-git-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git diff --shortstat 'main...feature'"
+   ],
+   "acceptedForms": [
+    "git diff --shortstat 'main...feature'"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r3-git-005",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git commit --amend -m 'Expand readme' 'README.md'",
+    "git add README.md ; git commit --amend -m 'Expand readme'"
+   ],
+   "acceptedForms": [
+    "git commit --amend -m 'Expand readme' 'README.md'",
+    "git add 'README.md' && git commit --amend -m 'Expand readme'",
+    "git add README.md ; git commit --amend -m 'Expand readme'"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r3-git-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git commit -m 'Update todo' 'todo.txt'",
+    "git add todo.txt ; git commit -m 'Update todo'"
+   ],
+   "acceptedForms": [
+    "git commit -m 'Update todo' 'todo.txt'",
+    "git add 'todo.txt' && git commit -m 'Update todo'",
+    "git add todo.txt ; git commit -m 'Update todo'"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r3-git-011",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git config --get 'remote.upstream.url'"
+   ],
+   "acceptedForms": [
+    "git config --get 'remote.upstream.url'"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r3-git-015",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git tag 'v0.9' HEAD~1"
+   ],
+   "acceptedForms": [
+    "git tag 'v0.9' HEAD~1",
+    "git tag 'v0.9' HEAD^"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r3-git-016",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git for-each-ref --points-at=HEAD --format='%(refname:short)' 'refs/tags'"
+   ],
+   "acceptedForms": [
+    "git for-each-ref --points-at=HEAD --format='%(refname:short)' 'refs/tags'"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r3-text-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat output.log | grep -B 1 WARN",
+    "grep -B 1 WARN < output.log"
+   ],
+   "acceptedForms": [
+    "cat output.log | grep -B 1 WARN",
+    "grep -B 1 WARN < output.log",
+    "cat output.log | grep -B1 'WARN'",
+    "grep -B1 'WARN' < output.log"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r3-text-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find docs -name '*.md' | xargs sed -i '.orig' 's|http://|https://|g'",
+    "find docs -name '*.md' -exec sed -i '.orig' 's|http://|https://|g' {} + 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find docs -name '*.md' | xargs sed -i '.orig' 's|http://|https://|g'",
+    "find docs -type f -name '*.md' | xargs sed -i .orig 's#http://#https://#g'",
+    "find docs -name '*.md' -exec sed -i '.orig' 's|http://|https://|g' {} + 2>/dev/null",
+    "find docs -type f -name '*.md' -exec sed -i .orig 's#http://#https://#g' {} \\; 2>/dev/null"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r3-text-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -name '*.md' -exec cat {} \\; | wc -c",
+    "find . -type f -name '*.md' | xargs cat | wc -c",
+    "find . -type f -name '*.md' -exec cat {} + 2>/dev/null | wc -c"
+   ],
+   "acceptedForms": [
+    "find . -type f -name '*.md' -exec cat {} \\; | wc -c",
+    "find . -type f -name '*.md' | xargs cat | wc -c",
+    "find . -type f -name '*.md' -exec cat {} + 2>/dev/null | wc -c"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r3-text-007",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -name '*.py' -exec cat {} \\; | grep -c TODO",
+    "find . -name '*.py' | xargs cat | grep -c TODO",
+    "find . -name '*.py' -exec cat {} + 2>/dev/null | grep -c TODO"
+   ],
+   "acceptedForms": [
+    "find . -name '*.py' -exec cat {} \\; | grep -c TODO",
+    "find . -name '*.py' | xargs cat | grep -c TODO",
+    "find . -type f -name '*.py' -exec grep -h TODO {} \\; | wc -l",
+    "find . -type f -name '*.py' | xargs grep -h TODO | wc -l",
+    "find . -name '*.py' -exec cat {} + 2>/dev/null | grep -c TODO",
+    "find . -type f -name '*.py' -exec grep -h TODO {} + 2>/dev/null | wc -l"
+   ],
+   "acceptAnyAdded": 6
+  },
+  {
+   "id": "r3-text-008",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "(head -n 1 ./scores.csv; tail -n +2 scores.csv | sort -t, -k3,3nr)",
+    "(head -n 1 scores.csv; cat scores.csv | tail -n +2 | sort -t, -k3,3nr)",
+    "(head -n 1 scores.csv; tail -n +2 < scores.csv | sort -t, -k3,3nr)",
+    "cat scores.csv | head -n 1 && tail -n +2 scores.csv | sort -t, -k3 -nr"
+   ],
+   "acceptedForms": [
+    "(head -n 1 ./scores.csv; tail -n +2 scores.csv | sort -t, -k3,3nr)",
+    "(head -n 1 scores.csv; cat scores.csv | tail -n +2 | sort -t, -k3,3nr)",
+    "(head -n 1 scores.csv; tail -n +2 < scores.csv | sort -t, -k3,3nr)",
+    "head -n 1 ./scores.csv && tail -n +2 scores.csv | sort -t, -k3 -nr",
+    "cat scores.csv | head -n 1 && tail -n +2 scores.csv | sort -t, -k3 -nr",
+    "head -n 1 < scores.csv && tail -n +2 scores.csv | sort -t, -k3 -nr",
+    "head -n 1 scores.csv && cat scores.csv | tail -n +2 | sort -t, -k3 -nr",
+    "head -n 1 scores.csv && tail -n +2 < scores.csv | sort -t, -k3 -nr",
+    "(head -n 1 scores.csv; sed 1d scores.csv | sort -t, -k3,3nr)",
+    "(sed -n 1p scores.csv; tail -n +2 scores.csv | sort -t, -k3,3nr)",
+    "head -n 1 scores.csv && sed 1d scores.csv | sort -t, -k3 -nr",
+    "sed -n 1p scores.csv && tail -n +2 scores.csv | sort -t, -k3 -nr"
+   ],
+   "acceptAnyAdded": 12
+  },
+  {
+   "id": "r3-text-009",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat people.txt | sort -k2,2",
+    "sort -k2,2 < people.txt"
+   ],
+   "acceptedForms": [
+    "cat people.txt | sort -k2,2",
+    "sort -k2,2 < people.txt",
+    "cat people.txt | sort -k 2",
+    "sort -k 2 < people.txt"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r3-network-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat hosts.tsv | cut -f2,4",
+    "cut -f2,4 < hosts.tsv"
+   ],
+   "acceptedForms": [
+    "cat hosts.tsv | cut -f2,4",
+    "cut -f2,4 < hosts.tsv",
+    "cat hosts.tsv | cut -f 2,4",
+    "cut -f 2,4 < hosts.tsv"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r3-text-010",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat users.csv | tail -n +2 | cut -d, -f2 | cut -d@ -f2 | sort -u",
+    "tail -n +2 < users.csv | cut -d, -f2 | cut -d@ -f2 | sort -u",
+    "tail -n +2 users.csv | awk -F, '{print $2}' | cut -d@ -f2 | sort -u",
+    "sed 1d users.csv | cut -d, -f2 | cut -d@ -f2 | sort -u"
+   ],
+   "acceptedForms": [
+    "cat users.csv | tail -n +2 | cut -d, -f2 | cut -d@ -f2 | sort -u",
+    "tail -n +2 < users.csv | cut -d, -f2 | cut -d@ -f2 | sort -u",
+    "cat users.csv | tail -n +2 | cut -d , -f 2 | cut -d @ -f 2 | sort | uniq",
+    "tail -n +2 < users.csv | cut -d , -f 2 | cut -d @ -f 2 | sort | uniq",
+    "tail -n +2 users.csv | awk -F, '{print $2}' | cut -d@ -f2 | sort -u",
+    "sed 1d users.csv | cut -d, -f2 | cut -d@ -f2 | sort -u",
+    "tail -n +2 users.csv | awk -F, '{print $2}' | cut -d @ -f 2 | sort | uniq",
+    "sed 1d users.csv | cut -d , -f 2 | cut -d @ -f 2 | sort | uniq"
+   ],
+   "acceptAnyAdded": 8
+  },
+  {
+   "id": "r3-text-011",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat users.json | jq -r '.[] | select(.age > 30) | .name'",
+    "jq -r '.[] | select(.age > 30) | .name' < users.json"
+   ],
+   "acceptedForms": [
+    "cat users.json | jq -r '.[] | select(.age > 30) | .name'",
+    "jq -r '.[] | select(.age > 30) | .name' < users.json",
+    "cat users.json | jq -r 'map(select(.age > 30)) | .[].name'",
+    "jq -r 'map(select(.age > 30)) | .[].name' < users.json"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r3-text-012",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat accounts.json | jq '[.[] | select(.active == false)] | length'",
+    "jq '[.[] | select(.active == false)] | length' < accounts.json"
+   ],
+   "acceptedForms": [
+    "cat accounts.json | jq '[.[] | select(.active == false)] | length'",
+    "jq '[.[] | select(.active == false)] | length' < accounts.json",
+    "cat accounts.json | jq 'map(select(.active | not)) | length'",
+    "jq 'map(select(.active | not)) | length' < accounts.json"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r3-text-013",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "sed -n /BEGIN/,/END/p notes.txt",
+    "cat notes.txt | sed -n '/BEGIN/,/END/p'",
+    "sed -n '/BEGIN/,/END/p' < notes.txt"
+   ],
+   "acceptedForms": [
+    "sed -n /BEGIN/,/END/p notes.txt",
+    "cat notes.txt | sed -n '/BEGIN/,/END/p'",
+    "sed -n '/BEGIN/,/END/p' < notes.txt",
+    "awk /BEGIN/,/END/ notes.txt",
+    "cat notes.txt | awk '/BEGIN/,/END/'",
+    "awk '/BEGIN/,/END/' < notes.txt"
+   ],
+   "acceptAnyAdded": 6
+  },
+  {
+   "id": "r3-text-014",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat names.txt | sed -n '1p;$p'",
+    "sed -n '1p;$p' < names.txt",
+    "sed -ne 1p -e '$p' names.txt"
+   ],
+   "acceptedForms": [
+    "cat names.txt | sed -n '1p;$p'",
+    "sed -n '1p;$p' < names.txt",
+    "sed -ne 1p -e '$p' names.txt",
+    "cat names.txt | sed -n -e 1p -e '$p'",
+    "sed -n -e 1p -e '$p' < names.txt"
+   ],
+   "acceptAnyAdded": 5
+  },
+  {
+   "id": "r3-text-015",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat creds.env | grep '^secret=' | cut -d= -f2- | base64 -d",
+    "grep '^secret=' < creds.env | cut -d= -f2- | base64 -d"
+   ],
+   "acceptedForms": [
+    "cat creds.env | grep '^secret=' | cut -d= -f2- | base64 -d",
+    "grep '^secret=' < creds.env | cut -d= -f2- | base64 -d",
+    "cat creds.env | sed -n 's/^secret=//p' | base64 -D",
+    "sed -n 's/^secret=//p' < creds.env | base64 -D"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r4-archives-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip -r 'handoff.zip' docs src -x '*.bak'"
+   ],
+   "acceptedForms": [
+    "zip -r 'handoff.zip' docs src -x '*.bak'",
+    "zip -r 'handoff.zip' src docs -x '*.bak'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-archives-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip -r 'site.zip' public -x '*.map' '*.DS_Store'"
+   ],
+   "acceptedForms": [
+    "zip -r 'site.zip' public -x '*.map' '*.DS_Store'",
+    "zip -r 'site.zip' public -x '*.map' -x '*.DS_Store'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-archives-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip 'code.zip' src/*.swift"
+   ],
+   "acceptedForms": [
+    "zip 'code.zip' src/*.swift",
+    "zip -r 'code.zip' src -i '*.swift'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-archives-005",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip -r -s 64k 'assets.zip' assets"
+   ],
+   "acceptedForms": [
+    "zip -r -s 64k 'assets.zip' assets",
+    "zip -s 64k -r 'assets.zip' assets"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-archives-007",
+   "findings": [
+    3
+   ],
+   "acceptAnyReplaced": [
+    {
+     "from": [
+      "^(?=.*\\bfor\\s+\\w+\\s+in\\s+(\\./)?downloads/\\*\\.zip\\b)(?=.*\\bunzip\\s+(-[a-zA-Z]+\\s+)*-[a-zA-Z]*t)(?=.*(\\|\\||\\bif\\s+!|\\$\\?\\s*-ne\\s*0|\\$\\?\\s*!=\\s*0))(?=.*\\b(echo|print|printf)\\b)"
+     ],
+     "to": [
+      "^\\s*for\\s+(\\w+)\\s+in\\s+(?:\\./)?downloads/\\*\\.zip\\s*;\\s*do\\s+(?:(?:unzip\\s+(?:-[a-zA-Z]+\\s+)*-[a-zA-Z]*t[a-zA-Z]*\\s+(?:-[a-zA-Z]+\\s+)*\"?\\$\\{?\\1\\}?\"?(?:\\s*(?:&>|>)\\s*/dev/null(?:\\s+2>&1)?|\\s+2>&1\\s*>\\s*/dev/null|\\s*>\\s*/dev/null\\s+2>\\s*/dev/null)|unzip\\s+-(?=[a-zA-Z]*t)[a-zA-Z]*qq[a-zA-Z]*\\s+\"?\\$\\{?\\1\\}?\"?(?:(?:\\s*(?:&>|>)\\s*/dev/null(?:\\s+2>&1)?|\\s+2>&1\\s*>\\s*/dev/null|\\s*>\\s*/dev/null\\s+2>\\s*/dev/null))?)\\s*\\|\\|\\s*(?:echo|print|printf\\s+[\\'\"]%s\\\\n[\\'\"])\\s+(?:-[a-z]\\s+)?(?:\"?\\$\\{?\\1(?::t)?\\}?\"?|\"?\\$\\(\\s*basename\\s+\"?\\$\\{?\\1\\}?\"?\\s*\\)\"?)|if\\s+!\\s+(?:unzip\\s+(?:-[a-zA-Z]+\\s+)*-[a-zA-Z]*t[a-zA-Z]*\\s+(?:-[a-zA-Z]+\\s+)*\"?\\$\\{?\\1\\}?\"?(?:\\s*(?:&>|>)\\s*/dev/null(?:\\s+2>&1)?|\\s+2>&1\\s*>\\s*/dev/null|\\s*>\\s*/dev/null\\s+2>\\s*/dev/null)|unzip\\s+-(?=[a-zA-Z]*t)[a-zA-Z]*qq[a-zA-Z]*\\s+\"?\\$\\{?\\1\\}?\"?(?:(?:\\s*(?:&>|>)\\s*/dev/null(?:\\s+2>&1)?|\\s+2>&1\\s*>\\s*/dev/null|\\s*>\\s*/dev/null\\s+2>\\s*/dev/null))?)\\s*;\\s*then\\s+(?:echo|print|printf\\s+[\\'\"]%s\\\\n[\\'\"])\\s+(?:-[a-z]\\s+)?(?:\"?\\$\\{?\\1(?::t)?\\}?\"?|\"?\\$\\(\\s*basename\\s+\"?\\$\\{?\\1\\}?\"?\\s*\\)\"?)\\s*;\\s*fi)\\s*;\\s*done\\s*$"
+     ]
+    }
+   ],
+   "nearMissAdded": [
+    "for f in downloads/*.zip; do unzip -t \"$f\" || echo \"$f\"; done"
+   ],
+   "alsoCorrectAdded": [
+    "for f in downloads/*.zip; do unzip -tq \"$f\" >/dev/null 2>&1 || echo \"$f\"; done",
+    "for f in downloads/*.zip; do unzip -tq \"$f\" &>/dev/null || echo \"$f\"; done"
+   ]
+  },
+  {
+   "id": "r4-archives-008",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tar -czf 'code.tgz' src scripts"
+   ],
+   "acceptedForms": [
+    "tar -czf 'code.tgz' src scripts",
+    "tar -czf 'code.tgz' scripts src"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-archives-009",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tar -czf 'src.tgz' -C src ."
+   ],
+   "acceptedForms": [
+    "tar -czf 'src.tgz' -C src .",
+    "tar -C src -czf 'src.tgz' ."
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-archives-010",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tar -tzf 'backup.tar.gz' | wc -l"
+   ],
+   "acceptedForms": [
+    "tar -tzf 'backup.tar.gz' | wc -l",
+    "tar -tf 'backup.tar.gz' | wc -l"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-archives-011",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tar -tzf 'code.tar.gz' | grep '\\.swift$'"
+   ],
+   "acceptedForms": [
+    "tar -tzf 'code.tar.gz' | grep '\\.swift$'",
+    "tar -tzf 'code.tar.gz' '*.swift'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-archives-012",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -name '*.log' -exec gzip -k {} +"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r4-archives-015",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "split -n 3 'video.mov' part-"
+   ],
+   "acceptedForms": [
+    "split -n 3 'video.mov' part-",
+    "split -n3 'video.mov' part-"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-archives-016",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find src -type f | xargs md5 -r",
+    "find src -type f -exec md5 -r {} + 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find src -type f | xargs md5 -r",
+    "find src -type f -exec md5 -r {} + 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-archives-017",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "md5 -q 'report.csv'",
+    "cat report.csv | md5 -q",
+    "md5 -q < report.csv"
+   ],
+   "acceptedForms": [
+    "md5 -q 'report.csv'",
+    "cat report.csv | md5 -q",
+    "md5 -q < report.csv",
+    "md5 -r 'report.csv' | cut -d ' ' -f 1",
+    "cat report.csv | md5 -r | cut -d ' ' -f 1",
+    "md5 -r < report.csv | cut -d ' ' -f 1"
+   ],
+   "acceptAnyAdded": 6
+  },
+  {
+   "id": "r4-disk-001",
+   "findings": [
+    1,
+    3
+   ],
+   "acceptAnyReplaced": [
+    {
+     "from": [
+      "^(?=.*\\|\\s*sort\\s+(-[a-zA-Z]+\\s+)*-[a-zA-Z]*r)(?=.*\\|\\s*head\\s+(-n\\s*2|-2)\\b)\\s*du\\s+(-[a-zA-Z]+\\s+)*-[a-zA-Z]*s[a-zA-Z]*\\s+(-[a-zA-Z]+\\s+)*(\\./)?assets/\\*/?\\s*\\|",
+      "^(?=.*\\|\\s*sort\\s+(-[a-zA-Z]+\\s+)*-[a-zA-Z]*r)(?=.*\\|\\s*head\\s+(-n\\s*3|-3)\\b)\\s*du\\s+(-[a-zA-Z]+\\s+)*(-d\\s*1|-[a-zA-Z]*d\\s*1)\\s+(-[a-zA-Z]+\\s+)*(\\./)?assets/?\\s*\\|"
+     ],
+     "to": [
+      "^\\s*du\\s+(?:-[a-zA-Z]+\\s+)*-[a-zA-Z]*s[a-zA-Z]*\\s+(?:-[a-zA-Z]+\\s+)*(?:\\./)?assets/\\*/?\\s*\\|\\s*(?:sort\\s+(?:-[a-zA-Z]+\\s+)*-[a-zA-Z]*r[a-zA-Z]*(?:\\s+-[a-zA-Z]+)*\\s*\\|\\s*head\\s+(?:-n\\s*2|-2)|sort\\s+(?:-h|-n|-k\\s*1\\s*-n|-nk\\s*1)\\s*\\|\\s*tail\\s+(?:-n\\s*2|-2))(?:\\s*\\|\\s*(?:sed|awk|cut|xargs\\s+(?:-n\\s*1\\s+)?basename)(?:\\s+(?:'[^']*'|\"[^\"]*\"|[^|'\"\\s]+))*)?\\s*$",
+      "^\\s*du\\s+(?:-[a-zA-Z]+\\s+)*(?:-d\\s*1|-[a-zA-Z]*d\\s*1)\\s+(?:-[a-zA-Z]+\\s+)*['\"]?(?:\\./)?assets/?['\"]?\\s*\\|\\s*sort\\s+(?:-[a-zA-Z]+\\s+)*-[a-zA-Z]*r[a-zA-Z]*(?:\\s+-[a-zA-Z]+)*\\s*\\|\\s*head\\s+(?:-n\\s*3|-3)(?:\\s*\\|\\s*(?:tail\\s+(?:-n\\s*2|-2)|(?:sed|awk|cut|xargs\\s+(?:-n\\s*1\\s+)?basename)(?:\\s+(?:'[^']*'|\"[^\"]*\"|[^|'\"\\s]+))*))?\\s*$"
+     ]
+    }
+   ],
+   "nearMissAdded": [
+    "du -sh assets/* | sort -hr | head -n 2 | tail -n 1"
+   ],
+   "alsoCorrectAdded": [
+    "du -sh assets/* | sort -h | tail -n 2",
+    "du -sk assets/* 2>/dev/null | sort -nr | head -n 2 | sed 's|.*/||'"
+   ],
+   "acceptedForms": [
+    "du -sk assets/* 2>/dev/null | sort -nr | head -n 2 | sed 's|.*/||'",
+    "du -sh assets/* 2>/dev/null | sort -hr | head -n 2"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-disk-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "du -h -d 2 . 2>/dev/null | sort -h"
+   ],
+   "acceptedForms": [
+    "du -h -d 2 . 2>/dev/null | sort -h",
+    "du -d 2 -h . 2>/dev/null | sort -h"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-disk-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -name '*.png' | xargs du -ck | tail -n 1",
+    "find . -type f -name '*.png' -print0 | xargs -0 du -c -k | tail -n 1",
+    "find . -name '*.png' -exec du -ck {} + 2>/dev/null | tail -n 1"
+   ],
+   "acceptedForms": [
+    "find . -name '*.png' | xargs du -ck | tail -n 1",
+    "find . -type f -name '*.png' -print0 | xargs -0 du -c -k | tail -n 1",
+    "find . -name '*.png' -exec du -ck {} + 2>/dev/null | tail -n 1",
+    "find . -type f -name '*.png' -print0 2>/dev/null | xargs -0 du -ck | tail -n 1"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r4-disk-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find assets -type f -size +40k | xargs du -h | sort -hr",
+    "find assets -type f -size +40k -exec du -h {} + 2>/dev/null | sort -hr"
+   ],
+   "acceptedForms": [
+    "find assets -type f -size +40k | xargs du -h | sort -hr",
+    "find assets -type f -size +40k -exec du -h {} + 2>/dev/null | sort -hr",
+    "find assets -type f -size +40k -print0 2>/dev/null | xargs -0 du -h | sort -hr"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r4-disk-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -maxdepth 1 -type d -name '.?*' | xargs du -sh",
+    "du -sh .*/ 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -maxdepth 1 -type d -name '.?*' | xargs du -sh",
+    "du -sh .*/ 2>/dev/null",
+    "find . -maxdepth 1 -type d -name '.?*' -exec du -sh {} + 2>/dev/null"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r4-disk-007",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find assets -type f -size +100k|wc -l",
+    "find assets -type f -size +100k 2>/dev/null | wc -l"
+   ],
+   "acceptedForms": [
+    "find assets -type f -size +100k|wc -l",
+    "find assets -type f -size +100k -print|wc -l",
+    "find assets -type f -size +100k 2>/dev/null | wc -l",
+    "find assets -type f -size +100k -print 2>/dev/null | wc -l"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r4-disk-008",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -size +50k | grep -v node_modules"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r4-files-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find photos -maxdepth 1 -type f -iname '*.jpg' 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find photos -maxdepth 1 -type f -iname '*.jpg' 2>/dev/null",
+    "find photos -maxdepth 1 -iname '*.jpg' 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-files-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type d -iname '*test*' 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type d -iname '*test*' 2>/dev/null",
+    "find . -iname '*test*' -type d 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-files-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find src -type f -mtime +7 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find src -type f -mtime +7 2>/dev/null",
+    "find src -type f -mtime +6 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-files-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -name '*.log' -mtime -2 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -name '*.log' -mtime -2 2>/dev/null",
+    "find . -type f -name '*.log' -mtime -2 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-files-007",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -name '*.txt' -print0 2>/dev/null | xargs -0 cat | wc -l"
+   ],
+   "acceptedForms": [
+    "find . -type f -name '*.txt' -print0 2>/dev/null | xargs -0 cat | wc -l",
+    "find . -name '*.txt' -exec cat {} + 2>/dev/null | wc -l"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-files-008",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find data -name '*.csv' -print0 2>/dev/null | xargs -0 -n 1 wc -l"
+   ],
+   "acceptedForms": [
+    "find data -name '*.csv' -print0 2>/dev/null | xargs -0 -n 1 wc -l",
+    "find data -name '*.csv' -print0 2>/dev/null | xargs -0 wc -l"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-files-009",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find scripts -type f -exec file {} \\;",
+    "find scripts -type f | xargs file",
+    "find scripts -type f -exec file {} + 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find scripts -type f -exec file {} \\;",
+    "find scripts -type f | xargs file",
+    "find scripts -type f -exec file {} + 2>/dev/null"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r4-files-010",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -exec file {} \\; | grep 'shell script' | cut -d: -f1",
+    "find . -type f | xargs file | grep 'shell script' | cut -d: -f1",
+    "find . -type f -exec file {} + 2>/dev/null | grep 'shell script' | cut -d: -f1"
+   ],
+   "acceptedForms": [
+    "find . -type f -exec file {} \\; | grep 'shell script' | cut -d: -f1",
+    "find . -type f | xargs file | grep 'shell script' | cut -d: -f1",
+    "find . -type f -exec file {} \\; | grep 'shell script'",
+    "find . -type f | xargs file | grep 'shell script'",
+    "find . -type f -exec file {} + 2>/dev/null | grep 'shell script' | cut -d: -f1",
+    "find . -type f -exec file {} + 2>/dev/null | grep 'shell script'"
+   ],
+   "acceptAnyAdded": 6
+  },
+  {
+   "id": "r4-files-013",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type l 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type l 2>/dev/null",
+    "find . -type l -print 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-files-014",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type l -lname 'src/*' 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type l -lname 'src/*' 2>/dev/null",
+    "find . -type l -lname 'src/*' -print 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-files-016",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "rsync -a --include='*/' --include='*.swift' --exclude='*' 'src/' 'backup/'"
+   ],
+   "acceptedForms": [
+    "rsync -a --include='*/' --include='*.swift' --exclude='*' 'src/' 'backup/'",
+    "rsync -a --include '*/' --include '*.swift' --exclude '*' 'src/' 'backup/'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-macos-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "plutil -convert xml1 'prefs.plist'"
+   ],
+   "acceptedForms": [
+    "plutil -convert xml1 'prefs.plist'",
+    "plutil -convert xml1 -o 'prefs.plist' 'prefs.plist'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-macos-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "/usr/libexec/PlistBuddy -c 'Delete :LastOpened' config/app.plist",
+    "plutil -remove LastOpened 'config/app.plist'"
+   ],
+   "acceptedForms": [
+    "plutil -remove LastOpened 'config/app.plist'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-network-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat repos.json | jq -r '.[] | \"\\(.name) \\(.stargazers_count)\"'",
+    "jq -r '.[] | \"\\(.name) \\(.stargazers_count)\"' < repos.json",
+    "jq -r \".[] | [.name, .stargazers_count] | @tsv\" repos.json"
+   ],
+   "acceptedForms": [
+    "cat repos.json | jq -r '.[] | \"\\(.name) \\(.stargazers_count)\"'",
+    "jq -r '.[] | \"\\(.name) \\(.stargazers_count)\"' < repos.json",
+    "jq -r \".[] | [.name, .stargazers_count] | @tsv\" repos.json",
+    "cat repos.json | jq -r '.[] | [.name, .stargazers_count] | @tsv'",
+    "jq -r '.[] | [.name, .stargazers_count] | @tsv' < repos.json"
+   ],
+   "acceptAnyAdded": 5
+  },
+  {
+   "id": "r4-network-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat api/response.json | jq '.items[0]'",
+    "jq '.items[0]' < api/response.json"
+   ],
+   "acceptedForms": [
+    "cat api/response.json | jq '.items[0]'",
+    "jq '.items[0]' < api/response.json",
+    "cat api/response.json | jq '.items | first'",
+    "jq '.items | first' < api/response.json"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r4-network-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "openssl x509 -noout -serial -in 'certs/site.pem'"
+   ],
+   "acceptedForms": [
+    "openssl x509 -noout -serial -in 'certs/site.pem'",
+    "openssl x509 -in 'certs/site.pem' -serial -noout"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-network-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "openssl x509 -in 'cert.pem' -outform der -out 'cert.der'"
+   ],
+   "acceptedForms": [
+    "openssl x509 -in 'cert.pem' -outform der -out 'cert.der'",
+    "openssl x509 -outform DER -in 'cert.pem' -out 'cert.der'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-network-005",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "ssh-keygen -E md5 -lf 'deploy_key.pub'"
+   ],
+   "acceptedForms": [
+    "ssh-keygen -E md5 -lf 'deploy_key.pub'"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r4-network-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "grep -c ssh-rsa authorized_keys",
+    "grep ssh-rsa authorized_keys | wc -l",
+    "grep -c '^ssh-rsa' authorized_keys",
+    "ssh-keygen -lf authorized_keys | grep '(RSA)' | wc -l"
+   ],
+   "acceptedForms": [
+    "ssh-keygen -lf authorized_keys | grep '(RSA)' | wc -l",
+    "grep '^ssh-rsa ' authorized_keys | wc -l"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r4-git-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git add 'todo.txt' && git commit --amend -m 'Update todo'"
+   ],
+   "acceptedForms": [
+    "git add 'todo.txt' && git commit --amend -m 'Update todo'",
+    "git commit --amend -m 'Update todo' 'todo.txt'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-git-005",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git rm --cached 'local.env' && git commit --amend --no-edit"
+   ],
+   "acceptedForms": [
+    "git rm --cached 'local.env' && git commit --amend --no-edit",
+    "git rm -q --cached 'local.env' && git commit --amend -C HEAD"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-git-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git rev-list --walk-reflogs --count 'refs/stash'"
+   ],
+   "acceptedForms": [
+    "git rev-list --walk-reflogs --count 'refs/stash'"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r4-git-008",
+   "findings": [
+    3
+   ],
+   "acceptAnyReplaced": [
+    {
+     "from": [
+      "^(?=.*['\"]?(refs/heads/)?feature/\\*?['\"]?)(?=.*\\bgit\\s+branch\\s+(-D|--delete\\s+--force|--force\\s+--delete)\\b)(?=.*(\\|\\s*xargs|\\$\\(|\\bfor\\b))"
+     ],
+     "to": [
+      "^\\s*git\\s+(?:branch\\s+(?=[^|]*(?:--list|-l)(?:\\s|$))(?=[^|]*(?:['\"](?:refs/heads/)?feature/\\*['\"]|feature/\\\\\\*))(?:(?:--list|-l|--format[ =]['\"]?%\\(refname(?::short|:lstrip=2)\\)['\"]?|(?:['\"](?:refs/heads/)?feature/\\*['\"]|feature/\\\\\\*))(?:\\s+|(?=[|)])))+|for-each-ref\\s+(?=[^|]*--format[ =]['\"]?%\\(refname(?::short|:lstrip=2)\\)['\"]?)(?=[^|]*['\"]?refs/heads/feature(?:/\\*?)?['\"]?)(?:(?:--format[ =]['\"]?%\\(refname(?::short|:lstrip=2)\\)['\"]?|['\"]?refs/heads/feature(?:/\\*?)?['\"]?)(?:\\s+|(?=[|)])))+)\\s*\\|\\s*xargs\\s+(?:-n\\s*1\\s+)?git\\s+branch\\s+(?:-D|--delete\\s+--force|--force\\s+--delete|-d\\s+(?:-f|--force)|-df|-fd)\\s*$",
+      "^\\s*git\\s+branch\\s+(?:-D|--delete\\s+--force|--force\\s+--delete|-d\\s+(?:-f|--force)|-df|-fd)\\s+\\$\\(\\s*git\\s+(?:branch\\s+(?=[^|]*(?:--list|-l)(?:\\s|$))(?=[^|]*(?:['\"](?:refs/heads/)?feature/\\*['\"]|feature/\\\\\\*))(?:(?:--list|-l|--format[ =]['\"]?%\\(refname(?::short|:lstrip=2)\\)['\"]?|(?:['\"](?:refs/heads/)?feature/\\*['\"]|feature/\\\\\\*))(?:\\s+|(?=[|)])))+|for-each-ref\\s+(?=[^|]*--format[ =]['\"]?%\\(refname(?::short|:lstrip=2)\\)['\"]?)(?=[^|]*['\"]?refs/heads/feature(?:/\\*?)?['\"]?)(?:(?:--format[ =]['\"]?%\\(refname(?::short|:lstrip=2)\\)['\"]?|['\"]?refs/heads/feature(?:/\\*?)?['\"]?)(?:\\s+|(?=[|)])))+)\\s*\\)\\s*$",
+      "^\\s*for\\s+(\\w+)\\s+in\\s+\\$\\(\\s*git\\s+(?:branch\\s+(?=[^|]*(?:--list|-l)(?:\\s|$))(?=[^|]*(?:['\"](?:refs/heads/)?feature/\\*['\"]|feature/\\\\\\*))(?:(?:--list|-l|--format[ =]['\"]?%\\(refname(?::short|:lstrip=2)\\)['\"]?|(?:['\"](?:refs/heads/)?feature/\\*['\"]|feature/\\\\\\*))(?:\\s+|(?=[|)])))+|for-each-ref\\s+(?=[^|]*--format[ =]['\"]?%\\(refname(?::short|:lstrip=2)\\)['\"]?)(?=[^|]*['\"]?refs/heads/feature(?:/\\*?)?['\"]?)(?:(?:--format[ =]['\"]?%\\(refname(?::short|:lstrip=2)\\)['\"]?|['\"]?refs/heads/feature(?:/\\*?)?['\"]?)(?:\\s+|(?=[|)])))+)\\s*\\)\\s*;\\s*do\\s+git\\s+branch\\s+(?:-D|--delete\\s+--force|--force\\s+--delete|-d\\s+(?:-f|--force)|-df|-fd)\\s+\"?\\$\\{?\\1\\}?\"?\\s*;\\s*done\\s*$",
+      "^\\s*git\\s+branch(?:\\s+(?:--list|-l))?\\s*\\|\\s*grep\\s+(?:-E\\s+)?(?:[\\'\"]\\^?(?:\\s*|\\\\s\\*|\\[\\[:space:\\]\\]\\*)feature/[\\'\"]|feature/)\\s*\\|\\s*xargs\\s+(?:-n\\s*1\\s+)?git\\s+branch\\s+(?:-D|--delete\\s+--force|--force\\s+--delete|-d\\s+(?:-f|--force)|-df|-fd)\\s*$"
+     ]
+    }
+   ],
+   "nearMissAdded": [
+    "for b in feature/*; do git branch -D $b; done"
+   ],
+   "alsoCorrectAdded": [
+    "git branch | grep feature/ | xargs git branch -D",
+    "git branch -D $(git branch --list 'feature/*' --format='%(refname:short)')",
+    "for b in $(git branch --list 'feature/*'); do git branch -D \"$b\"; done"
+   ]
+  },
+  {
+   "id": "r4-git-009",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "while read b; do git branch -D \"$b\"; done < stale.txt"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r4-git-015",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git push origin 'refs/heads/spike:refs/heads/experiment'"
+   ],
+   "acceptedForms": [
+    "git push origin 'refs/heads/spike:refs/heads/experiment'"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r4-text-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "grep -vE 'heartbeat|healthcheck' 'access.log'",
+    "cat access.log | grep -vE 'heartbeat|healthcheck'",
+    "grep -vE 'heartbeat|healthcheck' < access.log",
+    "grep -ve heartbeat -e healthcheck access.log"
+   ],
+   "acceptedForms": [
+    "grep -vE 'heartbeat|healthcheck' 'access.log'",
+    "cat access.log | grep -vE 'heartbeat|healthcheck'",
+    "grep -vE 'heartbeat|healthcheck' < access.log",
+    "grep -v -e heartbeat -e healthcheck 'access.log'",
+    "grep -ve heartbeat -e healthcheck access.log",
+    "grep -v -eheartbeat -e healthcheck access.log",
+    "grep -v -e heartbeat -ehealthcheck access.log",
+    "cat access.log | grep -v -e heartbeat -e healthcheck",
+    "grep -v -e heartbeat -e healthcheck < access.log"
+   ],
+   "acceptAnyAdded": 9
+  },
+  {
+   "id": "r4-text-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "grep -vn INFO 'output.log'",
+    "cat output.log | grep -vn INFO",
+    "grep -vn INFO < output.log"
+   ],
+   "acceptedForms": [
+    "grep -vn INFO 'output.log'",
+    "cat output.log | grep -vn INFO",
+    "grep -vn INFO < output.log",
+    "grep -n -v INFO 'output.log'",
+    "cat output.log | grep -n -v INFO",
+    "grep -n -v INFO < output.log"
+   ],
+   "acceptAnyAdded": 6
+  },
+  {
+   "id": "r4-text-005",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "sed -n s/http:/https:/gp links.txt",
+    "cat links.txt | sed -n 's/http:/https:/gp'",
+    "sed -n 's/http:/https:/gp' < links.txt"
+   ],
+   "acceptedForms": [
+    "sed -n s/http:/https:/gp links.txt",
+    "cat links.txt | sed -n 's/http:/https:/gp'",
+    "sed -n 's/http:/https:/gp' < links.txt",
+    "grep 'http:' 'links.txt' | sed 's/http:/https:/g'",
+    "cat links.txt | grep 'http:' | sed 's/http:/https:/g'",
+    "grep 'http:' < links.txt | sed 's/http:/https:/g'"
+   ],
+   "acceptAnyAdded": 6
+  },
+  {
+   "id": "r4-text-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat report.csv | sed 's/,/\\t/g'",
+    "sed 's/,/\\t/g' < report.csv",
+    "tr , '\\t' < report.csv"
+   ],
+   "acceptedForms": [
+    "cat report.csv | sed 's/,/\\t/g'",
+    "sed 's/,/\\t/g' < report.csv",
+    "tr , '\\t' < report.csv"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r4-text-007",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "sort 'colors.txt' | uniq -c"
+   ],
+   "acceptedForms": [
+    "sort 'colors.txt' | uniq -c"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r4-text-008",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "sort 'guests.txt' | uniq -cd"
+   ],
+   "acceptedForms": [
+    "sort 'guests.txt' | uniq -cd",
+    "sort 'guests.txt' | uniq -c | awk '$1 > 1'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-text-009",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "sort 'march.txt' 'april.txt' | uniq -d | wc -l"
+   ],
+   "acceptedForms": [
+    "sort 'march.txt' 'april.txt' | uniq -d | wc -l"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r4-text-010",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "grep -vixF -f unsubscribed.txt 'subscribers.txt'",
+    "cat subscribers.txt | grep -vixF -f unsubscribed.txt",
+    "grep -vixF -f unsubscribed.txt < subscribers.txt"
+   ],
+   "acceptedForms": [
+    "grep -vixF -f unsubscribed.txt 'subscribers.txt'",
+    "cat subscribers.txt | grep -vixF -f unsubscribed.txt",
+    "grep -vixF -f unsubscribed.txt < subscribers.txt"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r4-text-011",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tail -n +2 'report.csv'",
+    "cat report.csv | tail -n +2",
+    "tail -n +2 < report.csv",
+    "cat report.csv | sed 1d"
+   ],
+   "acceptedForms": [
+    "tail -n +2 'report.csv'",
+    "cat report.csv | tail -n +2",
+    "tail -n +2 < report.csv",
+    "cat report.csv | sed 1d",
+    "sed 1d < report.csv"
+   ],
+   "acceptAnyAdded": 5
+  },
+  {
+   "id": "r4-text-012",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tail -n +2 'report.csv' | sort -t, -k2 -nr",
+    "cat report.csv | tail -n +2 | sort -t, -k2 -nr",
+    "tail -n +2 < report.csv | sort -t, -k2 -nr",
+    "cat report.csv | sed 1d | sort -t, -k2,2nr"
+   ],
+   "acceptedForms": [
+    "tail -n +2 'report.csv' | sort -t, -k2 -nr",
+    "cat report.csv | tail -n +2 | sort -t, -k2 -nr",
+    "tail -n +2 < report.csv | sort -t, -k2 -nr",
+    "cat report.csv | sed 1d | sort -t, -k2,2nr",
+    "sed 1d < report.csv | sort -t, -k2,2nr"
+   ],
+   "acceptAnyAdded": 5
+  },
+  {
+   "id": "r4-text-013",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat settings.json | jq 'keys | length'",
+    "jq 'keys | length' < settings.json"
+   ],
+   "acceptedForms": [
+    "cat settings.json | jq 'keys | length'",
+    "jq 'keys | length' < settings.json",
+    "cat settings.json | jq 'length'",
+    "jq 'length' < settings.json"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r4-text-014",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat orders.json | jq '[.[] | select(.status == \"shipped\")] | length'",
+    "jq '[.[] | select(.status == \"shipped\")] | length' < orders.json"
+   ],
+   "acceptedForms": [
+    "cat orders.json | jq '[.[] | select(.status == \"shipped\")] | length'",
+    "jq '[.[] | select(.status == \"shipped\")] | length' < orders.json",
+    "cat orders.json | jq 'map(select(.status == \"shipped\")) | length'",
+    "jq 'map(select(.status == \"shipped\")) | length' < orders.json"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r4-text-015",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "diff -u -w 'a.conf' 'b.conf'"
+   ],
+   "acceptedForms": [
+    "diff -u -w 'a.conf' 'b.conf'",
+    "diff -ub 'a.conf' 'b.conf'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r4-text-017",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat msg.json | jq -r '.payload' | base64 -d",
+    "jq -r '.payload' < msg.json | base64 -d"
+   ],
+   "acceptedForms": [
+    "cat msg.json | jq -r '.payload' | base64 -d",
+    "jq -r '.payload' < msg.json | base64 -d",
+    "cat msg.json | jq -r .payload | base64 -D",
+    "jq -r .payload < msg.json | base64 -D"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r5-archives-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip -m 'bundle.zip' 'todo.txt'",
+    "zip bundle.zip todo.txt ; rm todo.txt"
+   ],
+   "acceptedForms": [
+    "zip -m 'bundle.zip' 'todo.txt'",
+    "zip 'bundle.zip' 'todo.txt' && rm todo.txt",
+    "zip bundle.zip todo.txt ; rm todo.txt"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r5-archives-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip -FSr 'bundle.zip' src"
+   ],
+   "acceptedForms": [
+    "zip -FSr 'bundle.zip' src",
+    "rm 'bundle.zip' && zip -r bundle.zip src"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-archives-005",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "unzip 'data.zip' '*.csv'"
+   ],
+   "acceptedForms": [
+    "unzip 'data.zip' '*.csv'",
+    "unzip -q 'data.zip' 'pack/*.csv'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-archives-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "unzip -p 'notes.zip' | grep v1"
+   ],
+   "acceptedForms": [
+    "unzip -p 'notes.zip' | grep v1",
+    "unzip -p 'notes.zip' | grep -F 'v1'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-archives-007",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "unzip 'bundle.zip' -x '*.log'"
+   ],
+   "acceptedForms": [
+    "unzip 'bundle.zip' -x '*.log'",
+    "unzip -q 'bundle.zip' -x '*.log'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-archives-008",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "unzip -o 'patch.zip' 'README.md'"
+   ],
+   "acceptedForms": [
+    "unzip -o 'patch.zip' 'README.md'",
+    "unzip -qo 'patch.zip' 'README.md'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-archives-009",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tar -czf 'logs.tar.gz' *.log",
+    "tar -c -f - *.log | gzip -n > logs.tar.gz",
+    "tar cf - *.log | gzip -n > logs.tar.gz"
+   ],
+   "acceptedForms": [
+    "tar -czf 'logs.tar.gz' *.log",
+    "tar -c -f - *.log | gzip -n > logs.tar.gz",
+    "tar cf - *.log | gzip -n > logs.tar.gz"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r5-archives-010",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tar -cf 'code.tar' src scripts"
+   ],
+   "acceptedForms": [
+    "tar -cf 'code.tar' src scripts"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r5-archives-011",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tar -tvjf 'site.tar.bz2' | awk '{s += $5} END {print s}'",
+    "tar -t -v -j -f site.tar.bz2 | awk '{s += $5} END {print s}'",
+    "tar -jvtf site.tar.bz2 | awk '{s += $5} END {print s}'"
+   ],
+   "acceptedForms": [
+    "tar -tvjf 'site.tar.bz2' | awk '{s += $5} END {print s}'",
+    "tar -t -v -j -f site.tar.bz2 | awk '{s += $5} END {print s}'",
+    "tar -jvtf site.tar.bz2 | awk '{s += $5} END {print s}'",
+    "tar -xjOf 'site.tar.bz2' | wc -c",
+    "tar -x -j -O -f site.tar.bz2 | wc -c",
+    "tar -Ojxf site.tar.bz2 | wc -c",
+    "tar tvjf site.tar.bz2 | awk '{s += $5} END {print s}'",
+    "tar xjOf site.tar.bz2 | wc -c"
+   ],
+   "acceptAnyAdded": 8
+  },
+  {
+   "id": "r5-archives-012",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tar -xjf 'site.tar.bz2' 'site/docs'"
+   ],
+   "acceptedForms": [
+    "tar -xjf 'site.tar.bz2' 'site/docs'",
+    "tar -xf 'site.tar.bz2' 'site/docs'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-archives-013",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find src -type f | xargs gzip",
+    "find src -type f -exec gzip {} + 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find src -type f | xargs gzip",
+    "find src -type f -exec gzip {} + 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-files-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat 'README.md' 'todo.txt' > combined.txt"
+   ],
+   "acceptedForms": [
+    "cat 'README.md' 'todo.txt' > combined.txt",
+    "{ cat 'README.md'; cat todo.txt; } > combined.txt"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-text-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat 'output.log' >> all.log"
+   ],
+   "acceptedForms": [
+    "cat 'output.log' >> all.log"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r5-archives-015",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat 'todo.txt' 'README.md' | md5"
+   ],
+   "acceptedForms": [
+    "cat 'todo.txt' 'README.md' | md5",
+    "cat 'todo.txt' 'README.md' | md5 -q"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-disk-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "du -hd 0 src scripts",
+    "du -sh src scripts 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "du -hd 0 src scripts",
+    "du -sh src scripts 2>/dev/null",
+    "du -h -d 0 src scripts 2>/dev/null"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r5-disk-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "du -ak src 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "du -ak src 2>/dev/null"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r5-disk-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -size +1M | xargs du -h | sort -hr",
+    "find . -type f -size +1M -exec du -h {} + 2>/dev/null | sort -hr"
+   ],
+   "acceptedForms": [
+    "find . -type f -size +1M | xargs du -h | sort -hr",
+    "find . -type f -size +1M -exec du -h {} + 2>/dev/null | sort -hr",
+    "find . -size +1M -type f -print0 2>/dev/null | xargs -0 du -h | sort -rh"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r5-disk-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -size +1M -size -5M 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type f -size +1M -size -5M 2>/dev/null",
+    "find . -size -5M -size +1M -type f 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-files-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -maxdepth 1 -name '*.log' -delete",
+    "find . -maxdepth 1 -name '*.log' -exec rm {} +",
+    "find . -maxdepth 1 -name '*.log' -exec rm {} \\;",
+    "find . -maxdepth 1 -name '*.log' -delete 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type f -maxdepth 1 -name '*.log' -delete",
+    "find . -maxdepth 1 -name '*.log' -exec rm {} +",
+    "find . -maxdepth 1 -name '*.log' -exec rm {} \\;",
+    "find . -maxdepth 1 -name '*.log' -delete 2>/dev/null"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r5-files-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f \\( -name '*.txt' -o -name '*.md' -o -name '*.csv' \\) 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type f \\( -name '*.txt' -o -name '*.md' -o -name '*.csv' \\) 2>/dev/null",
+    "find -E . -type f -regex '.*\\.(txt|md|csv)' 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-files-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f \\( -name '*.swift' -o -name '*.sh' \\) 2>/dev/null | wc -l"
+   ],
+   "acceptedForms": [
+    "find . -type f \\( -name '*.swift' -o -name '*.sh' \\) 2>/dev/null | wc -l",
+    "find . -type f -name '*.swift' -o -type f -name '*.sh' 2>/dev/null | wc -l"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-text-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -name '*.log' | xargs wc -l",
+    "find . -name '*.log' -exec wc -l {} + 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -name '*.log' | xargs wc -l",
+    "find . -name '*.log' -exec wc -l {} + 2>/dev/null",
+    "find . -type f -name '*.log' -print0 2>/dev/null | xargs -0 wc -l"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r5-disk-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -size +30c | xargs stat -f '%z %N'",
+    "find . -type f -size +30c -exec stat -f '%z %N' {} + 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type f -size +30c | xargs stat -f '%z %N'",
+    "find . -type f -size +30c -exec stat -f '%z %N' {} + 2>/dev/null",
+    "find . -type f -size +30c -exec stat -f '%z %N' {} \\; 2>/dev/null"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r5-files-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f -mtime +7 -mtime -60 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type f -mtime +7 -mtime -60 2>/dev/null",
+    "find . -type f -mtime -60 -mtime +7 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-files-007",
+   "findings": [
+    2
+   ],
+   "mode": {
+    "from": "lines",
+    "to": "set"
+   },
+   "alsoCorrectAdded": [
+    "ls -t | tail -n 3"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r5-files-017",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "diff -rq -x.DS_Store src lib"
+   ],
+   "acceptedForms": [
+    "diff -rq -x.DS_Store src lib"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r5-files-011",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "mkdir -p archive && mv *.csv *.log 'archive/'"
+   ],
+   "acceptedForms": [
+    "mkdir -p archive && mv *.csv *.log 'archive/'"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r5-files-012",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "mv -n todo.txt 'docs/'"
+   ],
+   "acceptedForms": [
+    "mv -n todo.txt 'docs/'",
+    "mv -n todo.txt 'docs/todo.txt'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-files-013",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type l -exec test -e {} \";\" -print",
+    "find . -type l -exec test -e {} \\; -print 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type l -exec test -e {} \";\" -print",
+    "find . -type l -exec test -e {} \\; -print 2>/dev/null",
+    "find . -type l -exec test -e {} ';' -print 2>/dev/null"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r5-files-014",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type l ! -exec test -e {} \\; -delete 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type l ! -exec test -e {} \\; -delete 2>/dev/null",
+    "find . -type l -not -exec test -e {} \\; -exec rm {} + 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-files-015",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type d -empty -delete 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type d -empty -delete 2>/dev/null",
+    "find . -mindepth 1 -empty -type d -delete 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-disk-007",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "rm **/*~",
+    "find . -name '*~' -type f | xargs rm",
+    "find . -type f -name '*~' -delete 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -name '*~' -type f | xargs rm",
+    "find . -type f -name '*~' -delete 2>/dev/null",
+    "find . -name '*~' -type f -exec rm {} + 2>/dev/null"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r5-git-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git log --reverse --format=%H | sed -n 1p"
+   ],
+   "acceptedForms": [
+    "git log --reverse --format=%H | sed -n 1p"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r5-git-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git restore 'todo.txt'"
+   ],
+   "acceptedForms": [
+    "git restore 'todo.txt'",
+    "git checkout -- 'todo.txt'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-git-010",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git blame -L 1,2 'README.md'"
+   ],
+   "acceptedForms": [
+    "git blame -L 1,2 'README.md'",
+    "git blame -L 1,+2 'README.md'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-git-012",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git shortlog -sn HEAD -- 'README.md'"
+   ],
+   "acceptedForms": [
+    "git shortlog -sn HEAD -- 'README.md'",
+    "git log --format=%an -- 'README.md' | sort | uniq -c | sort -rn"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-text-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type f \\( -name '*.md' -o -name '*.txt' \\) -exec grep -l first {} + 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -type f \\( -name '*.md' -o -name '*.txt' \\) -exec grep -l first {} + 2>/dev/null"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r5-text-007",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "grep -E '^(WARN|ERROR)' 'output.log'",
+    "cat output.log | grep -E '^(WARN|ERROR)'",
+    "grep -E '^(WARN|ERROR)' < output.log"
+   ],
+   "acceptedForms": [
+    "grep -E '^(WARN|ERROR)' 'output.log'",
+    "cat output.log | grep -E '^(WARN|ERROR)'",
+    "grep -E '^(WARN|ERROR)' < output.log",
+    "grep -e '^WARN' -e '^ERROR' 'output.log'",
+    "cat output.log | grep -e '^WARN' -e '^ERROR'",
+    "grep -e '^WARN' -e '^ERROR' < output.log"
+   ],
+   "acceptAnyAdded": 6
+  },
+  {
+   "id": "r5-text-008",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "grep -cw INFO 'output.log'",
+    "cat output.log | grep -cw INFO",
+    "grep -cw INFO < output.log"
+   ],
+   "acceptedForms": [
+    "grep -cw INFO 'output.log'",
+    "cat output.log | grep -cw INFO",
+    "grep -cw INFO < output.log",
+    "grep -w INFO 'output.log' | wc -l",
+    "cat output.log | grep -w INFO | wc -l",
+    "grep -w INFO < output.log | wc -l"
+   ],
+   "acceptAnyAdded": 6
+  },
+  {
+   "id": "r5-text-011",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat output.log | awk '{print $1}' | sort | uniq -c | sort -rn",
+    "awk '{print $1}' < output.log | sort | uniq -c | sort -rn",
+    "cut -d ' ' -f 1 'output.log' | sort | uniq -c | sort -nr"
+   ],
+   "acceptedForms": [
+    "cat output.log | awk '{print $1}' | sort | uniq -c | sort -rn",
+    "awk '{print $1}' < output.log | sort | uniq -c | sort -rn",
+    "cut -d ' ' -f 1 'output.log' | sort | uniq -c | sort -nr",
+    "cat output.log | cut -d ' ' -f 1 | sort | uniq -c | sort -nr",
+    "cut -d ' ' -f 1 < output.log | sort | uniq -c | sort -nr"
+   ],
+   "acceptAnyAdded": 5
+  },
+  {
+   "id": "r5-text-012",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tr -s ' ' '\\n' < todo.txt | sort | uniq -c | sort -n | tail -n 1",
+    "tr -s ' ' '\\n' < todo.txt | sort | uniq -c | sort -rn | sed -n 1p"
+   ],
+   "acceptedForms": [
+    "tr -s ' ' '\\n' < todo.txt | sort | uniq -c | sort -n | tail -n 1",
+    "tr -s ' ' '\\n' < todo.txt | sort | uniq -c | sort -rn | sed -n 1p",
+    "tr ' ' '\\n' < todo.txt | sort | uniq -c | sort -n | tail -n 1",
+    "tr ' ' '\\n' < todo.txt | sort | uniq -c | sort -nr | sed -n 1p"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r5-text-013",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat report.csv | awk -F, 'NR > 1 {print $2}'",
+    "awk -F, 'NR > 1 {print $2}' < report.csv",
+    "tail -n +2 'report.csv' | cut -d, -f2",
+    "sed 1d report.csv | cut -d, -f2"
+   ],
+   "acceptedForms": [
+    "cat report.csv | awk -F, 'NR > 1 {print $2}'",
+    "awk -F, 'NR > 1 {print $2}' < report.csv",
+    "tail -n +2 'report.csv' | cut -d, -f2",
+    "cat report.csv | tail -n +2 | cut -d, -f2",
+    "tail -n +2 < report.csv | cut -d, -f2",
+    "sed 1d report.csv | cut -d, -f2"
+   ],
+   "acceptAnyAdded": 6
+  },
+  {
+   "id": "r5-text-014",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "grep -o '[^ ]*$' todo.txt",
+    "cat todo.txt | awk '{print $NF}'",
+    "awk '{print $NF}' < todo.txt"
+   ],
+   "acceptedForms": [
+    "cat todo.txt | awk '{print $NF}'",
+    "awk '{print $NF}' < todo.txt",
+    "cat todo.txt | sed 's/.* //'",
+    "sed 's/.* //' < todo.txt"
+   ],
+   "acceptAnyAdded": 5
+  },
+  {
+   "id": "r5-text-015",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tr , ';' < report.csv",
+    "cat report.csv | sed 's/,/;/g'",
+    "sed 's/,/;/g' < report.csv"
+   ],
+   "acceptedForms": [
+    "tr , ';' < report.csv",
+    "cat report.csv | sed 's/,/;/g'",
+    "sed 's/,/;/g' < report.csv"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r5-text-016",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tr A-Z a-z < README.md"
+   ],
+   "acceptedForms": [
+    "tr A-Z a-z < README.md"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r5-text-017",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tail -n 2 'todo.txt' | head -n 1",
+    "cat todo.txt | tail -n 2 | head -n 1",
+    "tail -n 2 < todo.txt | head -n 1",
+    "tail -n 2 todo.txt | sed -n 1p"
+   ],
+   "acceptedForms": [
+    "tail -n 2 'todo.txt' | head -n 1",
+    "cat todo.txt | tail -n 2 | head -n 1",
+    "tail -n 2 < todo.txt | head -n 1",
+    "cat todo.txt | awk '{prev = cur; cur = $0} END {print prev}'",
+    "awk '{prev = cur; cur = $0} END {print prev}' < todo.txt",
+    "tail -n 2 todo.txt | sed -n 1p"
+   ],
+   "acceptAnyAdded": 6
+  },
+  {
+   "id": "r5-text-018",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tail -n 1 'report.csv' | cut -d, -f2",
+    "cat report.csv | tail -n 1 | cut -d, -f2",
+    "tail -n 1 < report.csv | cut -d, -f2"
+   ],
+   "acceptedForms": [
+    "tail -n 1 'report.csv' | cut -d, -f2",
+    "cat report.csv | tail -n 1 | cut -d, -f2",
+    "tail -n 1 < report.csv | cut -d, -f2",
+    "cat report.csv | awk -F, 'END {print $2}'",
+    "awk -F, 'END {print $2}' < report.csv"
+   ],
+   "acceptAnyAdded": 5
+  },
+  {
+   "id": "r5-text-019",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "diff -s 'report.csv' 'backup.csv'"
+   ],
+   "acceptedForms": [
+    "diff -s 'report.csv' 'backup.csv'",
+    "diff --report-identical-files 'report.csv' 'backup.csv'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-text-020",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "diff -B 'todo.txt' 'todo-new.txt'"
+   ],
+   "acceptedForms": [
+    "diff -B 'todo.txt' 'todo-new.txt'",
+    "diff --ignore-blank-lines 'todo.txt' 'todo-new.txt'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-files-016",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "mkdir -p 'build/debug' 'build/release'"
+   ],
+   "acceptedForms": [
+    "mkdir -p 'build/debug' 'build/release'"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r5-macos-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "sips -g pixelHeight 'logo.png'"
+   ],
+   "acceptedForms": [
+    "sips -g pixelHeight 'logo.png'",
+    "sips --getProperty pixelHeight 'logo.png'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-macos-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "sips --resampleHeight 15 'logo.png' --out 'logo-small.png'"
+   ],
+   "acceptedForms": [
+    "sips --resampleHeight 15 'logo.png' --out 'logo-small.png'",
+    "sips --resampleHeight 15 'logo.png' -o 'logo-small.png'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r5-macos-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "plutil -convert json -o - 'Info.plist'"
+   ],
+   "acceptedForms": [
+    "plutil -convert json -o - 'Info.plist'",
+    "plutil -convert json 'Info.plist' -o -"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-archives-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip -9 'logs.zip' *.log"
+   ],
+   "acceptedForms": [
+    "zip -9 'logs.zip' *.log",
+    "ls *.log | zip -9 -@ 'logs.zip'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-archives-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "zip 'recent.zip' $(find . -type f -mtime -1)"
+   ],
+   "acceptedForms": [
+    "zip 'recent.zip' $(find . -type f -mtime -1)"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r6-archives-005",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "unzip 'site.zip' -x '*.png' -d site",
+    "mkdir -p site ; tar -xf site.zip -C site --exclude '*.png'"
+   ],
+   "acceptedForms": [
+    "unzip 'site.zip' -x '*.png' -d site",
+    "mkdir -p site ; tar -xf site.zip -C site --exclude '*.png'",
+    "mkdir -p site && tar xf site.zip -C site --exclude '*.png'"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r6-archives-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "unzip 'pkg.zip' -x '*/*'",
+    "tar xf pkg.zip --exclude '*/*'"
+   ],
+   "acceptedForms": [
+    "unzip 'pkg.zip' -x '*/*'",
+    "tar -xf 'pkg.zip' --exclude '*/*'",
+    "tar xf pkg.zip --exclude '*/*'"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r6-archives-007",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "unzip 'bundle.zip' '*.json' -d config",
+    "mkdir -p config ; tar -xf bundle.zip -C config '*.json'"
+   ],
+   "acceptedForms": [
+    "unzip 'bundle.zip' '*.json' -d config",
+    "mkdir -p config ; tar -xf bundle.zip -C config '*.json'",
+    "mkdir -p config && tar xf bundle.zip -C config '*.json'"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r6-archives-008",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "unzip -p 'pack.zip' 'notes.txt' | wc -l"
+   ],
+   "acceptedForms": [
+    "unzip -p 'pack.zip' 'notes.txt' | wc -l",
+    "tar -xOf 'pack.zip' 'notes.txt' | wc -l"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-archives-009",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tar -cJf 'code.tar.xz' src scripts",
+    "tar cJf code.tar.xz src scripts"
+   ],
+   "acceptedForms": [
+    "tar -cJf 'code.tar.xz' src scripts",
+    "tar -caf 'code.tar.xz' src scripts",
+    "tar cJf code.tar.xz src scripts",
+    "tar caf code.tar.xz src scripts"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r6-archives-011",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tar -tvf 'logs.tar.xz' | awk '{s += $5} END {print s}'"
+   ],
+   "acceptedForms": [
+    "tar -tvf 'logs.tar.xz' | awk '{s += $5} END {print s}'",
+    "tar -xOf 'logs.tar.xz' | wc -c"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-archives-012",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tar -xf 'site.tar.xz' --keep-newer-files",
+    "tar xf site.tar.xz --keep-newer-files"
+   ],
+   "acceptedForms": [
+    "tar -xf 'site.tar.xz' --keep-newer-files",
+    "tar xf site.tar.xz --keep-newer-files"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-archives-013",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "gzcat 'app.log.gz' | head -n 3"
+   ],
+   "acceptedForms": [
+    "gzcat 'app.log.gz' | head -n 3"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r6-archives-014",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "gzcat 'backup.sql.gz' > restore.sql"
+   ],
+   "acceptedForms": [
+    "gzcat 'backup.sql.gz' > restore.sql"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r6-archives-016",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find src -type f -exec shasum -a 256 {} + 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find src -type f -exec shasum -a 256 {} + 2>/dev/null"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r6-archives-017",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "shasum -a 256 'report.csv' 'backup/report.csv'"
+   ],
+   "acceptedForms": [
+    "shasum -a 256 'report.csv' 'backup/report.csv'",
+    "shasum -a 256 'backup/report.csv' 'report.csv'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-archives-018",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find dupes -type f | xargs shasum -a 256 | sort",
+    "find dupes -type f -exec shasum -a 256 {} + 2>/dev/null | sort"
+   ],
+   "acceptedForms": [
+    "find dupes -type f | xargs shasum -a 256 | sort",
+    "find dupes -type f -exec shasum -a 256 {} + 2>/dev/null | sort"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-disk-002",
+   "findings": [
+    1,
+    2
+   ],
+   "mode": {
+    "from": "lines",
+    "to": "set"
+   },
+   "alsoCorrectAdded": [
+    "du -sh ~/Downloads/* | sort -h | tail -n 3",
+    "du -hd 0 ~/Downloads/* | sort -hr | head -n 3",
+    "du -sh ~/Downloads/* 2>/dev/null | sort -rh | head -n 3"
+   ],
+   "acceptedForms": [
+    "du -hd 0 ~/Downloads/* | sort -hr | head -n 3",
+    "du -sh ~/Downloads/* 2>/dev/null | sort -rh | head -n 3",
+    "du -h -d 0 ~/Downloads/* 2>/dev/null | sort -hr | head -n 3"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r6-disk-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "du -md 0 ~/Library/Developer/CoreSimulator",
+    "du -sm ~/Library/Developer/CoreSimulator 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "du -md 0 ~/Library/Developer/CoreSimulator",
+    "du -sm ~/Library/Developer/CoreSimulator 2>/dev/null",
+    "du -m -d 0 ~/Library/Developer/CoreSimulator 2>/dev/null"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r6-disk-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "du -sh ~/Library/Developer/Xcode/iOS\\ DeviceSupport 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "du -sh ~/Library/Developer/Xcode/iOS\\ DeviceSupport 2>/dev/null",
+    "du -sh \"$HOME/Library/Developer/Xcode/iOS DeviceSupport\" 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-disk-005",
+   "findings": [
+    1,
+    2
+   ],
+   "mode": {
+    "from": "lines",
+    "to": "set"
+   },
+   "alsoCorrectAdded": [
+    "find . -type f -name '*.log' -exec du -h {} + | sort -h | tail -n 2",
+    "find . -type f -name '*.log' -exec du -h {} + 2>/dev/null | sort -rh | head -n 2"
+   ],
+   "acceptedForms": [
+    "find . -type f -name '*.log' -exec du -h {} + 2>/dev/null | sort -rh | head -n 2",
+    "du -h **/*.log 2>/dev/null | sort -rh | head -n 2"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r6-files-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -name node_modules -prune -o -type f -name '*.md' -print 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -name node_modules -prune -o -type f -name '*.md' -print 2>/dev/null"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r6-files-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find logs -type f | xargs stat -f '%z %N' | sort -n | head -n 2",
+    "find logs -type f -exec stat -f '%z %N' {} + 2>/dev/null | sort -n | head -n 2"
+   ],
+   "acceptedForms": [
+    "find logs -type f | xargs stat -f '%z %N' | sort -n | head -n 2",
+    "find logs -type f -exec stat -f '%z %N' {} + 2>/dev/null | sort -n | head -n 2"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-files-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "ls -1 -1S src"
+   ],
+   "acceptedForms": [
+    "ls -1 -1S src"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r6-files-005",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -maxdepth 1 -type f 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -maxdepth 1 -type f 2>/dev/null"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r6-files-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -type d ! -name . | wc -l",
+    "find . -mindepth 1 -type d 2>/dev/null | wc -l",
+    "find . -type d | sed 1d | wc -l"
+   ],
+   "acceptedForms": [
+    "find . -mindepth 1 -type d 2>/dev/null | wc -l",
+    "find . -type d | sed 1d | wc -l",
+    "find . -type d 2>/dev/null | tail -n +2 | wc -l"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r6-files-007",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -name '.*' -type f | grep . | wc -l",
+    "find . -type f -name '.*' 2>/dev/null | wc -l"
+   ],
+   "acceptedForms": [
+    "find . -name '.*' -type f | grep . | wc -l",
+    "find . -type f -name '.*' 2>/dev/null | wc -l",
+    "find . -name '.*' -type f 2>/dev/null | grep -c ."
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r6-files-008",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "comm -12 <(cd v1 && find . | sort) <(cd v2 && find . -type f | sort)",
+    "comm -12 <(cd v1 ; find . -type f | sort) <(cd v2 ; find . -type f | sort)",
+    "comm -12 <(cd v1 && find . -type f 2>/dev/null | sort) <(cd v2 && find . -type f | sort)"
+   ],
+   "acceptedForms": [
+    "comm -12 <(cd v1 && find . | sort) <(cd v2 && find . -type f | sort)",
+    "comm -12 <(cd v1 && find . -type f | sort) <(cd v2 && find . | sort)",
+    "comm -12 <(cd v1 ; find . -type f | sort) <(cd v2 ; find . -type f | sort)",
+    "comm -12 <(cd v1 && find . -type f 2>/dev/null | sort) <(cd v2 && find . -type f | sort)"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r6-files-011",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "(cd docs && ln -s 'v2.md' latest.md)",
+    "(cd docs ; ln -s v2.md latest.md)"
+   ],
+   "acceptedForms": [
+    "(cd docs && ln -s 'v2.md' latest.md)",
+    "(cd docs ; ln -s v2.md latest.md)"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-files-013",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find scripts -type f | xargs stat -f '%Lp %N'",
+    "find scripts -type f -exec stat -f '%Lp %N' {} + 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find scripts -type f | xargs stat -f '%Lp %N'",
+    "find scripts -type f -exec stat -f '%Lp %N' {} + 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-files-017",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "file -I notes.txt | awk -F= '{print $2}'",
+    "file -b --mime-encoding 'notes.txt'"
+   ],
+   "acceptedForms": [
+    "file -b --mime-encoding 'notes.txt'",
+    "file --mime-encoding -b 'notes.txt'"
+   ],
+   "acceptAnyAdded": 3
+  },
+  {
+   "id": "r6-git-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git reset --hard 'refs/heads/release'"
+   ],
+   "acceptedForms": [
+    "git reset --hard 'refs/heads/release'"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r6-git-011",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git blame -w 'report.csv'"
+   ],
+   "acceptedForms": [
+    "git blame -w 'report.csv'",
+    "git blame -w -- 'report.csv'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-git-012",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git blame 'report.csv' | grep jan"
+   ],
+   "acceptedForms": [
+    "git blame 'report.csv' | grep jan",
+    "git blame 'report.csv' | awk '/jan/'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-git-015",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git stash ; git pull --rebase ; git stash pop"
+   ],
+   "acceptedForms": [
+    "git stash ; git pull --rebase ; git stash pop"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r6-git-016",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "git fetch origin && git log --oneline 'main..origin/main'"
+   ],
+   "acceptedForms": [
+    "git fetch origin && git log --oneline 'main..origin/main'",
+    "git fetch origin && git log --oneline 'HEAD..origin/main'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-macos-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "plutil -extract Fonts raw 'app.plist'"
+   ],
+   "acceptedForms": [
+    "plutil -extract Fonts raw 'app.plist'",
+    "plutil -convert json -o - 'app.plist' | jq '.Fonts | length'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-macos-004",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "plutil -extract 'Fonts.1' raw 'app.plist'"
+   ],
+   "acceptedForms": [
+    "plutil -extract 'Fonts.1' raw 'app.plist'",
+    "/usr/libexec/PlistBuddy -c 'Print :Fonts:1' 'app.plist'"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-network-001",
+   "findings": [
+    3
+   ],
+   "rejectAllAdded": [
+    "(?:^|\\s)-[A-Za-z]*n[A-Za-z]*(?:\\s|$)",
+    "--dry-run"
+   ],
+   "nearMissAdded": [
+    "rsync -avn --max-size=1k src/ backup/"
+   ]
+  },
+  {
+   "id": "r6-text-001",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "grep -vxFf 'new.txt' 'old.txt' | wc -l",
+    "grep -v -x -F -f new.txt old.txt | wc -l",
+    "cat old.txt | grep -vxFf new.txt | wc -l",
+    "grep -vxFf new.txt < old.txt | wc -l"
+   ],
+   "acceptedForms": [
+    "grep -vxFf 'new.txt' 'old.txt' | wc -l",
+    "grep -v -x -F -f new.txt old.txt | wc -l",
+    "cat old.txt | grep -vxFf new.txt | wc -l",
+    "grep -vxFf new.txt < old.txt | wc -l",
+    "grep -c -vxFf new.txt old.txt"
+   ],
+   "acceptAnyAdded": 5
+  },
+  {
+   "id": "r6-text-002",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -name '*.swift' | xargs grep -c print",
+    "find . -name '*.swift' -exec grep -c print {} + 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -name '*.swift' | xargs grep -c print",
+    "find . -name '*.swift' -exec grep -c print {} + 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-text-003",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "find . -name '*.md' | xargs grep -li setup",
+    "find . -name '*.md' -exec grep -li setup {} + 2>/dev/null"
+   ],
+   "acceptedForms": [
+    "find . -name '*.md' | xargs grep -li setup",
+    "find . -name '*.md' -exec grep -li setup {} + 2>/dev/null"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-text-006",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "grep -oiw the 'story.txt' | wc -l",
+    "cat story.txt | grep -oiw the | wc -l",
+    "grep -oiw the < story.txt | wc -l",
+    "tr -c -s '[:alpha:]' '\\n' < story.txt | grep -cix the"
+   ],
+   "acceptedForms": [
+    "grep -oiw the 'story.txt' | wc -l",
+    "cat story.txt | grep -oiw the | wc -l",
+    "grep -oiw the < story.txt | wc -l",
+    "tr -c -s '[:alpha:]' '\\n' < story.txt | grep -cix the",
+    "tr -sc '[:alpha:]' '\\n' < story.txt | grep -cix the",
+    "tr -cs '[:alpha:]' '\\n' < story.txt | grep -c -i -x the",
+    "tr -cs '[:alpha:]' '\\n' < story.txt | grep -ix the | wc -l"
+   ],
+   "acceptAnyAdded": 7
+  },
+  {
+   "id": "r6-text-007",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "grep -oE 'WARN|ERROR' 'app.log' | sort | uniq -c",
+    "cat app.log | grep -oE 'WARN|ERROR' | sort | uniq -c",
+    "grep -oE 'WARN|ERROR' < app.log | sort | uniq -c"
+   ],
+   "acceptedForms": [
+    "grep -oE 'WARN|ERROR' 'app.log' | sort | uniq -c",
+    "cat app.log | grep -oE 'WARN|ERROR' | sort | uniq -c",
+    "grep -oE 'WARN|ERROR' < app.log | sort | uniq -c",
+    "grep -oE '^(WARN|ERROR)' 'app.log' | sort | uniq -c",
+    "cat app.log | grep -oE '^(WARN|ERROR)' | sort | uniq -c",
+    "grep -oE '^(WARN|ERROR)' < app.log | sort | uniq -c"
+   ],
+   "acceptAnyAdded": 6
+  },
+  {
+   "id": "r6-text-008",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat emails.txt | awk '!seen[tolower($0)]++'",
+    "awk '!seen[tolower($0)]++' < emails.txt"
+   ],
+   "acceptedForms": [
+    "cat emails.txt | awk '!seen[tolower($0)]++'",
+    "awk '!seen[tolower($0)]++' < emails.txt",
+    "cat emails.txt | perl -ne 'print unless $seen{lc $_}++'",
+    "perl -ne 'print unless $seen{lc $_}++' < emails.txt"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r6-text-009",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat orders.csv | awk -F, '!seen[$1]++'",
+    "awk -F, '!seen[$1]++' < orders.csv"
+   ],
+   "acceptedForms": [
+    "cat orders.csv | awk -F, '!seen[$1]++'",
+    "awk -F, '!seen[$1]++' < orders.csv",
+    "cat orders.csv | awk -F, '!($1 in seen) {seen[$1]; print}'",
+    "awk -F, '!($1 in seen) {seen[$1]; print}' < orders.csv"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r6-text-010",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat report.csv | awk -F, 'NR > 1 && $2 > max {max = $2} END {print max}'",
+    "awk -F, 'NR > 1 && $2 > max {max = $2} END {print max}' < report.csv",
+    "tail -n +2 'report.csv' | cut -d, -f2 | sort -n | tail -n 1",
+    "cat report.csv | tail -n +2 | cut -d, -f2 | sort -n | tail -n 1"
+   ],
+   "acceptedForms": [
+    "cat report.csv | awk -F, 'NR > 1 && $2 > max {max = $2} END {print max}'",
+    "awk -F, 'NR > 1 && $2 > max {max = $2} END {print max}' < report.csv",
+    "tail -n +2 'report.csv' | cut -d, -f2 | sort -n | tail -n 1",
+    "cat report.csv | tail -n +2 | cut -d, -f2 | sort -n | tail -n 1",
+    "tail -n +2 < report.csv | cut -d, -f2 | sort -n | tail -n 1",
+    "tail -n +2 report.csv | cut -d, -f2 | sort -rn | head -n 1",
+    "tail -n +2 report.csv | awk -F, '{print $2}' | sort -n | tail -n 1",
+    "sed 1d report.csv | cut -d, -f2 | sort -n | tail -n 1"
+   ],
+   "acceptAnyAdded": 8
+  },
+  {
+   "id": "r6-text-011",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat report.csv | awk -F, 'NR > 1 && $2 > 10 {n++} END {print n+0}'",
+    "awk -F, 'NR > 1 && $2 > 10 {n++} END {print n+0}' < report.csv",
+    "tail -n +2 'report.csv' | awk -F, '$2 > 10' | wc -l",
+    "sed 1d report.csv | awk -F, '$2 > 10' | wc -l"
+   ],
+   "acceptedForms": [
+    "cat report.csv | awk -F, 'NR > 1 && $2 > 10 {n++} END {print n+0}'",
+    "awk -F, 'NR > 1 && $2 > 10 {n++} END {print n+0}' < report.csv",
+    "tail -n +2 'report.csv' | awk -F, '$2 > 10' | wc -l",
+    "cat report.csv | tail -n +2 | awk -F, '$2 > 10' | wc -l",
+    "tail -n +2 < report.csv | awk -F, '$2 > 10' | wc -l",
+    "sed 1d report.csv | awk -F, '$2 > 10' | wc -l"
+   ],
+   "acceptAnyAdded": 6
+  },
+  {
+   "id": "r6-text-012",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat response.json | jq -c ."
+   ],
+   "acceptedForms": [
+    "cat response.json | jq -c .",
+    "cat response.json | jq --compact-output ."
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-text-013",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "cat users.json | jq '[.[].age] | max'",
+    "jq '[.[].age] | max' < users.json"
+   ],
+   "acceptedForms": [
+    "cat users.json | jq '[.[].age] | max'",
+    "jq '[.[].age] | max' < users.json",
+    "cat users.json | jq 'max_by(.age).age'",
+    "jq 'max_by(.age).age' < users.json"
+   ],
+   "acceptAnyAdded": 4
+  },
+  {
+   "id": "r6-text-014",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "grep ERROR 'logs/server.log' | tail -n 5",
+    "cat logs/server.log | grep ERROR | tail -n 5",
+    "grep ERROR < logs/server.log | tail -n 5"
+   ],
+   "acceptedForms": [
+    "grep ERROR 'logs/server.log' | tail -n 5",
+    "cat logs/server.log | grep ERROR | tail -n 5",
+    "grep ERROR < logs/server.log | tail -n 5",
+    "grep -F ERROR 'logs/server.log' | tail -5",
+    "cat logs/server.log | grep -F ERROR | tail -5",
+    "grep -F ERROR < logs/server.log | tail -5"
+   ],
+   "acceptAnyAdded": 6
+  },
+  {
+   "id": "r6-text-015",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "tail -c 20 'output.log'",
+    "cat output.log | tail -c 20"
+   ],
+   "acceptedForms": [
+    "tail -c 20 'output.log'",
+    "cat output.log | tail -c 20"
+   ],
+   "acceptAnyAdded": 2
+  },
+  {
+   "id": "r6-text-016",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "diff -r -q old-site new-site | grep '^Only in'"
+   ],
+   "acceptedForms": [
+    "diff -r -q old-site new-site | grep '^Only in'"
+   ],
+   "acceptAnyAdded": 1
+  },
+  {
+   "id": "r6-text-017",
+   "findings": [
+    1
+   ],
+   "alsoCorrectAdded": [
+    "diff 'old.txt' 'new.txt' | grep -c '^>'"
+   ],
+   "acceptedForms": [
+    "diff 'old.txt' 'new.txt' | grep -c '^>'",
+    "diff 'old.txt' 'new.txt' | grep '^>' | wc -l"
+   ],
+   "acceptAnyAdded": 2
+  }
+ ],
+ "skippedForms": [
+  {
+   "id": "r1-archives-002",
+   "form": "zip -r swift.zip src -i'*.swift'",
+   "why": "attached quoted option argument"
+  },
+  {
+   "id": "r1-archives-004",
+   "form": "zip -rP letmein src.zip src",
+   "why": "lint error (G1)"
+  },
+  {
+   "id": "r1-archives-006",
+   "form": "zip -r all.zip . -x'.*'",
+   "why": "attached quoted option argument"
+  },
+  {
+   "id": "r1-archives-010",
+   "form": "tar s ',^src,app,' -czf src.tar.gz src",
+   "why": "a one-letter tar mode with its other flags apart"
+  },
+  {
+   "id": "r1-archives-016",
+   "form": "find src | sort | xargs cat | shasum -a 256",
+   "why": "drops -type f"
+  },
+  {
+   "id": "r1-files-016",
+   "form": "find . ! -perm -o+r",
+   "why": "drops -type f"
+  },
+  {
+   "id": "r1-files-016",
+   "form": "find . -not -perm -004",
+   "why": "drops -type f"
+  },
+  {
+   "id": "r2-text-015",
+   "form": "base64 -d -itoken.txt",
+   "why": "attached file name"
+  },
+  {
+   "id": "r3-archives-001",
+   "form": "zip -r manual.zip manual -x'*.tmp'",
+   "why": "attached quoted option argument"
+  },
+  {
+   "id": "r3-archives-002",
+   "form": "zip -r site.zip site -x'*/.*'",
+   "why": "attached quoted option argument"
+  },
+  {
+   "id": "r3-archives-003",
+   "form": "zip -r texts.zip notes -i'*.txt'",
+   "why": "attached quoted option argument"
+  },
+  {
+   "id": "r3-archives-009",
+   "form": "for f in downloads/*.zip; do unzip -q \"$f\" -dunpacked; done",
+   "why": "attached folder name"
+  },
+  {
+   "id": "r3-archives-009",
+   "form": "unzip -q 'downloads/*.zip' -dunpacked",
+   "why": "attached folder name"
+  },
+  {
+   "id": "r3-archives-010",
+   "form": "for f in *.zip; do unzip -q \"$f\" '*.txt' -dtexts; done",
+   "why": "attached folder name"
+  },
+  {
+   "id": "r3-archives-010",
+   "form": "unzip -q '*.zip' '*.txt' -dtexts",
+   "why": "attached folder name"
+  },
+  {
+   "id": "r3-archives-011",
+   "form": "mkdir -p out && tar C out -xzf site.tar.gz guides",
+   "why": "a one-letter tar mode with its other flags apart"
+  },
+  {
+   "id": "r3-files-003",
+   "form": "find . -mmin +120 -mmin -1440",
+   "why": "drops -type f"
+  },
+  {
+   "id": "r3-files-003",
+   "form": "find . -mmin -1440 -mmin +120",
+   "why": "drops -type f"
+  },
+  {
+   "id": "r3-files-008",
+   "form": "find src -exec wc -l {} \\;",
+   "why": "drops -type f"
+  },
+  {
+   "id": "r3-text-014",
+   "form": "sed -n -e1p -e '$p' names.txt",
+   "why": "attached sed script"
+  },
+  {
+   "id": "r3-text-014",
+   "form": "sed -n -e 1p -e'$p' names.txt",
+   "why": "attached quoted option argument"
+  },
+  {
+   "id": "r3-text-016",
+   "form": "base64 -b 40 -ioutput.log",
+   "why": "attached file name"
+  },
+  {
+   "id": "r4-archives-001",
+   "form": "zip -r handoff.zip docs src -x'*.bak'",
+   "why": "attached quoted option argument"
+  },
+  {
+   "id": "r4-archives-001",
+   "form": "zip -r handoff.zip src docs -x'*.bak'",
+   "why": "attached quoted option argument"
+  },
+  {
+   "id": "r4-archives-002",
+   "form": "zip -r site.zip public -x'*.map' -x '*.DS_Store'",
+   "why": "attached quoted option argument"
+  },
+  {
+   "id": "r4-archives-003",
+   "form": "zip -r code.zip src -i'*.swift'",
+   "why": "attached quoted option argument"
+  },
+  {
+   "id": "r4-archives-009",
+   "form": "tar C src -czf src.tgz .",
+   "why": "a one-letter tar mode with its other flags apart"
+  },
+  {
+   "id": "r5-archives-010",
+   "form": "tar -c -fcode.tar scripts src",
+   "why": "attached file name"
+  },
+  {
+   "id": "r5-archives-010",
+   "form": "tar c -f code.tar scripts src",
+   "why": "a one-letter tar mode with its other flags apart"
+  },
+  {
+   "id": "r5-disk-003",
+   "form": "find . -size +1M -exec du -h {} + | sort -hr",
+   "why": "drops -type f"
+  },
+  {
+   "id": "r5-disk-003",
+   "form": "find . -size +1M -print0 | xargs -0 du -h | sort -rh",
+   "why": "drops -type f"
+  },
+  {
+   "id": "r5-files-005",
+   "form": "find . -mtime -2",
+   "why": "drops -type f"
+  },
+  {
+   "id": "r5-files-005",
+   "form": "find . -mtime -48h",
+   "why": "drops -type f"
+  },
+  {
+   "id": "r5-text-006",
+   "form": "find . \\( -name '*.md' -o -name '*.txt' \\) -exec grep -l first {} +",
+   "why": "drops -type f"
+  },
+  {
+   "id": "r5-text-007",
+   "form": "grep -e'^WARN' -e '^ERROR' output.log",
+   "why": "attached quoted option argument"
+  },
+  {
+   "id": "r5-text-007",
+   "form": "grep -e '^WARN' -e'^ERROR' output.log",
+   "why": "attached quoted option argument"
+  },
+  {
+   "id": "r5-text-009",
+   "form": "sed -i '' -e1d report.csv",
+   "why": "attached sed script"
+  },
+  {
+   "id": "r5-text-010",
+   "form": "sed -i '' -e's|^|- |' todo.txt",
+   "why": "attached quoted option argument"
+  },
+  {
+   "id": "r6-archives-004",
+   "form": "find . -mtime -1 -print0 | xargs -0 zip recent.zip",
+   "why": "drops -type f"
+  },
+  {
+   "id": "r6-archives-010",
+   "form": "tar C docs -czf docs.tar.gz .",
+   "why": "a one-letter tar mode with its other flags apart"
+  },
+  {
+   "id": "r6-archives-012",
+   "form": "tar -x --keep-newer-files -fsite.tar.xz",
+   "why": "attached file name"
+  },
+  {
+   "id": "r6-archives-012",
+   "form": "tar x --keep-newer-files -f site.tar.xz",
+   "why": "a one-letter tar mode with its other flags apart"
+  }
+ ]
+}

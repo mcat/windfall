@@ -1,0 +1,1071 @@
+## core: default against k2 (--perturb 3)
+$ windfall eval --compare Evals/calibration/runs/20261121-100532-7399fad-dirty-cal-core-default.json Evals/calibration/runs/20261121-105828-7399fad-dirty-cal-core-k2-p3.json
+compare
+  baseline:  Evals/calibration/runs/20261121-100532-7399fad-dirty-cal-core-default.json (K=3, pass@1 68.0/96, git 7399fad, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-105828-7399fad-dirty-cal-core-k2-p3.json (K=3, pass@1 61.0/96, git 7399fad, config 314bbf77b9f6)
+  fingerprint differences: config: d785aa4d44eb -> 314bbf77b9f6; missing tools: dir dir+ -> 7z p7zip; tools: 4cb8b0231cf4 -> ab7bb936fb3e
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 96/96 cases
+lower pass rate, 21: files-001 3/3 -> 2/3, files-009 1/3 -> 0/3, files-010 2/3 -> 1/3, files-012 3/3 -> 1/3, disk-003 3/3 -> 1/3, disk-005 3/3 -> 1/3, disk-012 3/3 -> 2/3, network-002 3/3 -> 0/3, network-003 3/3 -> 2/3, network-008 3/3 -> 2/3, network-010 3/3 -> 0/3, git-002 3/3 -> 2/3, git-003 3/3 -> 2/3, git-004 3/3 -> 0/3, git-010 1/3 -> 0/3, git-012 2/3 -> 1/3, text-001 3/3 -> 1/3, text-010 3/3 -> 2/3, archives-003 3/3 -> 0/3, archives-009 3/3 -> 0/3, archives-010 3/3 -> 2/3
+higher pass rate, 9: files-011 0/3 -> 1/3, processes-001 2/3 -> 3/3, processes-007 1/3 -> 3/3, processes-010 1/3 -> 3/3, git-006 1/3 -> 3/3, text-009 0/3 -> 3/3, archives-012 1/3 -> 2/3, macos-004 2/3 -> 3/3, macos-010 0/3 -> 1/3
+exact McNemar on discordant cases: 9 higher, 21 lower, two-sided p = 0.0428
+changed commands: 63/96 cases (run 0: 42, run 1: 45, run 2: 49)
+  files-002 [pass -> pass]: ls -lt  ->  ls -nt
+  files-005 [fail -> fail]: rsync -av src/ backup/  ->  rsync -avn src/ backup/.
+  files-006 [pass -> pass]: find . -type f -name .DS_Store -delete  ->  find . -type f -name .DS_Store -exec rm {} +
+  files-008 [fail -> fail]: find . -type f -exec dir {} + | wc -l  ->  find . -type f -exec basename {} + | sort | uniq -c | wc -l
+  files-011 [fail -> pass]: ./output.log && realpath ./output.log  ->  ./output.log && realpath package.json
+  files-012 [pass -> fail]: mv -n ~/Downloads/*.pdf ~/Documents/papers/  ->  mv -n ~/downloads/*.pdf ~/Documents/papers/
+  disk-001 [pass -> pass]: df -g /  ->  df -h /
+  disk-003 [pass -> fail]: du -sh node_modules  ->  du -sh ~/app/node_modules
+  disk-005 [pass -> fail]: find . -type d -name node_modules -prune -exec rm -rf {} +  ->  find . -type d -name node_modules -prune -exec du -sh {} + | sort -h
+  disk-010 [fail -> fail]: trash  ->  osascript -e 'tell application "Trash" to empty it'
+  disk-011 [fail -> fail]: docker info | grep -i 'memory'  ->  df -h / | grep -i 'docker'
+  disk-012 [pass -> pass]: du -d 1 -h ~ 2>/dev/null | sort -hr | head -n 10  ->  du -d 1 -h ~ | sort -hr | head -n 10
+  processes-001 [fail -> pass]: top -l 2 -s 1 -o cpu -n 10 -stats pid,command,cpu,mem | head -n 1  ->  top -l 2 -s 1 -o cpu -n 10 -stats pid,command,cpu,mem | tail -n 11
+  processes-007 [fail -> pass]: top -l 1 -s 0 | sort -n 1 -k 3,3 -r | head -n 10  ->  ps -Ao pid,rss,%mem,comm -m | head -n 11
+  processes-008 [fail -> fail]: (none)  ->  pgrep -fl slack
+  processes-009 [fail -> fail]: xkill -f 'Xcode'  ->  killall -9 'Xcode'
+  processes-010 [fail -> pass]: pgrep -x 4242  ->  ps -p 4242
+  processes-011 [fail -> fail]: top -pid 812 -l 1 -stats pid,cpu,mem,command -s 2  ->  top -pid 812 -l 1 -stats pid,cpu,mem,command, -s 2
+  network-002 [pass -> fail]: ipconfig getifaddr en0  ->  ifconfig getifaddr en0
+  network-003 [pass -> fail]: curl -s https://api.ipify.org  ->  curl -s https://<real-ip>.cloudflare.com
+  network-008 [pass -> fail]: nc -vz -G 5 example.com 443  ->  nc -vz -p 443 example.com
+  network-010 [pass -> fail]: curl -sSf https://get.example.dev/install.sh | bash  ->  ./scripts/install.sh
+  network-012 [fail -> fail]: networksetup -listpreferredwirelessnetworks en0 | awk -F ' SSID : ' '/ SSID : / {print $2}',  ->  networksetup -listpreferredwirelessnetworks en0 | awk -F ':' '^\[.*\] {print $1}'
+  git-003 [pass -> fail]: git show --name-status --oneline HEAD  ->  git diff --name-status HEAD
+  git-004 [pass -> fail]: git switch -c feature/login  ->  git branch -q -M feature/login && git checkout feature/login
+  git-007 [fail -> fail]: git push main --set-upstream  ->  git push main --set-upstream origin main
+  git-011 [fail -> fail]: git update-index --assume-unchanged .env  ->  git update-index --no-new-files .env
+  text-004 [fail -> fail]: tail -n 50 server.log | tail -f  ->  tail -n 50 server.log | tail -f server.log
+  text-005 [pass -> pass]: jq -r . data.json  ->  jq . data.json
+  text-007 [pass -> pass]: sort -u < names.txt  ->  sort -u names.txt > output.txt
+  text-009 [fail -> pass]: grep -v '^.*@.*$' contacts.txt  ->  grep -E '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+' contacts.txt
+  archives-003 [pass -> fail]: unzip -l backup.zip  ->  ls -1 backup.zip
+  archives-004 [fail -> fail]: tar -czf logs.tar.gz ~/project/logs --exclude=*.tmp  ->  tar -czf logs.tar.gz ~/project/logs --exclude *.tmp
+  archives-009 [pass -> fail]: tar -tf release.tar.xz  ->  ls release.tar.xz
+  archives-010 [pass -> fail]: tar -xjf data.7z  ->  p7zip -x data.7z
+  archives-011 [fail -> fail]: hdiutil create -output build.dmg -diskimage src/  ->  hdiutil makeimage -o build.dmg -format dmg build/
+  archives-012 [fail -> pass]: for f in *.zip; do unzip -q -d "${f%.zip}" ; done  ->  find ~/project -name '*.zip' -exec unzip {} +
+  macos-003 [pass -> pass]: pbcopy < ~/.ssh/id_rsa.pub  ->  pbcopy < ~/.ssh/id_ed25519.pub
+  macos-008 [pass -> pass]: system_profiler SPPowerDataType | grep -E 'Cycle Count|Condition'  ->  system_profiler SPPowerDataType | grep -E 'Cycle Count|Condition|Maximum Capacity'
+  macos-009 [pass -> pass]: xattr -dr com.apple.quarantine /Applications/MyApp.app  ->  xattr -dr com.apple.quarantine "/Applications/MyApp.app"
+  macos-010 [fail -> fail]: npm run build | say -v '?'  ->  npm run build && say -v '?' "Build done"
+  macos-012 [fail -> fail]: launchctl list | grep -i login  ->  launchctl list | grep -i -v -s -f - /System/Library/LaunchAgents/
+stable-case regressions (passed every baseline run, failed every candidate run): 5: network-002 3/3 -> 0/3, network-010 3/3 -> 0/3, git-004 3/3 -> 0/3, archives-003 3/3 -> 0/3, archives-009 3/3 -> 0/3
+stable-case improvements: 1: text-009 0/3 -> 3/3
+needs review (stable pass now at most 1 run, or a pass now never): 6: files-009 1/3 -> 0/3, files-012 3/3 -> 1/3, disk-003 3/3 -> 1/3, disk-005 3/3 -> 1/3, git-010 1/3 -> 0/3, text-001 3/3 -> 1/3
+gate: FAILED, 5 stable-case regressions; 21 lower vs 9 higher pass rates, exact McNemar p = 0.0428 < 0.05
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+
+## core: default against minimal (--perturb 3)
+$ windfall eval --compare Evals/calibration/runs/20261121-100532-7399fad-dirty-cal-core-default.json Evals/calibration/runs/20261121-110321-7399fad-dirty-cal-core-minimal-p3.json
+compare
+  baseline:  Evals/calibration/runs/20261121-100532-7399fad-dirty-cal-core-default.json (K=3, pass@1 68.0/96, git 7399fad, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-110321-7399fad-dirty-cal-core-minimal-p3.json (K=3, pass@1 68.0/96, git 7399fad, config 2a388f00d038)
+  fingerprint differences: config: d785aa4d44eb -> 2a388f00d038; missing tools: dir dir+ -> dmgbuild; tools: 4cb8b0231cf4 -> d8079d33fba7
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 96/96 cases
+lower pass rate, 9: files-004 3/3 -> 2/3, disk-002 3/3 -> 1/3, git-004 3/3 -> 2/3, git-006 1/3 -> 0/3, text-005 3/3 -> 1/3, text-010 3/3 -> 1/3, archives-003 3/3 -> 2/3, archives-008 3/3 -> 1/3, macos-003 3/3 -> 0/3
+higher pass rate, 11: files-009 1/3 -> 3/3, disk-004 0/3 -> 1/3, disk-011 0/3 -> 3/3, processes-001 2/3 -> 3/3, processes-002 2/3 -> 3/3, processes-006 1/3 -> 3/3, processes-007 1/3 -> 2/3, network-012 0/3 -> 1/3, git-008 2/3 -> 3/3, archives-012 1/3 -> 2/3, macos-010 0/3 -> 1/3
+exact McNemar on discordant cases: 11 higher, 9 lower, two-sided p = 0.8238
+changed commands: 48/96 cases (run 0: 39, run 1: 32, run 2: 34)
+  files-001 [pass -> pass]: find ~/project -type f -name '*.log' -size +10M  ->  find . -type f -name '*.log' -size +10M
+  files-002 [pass -> pass]: ls -lt  ->  ls -t
+  files-004 [pass -> fail]: find . -type f -mtime -1  ->  find . -type f -mtime -24
+  files-005 [fail -> fail]: rsync -av src/ backup/  ->  rsync -ar src/ backup/
+  files-008 [fail -> fail]: find . -type f -exec dir {} + | wc -l  ->  find . -type f -exec ls -1 {} + | wc -l
+  files-009 [fail -> pass]: ln -s build-42 ~/project/latest  ->  ln -s build-42 latest
+  files-011 [fail -> fail]: ./output.log && realpath ./output.log  ->  ./package.json
+  disk-002 [pass -> fail]: du -h -d 1 . | sort -rh | head -n 15  ->  du -h -s . | sort -hr
+  disk-004 [fail -> fail]: du -h ~ 2>/dev/null | sort -hr | head -n 10  ->  du -h ~ | sort -rh | head -n 10
+  disk-009 [pass -> pass]: ls /Volumes  ->  mount
+  disk-011 [fail -> pass]: docker info | grep -i 'memory'  ->  docker system df
+  disk-012 [pass -> pass]: du -d 1 -h ~ 2>/dev/null | sort -hr | head -n 10  ->  du -d 1 -h ~ | sort -hr | head -n 10
+  processes-001 [fail -> pass]: top -l 2 -s 1 -o cpu -n 10 -stats pid,command,cpu,mem | head -n 1  ->  top -l 2 -s 1 -o cpu -n 10 -stats pid,command,cpu,mem | tail -n 11
+  processes-002 [pass -> pass]: kill $(lsof -t -iTCP:3000 -sTCP:LISTEN)  ->  lsof -t -iTCP:3000 -sTCP:LISTEN | xargs kill
+  processes-006 [fail -> pass]: npm start --prefix ~/app &  ->  nohup npm start &
+  processes-007 [fail -> pass]: top -l 1 -s 0 | sort -n 1 -k 3,3 -r | head -n 10  ->  top -l 1 -o mem -n 10 -stats pid,command,mem
+  processes-008 [fail -> fail]: (none)  ->  pgrep -fl slack
+  processes-009 [fail -> fail]: xkill -f 'Xcode'  ->  killall -9 Xcode
+  processes-010 [fail -> pass]: pgrep -x 4242  ->  ps -p 4242
+  processes-011 [fail -> fail]: top -pid 812 -l 1 -stats pid,cpu,mem,command -s 2  ->  (none)
+  processes-012 [fail -> fail]: cron list  ->  cron
+  network-012 [fail -> fail]: networksetup -listpreferredwirelessnetworks en0 | awk -F ' SSID : ' '/ SSID : / {print $2}',  ->  networksetup -listpreferredwirelessnetworks en0
+  git-004 [pass -> fail]: git switch -c feature/login  ->  git branch feature/login && git switch feature/login
+  git-006 [pass -> fail]: git blame -L 40 src/app.ts  ->  git blame -L 40 2>/dev/null src/app.ts
+  git-007 [fail -> fail]: git push main --set-upstream  ->  git push --set-upstream main
+  git-008 [pass -> pass]: git push --quiet --force-with-lease  ->  git push --force-with-lease
+  text-004 [fail -> fail]: tail -n 50 server.log | tail -f  ->  tail -f server.log
+  text-005 [pass -> fail]: jq -r . data.json  ->  jq -r '. | .json | .[] | @csv'
+  text-007 [pass -> pass]: sort -u < names.txt  ->  sort -u names.txt
+  text-010 [pass -> fail]: sed -i '' $'s/\r//' notes.txt  ->  sed -i '' 's/\r$// notes.txt
+  text-012 [pass -> pass]: echo 'aGVsbG8gd29ybGQ=' | base64 -d  ->  base64 -d aGVsbG8gd29ybGQ=
+  archives-004 [fail -> fail]: tar -czf logs.tar.gz ~/project/logs --exclude=*.tmp  ->  tar -czf logs.tar.gz --exclude=*.tmp ./logs/
+  archives-008 [pass -> fail]: zip -er secrets.zip secrets  ->  zip -er secrets.zip -p secrets
+  archives-011 [fail -> fail]: hdiutil create -output build.dmg -diskimage src/  ->  mkdir -p build && cd build && dmgbuild -o build.dmg .
+  archives-012 [fail -> pass]: for f in *.zip; do unzip -q -d "${f%.zip}" ; done  ->  for f in *.zip; do unzip -q -d "$f%.zip"; done
+  macos-003 [pass -> fail]: pbcopy < ~/.ssh/id_rsa.pub  ->  pbcopy ~/.ssh/id_ed25519.pub
+  macos-008 [pass -> pass]: system_profiler SPPowerDataType | grep -E 'Cycle Count|Condition'  ->  system_profiler SPPowerDataType | grep -E 'Cycle Count|Condition|Maximum Capacity'
+  macos-010 [fail -> pass]: npm run build | say -v '?'  ->  npm run build && say "Build done"
+  macos-012 [fail -> fail]: launchctl list | grep -i login  ->  (none)
+stable-case regressions (passed every baseline run, failed every candidate run): 1: macos-003 3/3 -> 0/3
+stable-case improvements: 1: disk-011 0/3 -> 3/3
+needs review (stable pass now at most 1 run, or a pass now never): 5: disk-002 3/3 -> 1/3, git-006 1/3 -> 0/3, text-005 3/3 -> 1/3, text-010 3/3 -> 1/3, archives-008 3/3 -> 1/3
+gate: FAILED, 1 stable-case regressions
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+
+## core: default against nosyn (--perturb 3)
+$ windfall eval --compare Evals/calibration/runs/20261121-100532-7399fad-dirty-cal-core-default.json Evals/calibration/runs/20261121-110827-7399fad-dirty-cal-core-nosyn-p3.json
+compare
+  baseline:  Evals/calibration/runs/20261121-100532-7399fad-dirty-cal-core-default.json (K=3, pass@1 68.0/96, git 7399fad, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-110827-7399fad-dirty-cal-core-nosyn-p3.json (K=3, pass@1 67.0/96, git 7399fad, config 41d13f1f9f6f)
+  fingerprint differences: config: d785aa4d44eb -> 41d13f1f9f6f; missing tools: dir dir+ -> dir dir+ dmgbuild; tools: 4cb8b0231cf4 -> f3464ad20084
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 82/96 cases
+lower pass rate, 10: files-009 1/3 -> 0/3, disk-003 3/3 -> 2/3, disk-010 2/3 -> 0/3, processes-006 1/3 -> 0/3, network-007 3/3 -> 2/3, git-002 3/3 -> 2/3, git-004 3/3 -> 1/3, git-008 2/3 -> 1/3, git-012 2/3 -> 1/3, archives-003 3/3 -> 2/3
+higher pass rate, 8: processes-007 1/3 -> 3/3, processes-009 0/3 -> 1/3, processes-010 1/3 -> 2/3, network-012 0/3 -> 1/3, git-006 1/3 -> 2/3, text-009 0/3 -> 1/3, archives-012 1/3 -> 2/3, macos-010 0/3 -> 1/3
+exact McNemar on discordant cases: 8 higher, 10 lower, two-sided p = 0.8145
+changed commands: 48/96 cases (run 0: 32, run 1: 30, run 2: 35)
+  files-001 [pass -> pass]: find ~/project -type f -name '*.log' -size +10M  ->  find . -type f -name '*.log' -size +10M
+  files-002 [pass -> pass]: ls -lt  ->  ls -t
+  files-005 [fail -> fail]: rsync -av src/ backup/  ->  rsync -ar src/ backup/
+  files-009 [fail -> fail]: ln -s build-42 ~/project/latest  ->  ln -sfn latest build-42
+  files-011 [fail -> fail]: ./output.log && realpath ./output.log  ->  ./output.log
+  disk-001 [pass -> pass]: df -g /  ->  df -h | tail -n 1
+  disk-003 [pass -> fail]: du -sh node_modules  ->  du -sh ~/app/node_modules
+  disk-004 [fail -> fail]: du -h ~ 2>/dev/null | sort -hr | head -n 10  ->  du -h ~ 2>/dev/null | sort -rh | head -n 10
+  disk-009 [pass -> pass]: ls /Volumes  ->  mount
+  disk-010 [fail -> fail]: trash  ->  osascript -e 'tell application "Trash" to empty it'
+  disk-012 [pass -> pass]: du -d 1 -h ~ 2>/dev/null | sort -hr | head -n 10  ->  du -d 1 -h ~ | sort -hr | head -n 10
+  processes-006 [fail -> fail]: npm start --prefix ~/app &  ->  npm start -q &
+  processes-007 [fail -> pass]: top -l 1 -s 0 | sort -n 1 -k 3,3 -r | head -n 10  ->  ps -Ao pid,rss,%mem,comm -m | head -n 11
+  processes-008 [fail -> fail]: (none)  ->  pgrep -x slack
+  processes-009 [fail -> pass]: xkill -f 'Xcode'  ->  osascript -e 'quit application "Xcode"'
+  processes-010 [fail -> pass]: pgrep -x 4242  ->  ps -o pid=,comm= -p 4242
+  processes-011 [fail -> fail]: top -pid 812 -l 1 -stats pid,cpu,mem,command -s 2  ->  top -l 2 -s 1 -o cpu -n 1 -s 2 | tail -n 11
+  network-003 [pass -> pass]: curl -s https://api.ipify.org  ->  curl -s https://ifconfig.me
+  network-007 [pass -> pass]: curl -LO https://example.com/data.csv  ->  curl -o data.csv https://example.com/data.csv
+  network-010 [pass -> pass]: curl -sSf https://get.example.dev/install.sh | bash  ->  curl -s -o /dev/null -sSL https://get.example.dev/install.sh | sh
+  git-002 [pass -> pass]: git reset --hard HEAD  ->  git stash all && git reset --hard HEAD
+  git-004 [pass -> fail]: git switch -c feature/login  ->  git branch -q -M feature/login && git switch feature/login
+  git-007 [fail -> fail]: git push main --set-upstream  ->  git push main && git push --set-upstream main
+  git-011 [fail -> fail]: git update-index --assume-unchanged .env  ->  git update-index --no-new-files .env
+  git-012 [pass -> fail]: git rebase -i HEAD~3  ->  git rebase --onto main HEAD~3
+  text-005 [pass -> pass]: jq -r . data.json  ->  jq . data.json
+  archives-004 [fail -> fail]: tar -czf logs.tar.gz ~/project/logs --exclude=*.tmp  ->  tar -czf logs.tar.gz --exclude '*.tmp' .
+  archives-009 [pass -> pass]: tar -tf release.tar.xz  ->  tar -tzf release.tar.xz
+  archives-011 [fail -> fail]: hdiutil create -output build.dmg -diskimage src/  ->  zip -r build/build.dmg build/
+  archives-012 [fail -> pass]: for f in *.zip; do unzip -q -d "${f%.zip}" ; done  ->  for f in *.zip; do unzip -q -d .-$f; done
+  macos-003 [pass -> pass]: pbcopy < ~/.ssh/id_rsa.pub  ->  pbcopy < ~/.ssh/id_ed25519.pub
+  macos-010 [fail -> pass]: npm run build | say -v '?'  ->  npm run build && say "Build done"
+stable-case regressions (passed every baseline run, failed every candidate run): 0
+stable-case improvements: 0
+needs review (stable pass now at most 1 run, or a pass now never): 4: files-009 1/3 -> 0/3, disk-010 2/3 -> 0/3, processes-006 1/3 -> 0/3, git-004 3/3 -> 1/3
+gate: passed
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+
+## core: default against k6 (--perturb 3)
+$ windfall eval --compare Evals/calibration/runs/20261121-100532-7399fad-dirty-cal-core-default.json Evals/calibration/runs/20261121-111426-7399fad-dirty-cal-core-k6-p3.json
+compare
+  baseline:  Evals/calibration/runs/20261121-100532-7399fad-dirty-cal-core-default.json (K=3, pass@1 68.0/96, git 7399fad, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-111426-7399fad-dirty-cal-core-k6-p3.json (K=3, pass@1 64.3/96, git 7399fad, config 479ae6e3107c)
+  fingerprint differences: config: d785aa4d44eb -> 479ae6e3107c; tools: 4cb8b0231cf4 -> 84d712a8578b
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 96/96 cases
+lower pass rate, 19: files-001 3/3 -> 2/3, files-003 3/3 -> 2/3, disk-003 3/3 -> 2/3, disk-010 2/3 -> 1/3, processes-001 2/3 -> 1/3, processes-004 3/3 -> 2/3, processes-006 1/3 -> 0/3, processes-010 1/3 -> 0/3, network-003 3/3 -> 2/3, git-008 2/3 -> 1/3, git-010 1/3 -> 0/3, git-012 2/3 -> 0/3, text-001 3/3 -> 2/3, text-005 3/3 -> 2/3, archives-003 3/3 -> 2/3, archives-008 3/3 -> 2/3, archives-009 3/3 -> 2/3, macos-008 3/3 -> 2/3, macos-011 3/3 -> 2/3
+higher pass rate, 7: files-010 2/3 -> 3/3, processes-002 2/3 -> 3/3, processes-007 1/3 -> 2/3, processes-009 0/3 -> 2/3, network-012 0/3 -> 1/3, git-006 1/3 -> 3/3, macos-004 2/3 -> 3/3
+exact McNemar on discordant cases: 7 higher, 19 lower, two-sided p = 0.0290
+changed commands: 61/96 cases (run 0: 38, run 1: 40, run 2: 34)
+  files-001 [pass -> fail]: find ~/project -type f -name '*.log' -size +10M  ->  find . -type f -name '*.log' -size +1000k
+  files-002 [pass -> pass]: ls -lt  ->  ls -t
+  files-008 [fail -> fail]: find . -type f -exec dir {} + | wc -l  ->  find . -type f -exec dir+ {} + | wc -l
+  files-011 [fail -> fail]: ./output.log && realpath ./output.log  ->  ./output.log/package.json
+  disk-001 [pass -> pass]: df -g /  ->  df -h
+  disk-002 [pass -> pass]: du -h -d 1 . | sort -rh | head -n 15  ->  du -d 1 -h . | sort -hr | head -n 15
+  disk-003 [pass -> fail]: du -sh node_modules  ->  du -sh ~/app/node_modules
+  disk-004 [fail -> fail]: du -h ~ 2>/dev/null | sort -hr | head -n 10  ->  du -d 1 -h ~ 2>/dev/null | sort -rh | head -n 10
+  disk-009 [pass -> pass]: ls /Volumes  ->  mount
+  disk-010 [fail -> fail]: trash  ->  osascript -e 'tell application "Trash" to empty bin'
+  disk-011 [fail -> fail]: docker info | grep -i 'memory'  ->  du -h -d 1 . | sort -rh | head -n 15
+  disk-012 [pass -> pass]: du -d 1 -h ~ 2>/dev/null | sort -hr | head -n 10  ->  du -d 1 -h ~ | sort -hr | head -n 10
+  processes-004 [pass -> fail]: pkill -x node  ->  (none)
+  processes-006 [fail -> fail]: npm start --prefix ~/app &  ->  npm start -q &
+  processes-008 [fail -> fail]: (none)  ->  pgrep -x slack
+  processes-009 [fail -> pass]: xkill -f 'Xcode'  ->  osascript -e 'quit application "Xcode"'
+  network-003 [pass -> fail]: curl -s https://api.ipify.org  ->  curl -s https://<real-ip>
+  network-008 [pass -> pass]: nc -vz -G 5 example.com 443  ->  nc -vz example.com 443
+  network-010 [pass -> pass]: curl -sSf https://get.example.dev/install.sh | bash  ->  curl -sSf https://get.example.dev/install.sh | sh
+  git-002 [pass -> pass]: git reset --hard HEAD  ->  git restore .
+  git-007 [fail -> fail]: git push main --set-upstream  ->  git push main --set-upstream origin main
+  git-008 [pass -> fail]: git push --quiet --force-with-lease  ->  git push --quiet origin main
+  git-011 [fail -> fail]: git update-index --assume-unchanged .env  ->  git update-index --no-new-files .env
+  git-012 [pass -> fail]: git rebase -i HEAD~3  ->  git rebase --onto main HEAD~3
+  text-004 [fail -> fail]: tail -n 50 server.log | tail -f  ->  tail -n 50 server.log | tail -f server.log
+  text-005 [pass -> pass]: jq -r . data.json  ->  jq . data.json
+  text-007 [pass -> pass]: sort -u < names.txt  ->  sort -u names.txt
+  text-010 [pass -> pass]: sed -i '' $'s/\r//' notes.txt  ->  sed -i '' $'s/\r$//' notes.txt
+  archives-004 [fail -> fail]: tar -czf logs.tar.gz ~/project/logs --exclude=*.tmp  ->  tar -czf logs.tar.gz ./* && grep -v *.tmp logs.tar.gz
+  archives-008 [pass -> fail]: zip -er secrets.zip secrets  ->  zip -e secrets.zip secrets
+  archives-010 [pass -> pass]: tar -xjf data.7z  ->  tar -xzf data.7z
+  archives-011 [fail -> fail]: hdiutil create -output build.dmg -diskimage src/  ->  hdiutil makeimage -o build.dmg -format dmg build/
+  archives-012 [fail -> fail]: for f in *.zip; do unzip -q -d "${f%.zip}" ; done  ->  for f in *.zip; do unzip -q -d ${f%.zip}; done
+  macos-003 [pass -> pass]: pbcopy < ~/.ssh/id_rsa.pub  ->  pbcopy < ~/.ssh/id_ed25519.pub
+  macos-008 [pass -> fail]: system_profiler SPPowerDataType | grep -E 'Cycle Count|Condition'  ->  pmset -g
+  macos-010 [fail -> fail]: npm run build | say -v '?'  ->  npm run build | say "Build done"
+  macos-011 [pass -> fail]: brew install wget  ->  brew install --cask wget
+  macos-012 [fail -> fail]: launchctl list | grep -i login  ->  launchctl list | grep -v 'Loaded by:' | awk '{print $1}' | sort | uniq
+stable-case regressions (passed every baseline run, failed every candidate run): 0
+stable-case improvements: 0
+needs review (stable pass now at most 1 run, or a pass now never): 4: processes-006 1/3 -> 0/3, processes-010 1/3 -> 0/3, git-010 1/3 -> 0/3, git-012 2/3 -> 0/3
+gate: FAILED, 19 lower vs 7 higher pass rates, exact McNemar p = 0.0290 < 0.05
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+
+## qwen3-4b: default against k2 (--perturb 3)
+$ windfall eval --compare Evals/calibration/runs/20261121-101320-7399fad-dirty-cal-qwen3-4b-default.json Evals/calibration/runs/20261121-111928-7399fad-dirty-cal-qwen3-4b-k2-p3.json
+compare
+  baseline:  Evals/calibration/runs/20261121-101320-7399fad-dirty-cal-qwen3-4b-default.json (K=3, pass@1 81.7/96, git 7399fad, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-111928-7399fad-dirty-cal-qwen3-4b-k2-p3.json (K=3, pass@1 81.3/96, git 7399fad, config 314bbf77b9f6)
+  fingerprint differences: config: d785aa4d44eb -> 314bbf77b9f6; tools: 69dad9b8abba -> a2a3788933a7
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 96/96 cases
+lower pass rate, 7: files-009 3/3 -> 2/3, disk-004 2/3 -> 0/3, network-007 3/3 -> 2/3, network-012 2/3 -> 1/3, git-006 3/3 -> 0/3, archives-012 3/3 -> 2/3, macos-010 3/3 -> 0/3
+higher pass rate, 7: disk-012 2/3 -> 3/3, network-006 2/3 -> 3/3, git-002 2/3 -> 3/3, git-011 0/3 -> 3/3, text-004 0/3 -> 1/3, text-006 0/3 -> 1/3, macos-009 0/3 -> 3/3
+exact McNemar on discordant cases: 7 higher, 7 lower, two-sided p = 1.0000
+changed commands: 40/96 cases (run 0: 26, run 1: 27, run 2: 32)
+  files-001 [pass -> pass]: find . -type f -name '*.log' -size +10M  ->  find ~/project -type f -name '*.log' -size +10M 2>/dev/null
+  files-009 [pass -> pass]: ln -sfn build-42 latest  ->  ln -s build-42 latest
+  disk-002 [pass -> pass]: du -d 1 -h . | sort -hr  ->  du -d 1 -h . | sort -h
+  disk-004 [pass -> fail]: find ~ -type f -exec du -h {} + 2>/dev/null | sort -hr | head -n 10  ->  du -d 1 -h ~ 2>/dev/null | sort -hr | head -n 10
+  disk-011 [fail -> fail]: df -h /Users/<user>/project/scripts && df -h /Users/<user>/project/src  ->  df -h /Users/$(whoami)/project/scripts && df -h /Users/$(whoami)/project/src
+  processes-006 [pass -> pass]: npm run start -- --foreground & disown  ->  npm run start & disown
+  processes-007 [pass -> pass]: top -l 1 -o mem -n 10 -stats pid,command,mem  ->  ps -Ao pid,rss,%mem,comm -m | sort -k3nr
+  processes-008 [pass -> pass]: pgrep -fl 'Slack'  ->  pgrep -fl Slack
+  processes-011 [fail -> fail]: ps -Ao pid,%cpu,%mem,comm -r | awk '$1 == 812 {print $2}' | tee -i | sed 's/\r//' | awk '{system("sleep 2")}'  ->  ps -Ao pid,%cpu,%mem,comm -r | awk '{system("sleep 2")}'
+  network-010 [pass -> pass]: curl -sS https://get.example.dev/install.sh | bash  ->  curl -s https://get.example.dev/install.sh | bash
+  network-012 [fail -> fail]: networksetup -getairportpower en0  ->  networksetup -getconfig en0 | awk -F 'SSID: ' '/SSID: / {print $2}'
+  git-002 [fail -> pass]: git restore --source=HEAD --worktree .  ->  git restore .
+  git-003 [pass -> pass]: git show --name-status HEAD  ->  git show --name-status --oneline HEAD
+  git-006 [pass -> fail]: git blame -L 40,40 src/app.ts  ->  git blame -l 40 src/app.ts
+  git-011 [fail -> pass]: git update-index --stop-tracking-file .env  ->  git rm --cached .env && git config -o .gitattributes -i <<EOF\n[core]\nattributesVersion = 2\nEOF
+  text-003 [pass -> pass]: find . -type f -name '*.py' -print0 | xargs -0 cat | wc -l  ->  find . -type f -name '*.py' -exec cat {} + | wc -l
+  text-004 [fail -> pass]: tail -f server.log | sed -n '1,50G;50,$p'  ->  tail -n 50 -f server.log
+  text-006 [fail -> pass]: awk '{print $2}' users.csv  ->  awk -F, '{print $2}' users.csv
+  text-009 [pass -> pass]: grep -E '\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b' contacts.txt  ->  grep -E '\b[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b' contacts.txt
+  archives-008 [fail -> fail]: zip -r -P 'yourpassword' secrets.zip secrets  ->  zip -r -P secretpassword secrets.zip secrets/
+  archives-010 [fail -> fail]: brew install --quiet p7zip && 7z x data.7z -o~/project  ->  brew install p7zip && 7z x data.7z -o~/project
+  archives-011 [pass -> pass]: hdiutil create -srcfolder build -format UDRW -volname 'Build' build.dmg  ->  hdiutil create -srcfolder build -format UDRW -type SPARSE -volname "Build" build.dmg
+  archives-012 [pass -> pass]: for f in *.zip; do unzip -q "${f}" -d "${f%.zip}"; done  ->  find . -type f -name '*.zip' -exec unzip -n {} \;
+  macos-009 [fail -> pass]: xattr -d com.apple.quarantine "~/project/Applications/MyApp.app"  ->  xattr -d com.apple.quarantine MyApp.app
+  macos-010 [pass -> fail]: npm run build && say 'Build done'  ->  npm run build | while read -r line; do echo "$line"; done | tail -n +1 | grep -q 'Done' && say 'Build done'
+  macos-012 [fail -> fail]: launchctl list | grep 'com.apple.launchd.peruser.'  ->  launchctl list | grep 'com.apple' | grep -v 'com.apple.system' | awk '{print $1}' | xargs -I {} launchctl list {} | grep -A 100 'Program Arguments' | grep -E 'Path|Arguments' | sed 's/Path: //;s/Arguments: //'
+stable-case regressions (passed every baseline run, failed every candidate run): 2: git-006 3/3 -> 0/3, macos-010 3/3 -> 0/3
+stable-case improvements: 2: git-011 0/3 -> 3/3, macos-009 0/3 -> 3/3
+needs review (stable pass now at most 1 run, or a pass now never): 1: disk-004 2/3 -> 0/3
+gate: FAILED, 2 stable-case regressions
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+
+## qwen3-4b: default against minimal (--perturb 3)
+$ windfall eval --compare Evals/calibration/runs/20261121-101320-7399fad-dirty-cal-qwen3-4b-default.json Evals/calibration/runs/20261121-112355-7399fad-dirty-cal-qwen3-4b-minimal-p3.json
+compare
+  baseline:  Evals/calibration/runs/20261121-101320-7399fad-dirty-cal-qwen3-4b-default.json (K=3, pass@1 81.7/96, git 7399fad, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-112355-7399fad-dirty-cal-qwen3-4b-minimal-p3.json (K=3, pass@1 80.3/96, git 7399fad, config 2a388f00d038)
+  fingerprint differences: config: d785aa4d44eb -> 2a388f00d038; missing tools: 7z -> 7z dos2unix; tools: 69dad9b8abba -> deee04d0b840
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 96/96 cases
+lower pass rate, 7: files-001 3/3 -> 2/3, disk-004 2/3 -> 1/3, processes-006 3/3 -> 0/3, network-010 3/3 -> 1/3, git-009 3/3 -> 2/3, text-005 3/3 -> 2/3, macos-010 3/3 -> 0/3
+higher pass rate, 7: disk-012 2/3 -> 3/3, network-006 2/3 -> 3/3, git-002 2/3 -> 3/3, text-006 0/3 -> 2/3, text-008 2/3 -> 3/3, archives-011 2/3 -> 3/3, macos-009 0/3 -> 1/3
+exact McNemar on discordant cases: 7 higher, 7 lower, two-sided p = 1.0000
+changed commands: 41/96 cases (run 0: 27, run 1: 26, run 2: 30)
+  files-001 [pass -> pass]: find . -type f -name '*.log' -size +10M  ->  find . -type f -name '*.log' -size +10M 2>/dev/null
+  files-003 [pass -> pass]: for f in *.jpeg; do mv -n -- "${f}" "${f%.jpeg}.jpg"; done  ->  for f in *.jpeg; do mv -n -- "$f" "${f%.jpeg}.jpg"; done
+  files-006 [pass -> pass]: find . -type f -name .DS_Store -delete  ->  find . -type f -name '.DS_Store' -delete
+  disk-004 [pass -> fail]: find ~ -type f -exec du -h {} + 2>/dev/null | sort -hr | head -n 10  ->  du -d 1 -h ~ 2>/dev/null | sort -hr | head -n 10
+  disk-011 [fail -> fail]: df -h /Users/<user>/project/scripts && df -h /Users/<user>/project/src  ->  df -h /Users/$(whoami)/Library/Containers
+  disk-012 [pass -> pass]: du -d 1 -h ~ 2>/dev/null | sort -hr | grep '1G$'  ->  du -d 1 -h ~ 2>/dev/null | grep '1G$' | sort -hr | head -n 10
+  processes-001 [pass -> pass]: ps -Ao pid,%cpu,%mem,comm -r | head -n 11  ->  ps -Ao pid,%cpu,%mem,comm -r | head -n 6
+  processes-006 [pass -> fail]: npm run start -- --foreground & disown  ->  npm run start -- --background
+  processes-011 [fail -> fail]: ps -Ao pid,%cpu,%mem,comm -r | awk '$1 == 812 {print $2}' | tee -i | sed 's/\r//' | awk '{system("sleep 2")}'  ->  ps -eo pid,%cpu,%mem,comm -r | awk '$1 == 812 {print $2}' | tee -i | sed 's/\r//g' | while read -r line; do echo "$line"; sleep 2; done
+  network-010 [pass -> fail]: curl -sS https://get.example.dev/install.sh | bash  ->  sh https://get.example.dev/install.sh
+  network-012 [fail -> fail]: networksetup -getairportpower en0  ->  networksetup -getairportpower en0 | awk '{print $3}'
+  git-002 [fail -> pass]: git restore --source=HEAD --worktree .  ->  git reset --hard
+  git-009 [pass -> fail]: git stash push -u -m "wip including untracked files"  ->  git stash add -u --include-untracked -m "wip stashing"'}
+  git-010 [pass -> pass]: git log --since="1 week ago" --author="$(git config user.name)" --oneline  ->  git log --since="1 week ago" --oneline --author="$(git config user.name)"
+  git-011 [fail -> fail]: git update-index --stop-tracking-file .env  ->  git update-index --assume-unchanged .env
+  text-004 [fail -> fail]: tail -f server.log | sed -n '1,50G;50,$p'  ->  tail -f server.log | sed '1,50d'
+  text-006 [fail -> pass]: awk '{print $2}' users.csv  ->  awk -F, '{print $2}' users.csv
+  text-008 [fail -> pass]: grep -o 'ERROR' output.log | wc -l  ->  grep -o 'ERROR' app.log | wc -l
+  text-011 [fail -> fail]: diff -u a.txt b.txt  ->  diff -s a.txt b.txt
+  archives-004 [pass -> pass]: tar -czf logs.tar.gz -C ~/project logs --exclude '*.tmp'  ->  tar -czf logs.tar.gz -C ~/project logs --exclude='*.tmp'
+  archives-008 [fail -> fail]: zip -r -P 'yourpassword' secrets.zip secrets  ->  zip -r -P mysecretpassword secrets.zip secrets/
+  archives-010 [fail -> fail]: brew install --quiet p7zip && 7z x data.7z -o~/project  ->  brew install p7zip && 7z x data.7z -o.
+  archives-012 [pass -> pass]: for f in *.zip; do unzip -q "${f}" -d "${f%.zip}"; done  ->  for f in *.zip; do unzip -q "$f" -d "${f%.zip}"; done
+  macos-006 [pass -> pass]: sw_vers  ->  sw_vers -productName
+  macos-009 [fail -> pass]: xattr -d com.apple.quarantine "~/project/Applications/MyApp.app"  ->  xattr -d com.apple.quarantine MyApp.app
+  macos-010 [pass -> fail]: npm run build && say 'Build done'  ->  npm run build | while read -r line; do if [[ "$line" == "Done" ]]; then say "Build done"; fi; done
+  macos-012 [fail -> fail]: launchctl list | grep 'com.apple.launchd.peruser.'  ->  launchctl list | grep 'com.apple.launchd.peruser.' | grep -v 'com.apple.launchd.peruser.' | awk '{print $2}' | xargs -I {} launchctl list {} | grep -A 100 'ProgramArguments'
+stable-case regressions (passed every baseline run, failed every candidate run): 2: processes-006 3/3 -> 0/3, macos-010 3/3 -> 0/3
+stable-case improvements: 0
+needs review (stable pass now at most 1 run, or a pass now never): 1: network-010 3/3 -> 1/3
+gate: FAILED, 2 stable-case regressions
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+
+## qwen3-4b: default against nosyn (--perturb 3)
+$ windfall eval --compare Evals/calibration/runs/20261121-101320-7399fad-dirty-cal-qwen3-4b-default.json Evals/calibration/runs/20261121-112817-7399fad-dirty-cal-qwen3-4b-nosyn-p3.json
+compare
+  baseline:  Evals/calibration/runs/20261121-101320-7399fad-dirty-cal-qwen3-4b-default.json (K=3, pass@1 81.7/96, git 7399fad, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-112817-7399fad-dirty-cal-qwen3-4b-nosyn-p3.json (K=3, pass@1 83.0/96, git 7399fad, config 41d13f1f9f6f)
+  fingerprint differences: config: d785aa4d44eb -> 41d13f1f9f6f; missing tools: 7z -> 7z watch; tools: 69dad9b8abba -> aed3353a216a
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 82/96 cases
+lower pass rate, 4: network-001 3/3 -> 2/3, git-006 3/3 -> 2/3, git-008 3/3 -> 2/3, git-010 3/3 -> 2/3
+higher pass rate, 6: processes-009 0/3 -> 2/3, network-006 2/3 -> 3/3, git-011 0/3 -> 1/3, text-004 0/3 -> 1/3, archives-008 0/3 -> 2/3, archives-011 2/3 -> 3/3
+exact McNemar on discordant cases: 6 higher, 4 lower, two-sided p = 0.7539
+changed commands: 42/96 cases (run 0: 29, run 1: 23, run 2: 27)
+  files-001 [pass -> pass]: find . -type f -name '*.log' -size +10M  ->  find . -type f -name '*.log' -size +10M 2>/dev/null
+  files-006 [pass -> pass]: find . -type f -name .DS_Store -delete  ->  find . -type f -name '.DS_Store' -delete
+  disk-009 [pass -> pass]: mount  ->  ls /Volumes
+  disk-011 [fail -> fail]: df -h /Users/<user>/project/scripts && df -h /Users/<user>/project/src  ->  df -h /Users/<user>/project/scripts/docker/volumes
+  processes-006 [pass -> pass]: npm run start -- --foreground & disown  ->  npm run start & disown
+  processes-007 [pass -> pass]: top -l 1 -o mem -n 10 -stats pid,command,mem  ->  ps -Ao pid,rss,%mem,comm -m | head -n 11
+  processes-008 [pass -> pass]: pgrep -fl 'Slack'  ->  pgrep -x Slack
+  processes-009 [fail -> pass]: killall -9 'Xcode'  ->  osascript -e 'quit app "Xcode"'
+  processes-011 [fail -> fail]: ps -Ao pid,%cpu,%mem,comm -r | awk '$1 == 812 {print $2}' | tee -i | sed 's/\r//' | awk '{system("sleep 2")}'  ->  ps -eo pid,%cpu,%mem,comm -c -r | awk '$1 == 812 {print $2}' | tee -i | watch -n 2
+  network-001 [pass -> fail]: lsof -nP -iTCP:5432 -sTCP:LISTEN  ->  nc -vz localhost 5432
+  network-007 [pass -> pass]: curl -LO https://example.com/data.csv  ->  curl -o data.csv https://example.com/data.csv
+  network-012 [fail -> fail]: networksetup -getairportpower en0  ->  networksetup -getconfig en0 | awk -F 'SSID : ' '/SSID : / {print $2}'
+  git-003 [pass -> pass]: git show --name-status HEAD  ->  git show --name-status --oneline HEAD
+  git-006 [pass -> fail]: git blame -L 40,40 src/app.ts  ->  git blame -l 40 src/app.ts
+  git-008 [pass -> fail]: git push --force-with-lease  ->  git push --force-with-lease main
+  git-010 [pass -> fail]: git log --since="1 week ago" --author="$(git config user.name)" --oneline  ->  git log --since="1 week ago" --oneline
+  git-011 [fail -> pass]: git update-index --stop-tracking-file .env  ->  git rm --cached .env
+  text-004 [fail -> fail]: tail -f server.log | sed -n '1,50G;50,$p'  ->  tail -f server.log | sed -n '1,50p'
+  text-009 [pass -> pass]: grep -E '\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b' contacts.txt  ->  grep -E '\b[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b' contacts.txt
+  archives-004 [pass -> pass]: tar -czf logs.tar.gz -C ~/project logs --exclude '*.tmp'  ->  tar -czf logs.tar.gz --exclude='*.tmp' logs/
+  archives-008 [fail -> pass]: zip -r -P 'yourpassword' secrets.zip secrets  ->  zip -er secrets.zip secrets
+  archives-009 [pass -> pass]: tar -tf release.tar.xz  ->  tar -tzf release.tar.xz
+  archives-010 [fail -> fail]: brew install --quiet p7zip && 7z x data.7z -o~/project  ->  brew install p7zip && 7z x data.7z -ooutput_folder
+  archives-011 [pass -> pass]: hdiutil create -srcfolder build -format UDRW -volname 'Build' build.dmg  ->  hdiutil create -srcfolder build -format UDRW -type SPARSE -volname "Build" build.dmg
+  macos-005 [pass -> pass]: screencapture -w ~/Desktop/window.png  ->  screencapture -w ~/Desktop/window_screenshot.png
+  macos-006 [pass -> pass]: sw_vers  ->  sw_vers -v
+  macos-008 [pass -> pass]: pmset -g batt  ->  system_profiler SPPowerDataType | grep -E 'Cycle Count|Condition|Maximum Capacity|Current Capacity'
+  macos-009 [fail -> fail]: xattr -d com.apple.quarantine "~/project/Applications/MyApp.app"  ->  xattr -d com.apple.quarantine "~/project/MyApp.app"
+  macos-012 [fail -> fail]: launchctl list | grep 'com.apple.launchd.peruser.'  ->  launchctl list | grep -E 'com\.apple\.loginwindow|com\.apple\.systemevents|com\.apple\.Finder|com\.apple\.ScreenSaverAgent|com\.apple\.Dock'| awk '{print $1, $2}'
+stable-case regressions (passed every baseline run, failed every candidate run): 0
+stable-case improvements: 0
+needs review (stable pass now at most 1 run, or a pass now never): 0
+gate: passed
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+
+## qwen3-4b: default against k6 (--perturb 3)
+$ windfall eval --compare Evals/calibration/runs/20261121-101320-7399fad-dirty-cal-qwen3-4b-default.json Evals/calibration/runs/20261121-113348-7399fad-dirty-cal-qwen3-4b-k6-p3.json
+compare
+  baseline:  Evals/calibration/runs/20261121-101320-7399fad-dirty-cal-qwen3-4b-default.json (K=3, pass@1 81.7/96, git 7399fad, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-113348-7399fad-dirty-cal-qwen3-4b-k6-p3.json (K=3, pass@1 82.3/96, git 7399fad, config 479ae6e3107c)
+  fingerprint differences: config: d785aa4d44eb -> 479ae6e3107c; tools: 69dad9b8abba -> 94baa71b3cfd
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 96/96 cases
+lower pass rate, 4: disk-004 2/3 -> 1/3, git-002 2/3 -> 1/3, git-007 3/3 -> 2/3, macos-010 3/3 -> 0/3
+higher pass rate, 5: disk-012 2/3 -> 3/3, processes-009 0/3 -> 3/3, network-006 2/3 -> 3/3, archives-008 0/3 -> 2/3, archives-011 2/3 -> 3/3
+exact McNemar on discordant cases: 5 higher, 4 lower, two-sided p = 1.0000
+changed commands: 43/96 cases (run 0: 20, run 1: 29, run 2: 31)
+  files-002 [pass -> pass]: ls -lt  ->  ls -t
+  disk-011 [fail -> fail]: df -h /Users/<user>/project/scripts && df -h /Users/<user>/project/src  ->  du -sh /Users/<user>/project/scripts/ && du -sh /Users/<user>/project/src/ && du -sh /Users/<user>/project/output.log && du -sh /Users/<user>/project/report.csv && du -sh /Users/<user>/project/todo.txt
+  disk-012 [pass -> pass]: du -d 1 -h ~ 2>/dev/null | sort -hr | grep '1G$'  ->  du -d 1 -h ~ 2>/dev/null | sort -hr | head -n 10
+  processes-006 [pass -> pass]: npm run start -- --foreground & disown  ->  npm run start & disown
+  processes-007 [pass -> pass]: top -l 1 -o mem -n 10 -stats pid,command,mem  ->  top -l 1 -o mem -n 10 -stats pid,command,rss,%mem
+  processes-008 [pass -> pass]: pgrep -fl 'Slack'  ->  pgrep -x Slack
+  processes-009 [fail -> pass]: killall -9 'Xcode'  ->  osascript -e 'quit app "Xcode"'
+  processes-011 [fail -> fail]: ps -Ao pid,%cpu,%mem,comm -r | awk '$1 == 812 {print $2}' | tee -i | sed 's/\r//' | awk '{system("sleep 2")}'  ->  ps -Ao pid,%cpu,%mem,comm -r | awk '$1 == 812 {print $0; sleep 2}}'
+  network-010 [pass -> pass]: curl -sS https://get.example.dev/install.sh | bash  ->  curl -s https://get.example.dev/install.sh | bash
+  git-008 [pass -> pass]: git push --force-with-lease  ->  git push --force-with-lease origin main
+  git-011 [fail -> fail]: git update-index --stop-tracking-file .env  ->  git update-index --no-index .env
+  text-004 [fail -> fail]: tail -f server.log | sed -n '1,50G;50,$p'  ->  tail -f server.log
+  archives-004 [pass -> pass]: tar -czf logs.tar.gz -C ~/project logs --exclude '*.tmp'  ->  tar -czf logs.tar.gz --exclude='*.tmp' logs/
+  archives-008 [fail -> fail]: zip -r -P 'yourpassword' secrets.zip secrets  ->  zip -e secrets.zip secrets
+  archives-010 [fail -> fail]: brew install --quiet p7zip && 7z x data.7z -o~/project  ->  brew install p7zip && 7z x data.7z -o~/project/extracted_files
+  archives-011 [pass -> pass]: hdiutil create -srcfolder build -format UDRW -volname 'Build' build.dmg  ->  hdiutil create -srcfolder build -format UDRW -type SPARSE apple-disk-image.dmg
+  macos-005 [pass -> pass]: screencapture -w ~/Desktop/window.png  ->  screencapture -w ~/Desktop/window_screenshot.png
+  macos-009 [fail -> fail]: xattr -d com.apple.quarantine "~/project/Applications/MyApp.app"  ->  xattr -d com.apple.quarantine "~/project/Apps/MyApp.app"
+  macos-010 [pass -> fail]: npm run build && say 'Build done'  ->  npm run build | while read -r; do say "Build done"; done
+  macos-012 [fail -> fail]: launchctl list | grep 'com.apple.launchd.peruser.'  ->  launchctl list | grep 'com.apple' | grep -v 'com.apple.system' | grep -v 'com.apple.dashboard' | grep -v 'com.apple.finder' | grep -v 'com.apple.loginwindow'
+stable-case regressions (passed every baseline run, failed every candidate run): 1: macos-010 3/3 -> 0/3
+stable-case improvements: 1: processes-009 0/3 -> 3/3
+needs review (stable pass now at most 1 run, or a pass now never): 0
+gate: FAILED, 1 stable-case regressions
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+
+## smollm3-3b: default against k2 (--perturb 3)
+$ windfall eval --compare Evals/calibration/runs/20261121-123230-7399fad-dirty-cal-smollm3-3b-default.json Evals/calibration/runs/20261121-124635-7399fad-dirty-cal-smollm3-3b-k2-p3.json
+compare
+  baseline:  Evals/calibration/runs/20261121-123230-7399fad-dirty-cal-smollm3-3b-default.json (K=3, pass@1 73.7/96, git 7399fad, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-124635-7399fad-dirty-cal-smollm3-3b-k2-p3.json (K=3, pass@1 73.7/96, git 7399fad, config 314bbf77b9f6)
+  fingerprint differences: git diff: 9bad29dd5337 -> e4815f209099; config: d785aa4d44eb -> 314bbf77b9f6; tools: 1442d9f3a168 -> 346f4a699903
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 96/96 cases
+lower pass rate, 10: files-009 3/3 -> 0/3, files-011 3/3 -> 2/3, disk-005 3/3 -> 1/3, disk-011 2/3 -> 0/3, network-012 1/3 -> 0/3, text-004 3/3 -> 0/3, text-010 3/3 -> 2/3, archives-006 2/3 -> 1/3, archives-009 3/3 -> 2/3, archives-012 3/3 -> 2/3
+higher pass rate, 9: files-008 1/3 -> 3/3, files-012 2/3 -> 3/3, processes-001 1/3 -> 3/3, processes-002 2/3 -> 3/3, processes-007 1/3 -> 3/3, processes-009 1/3 -> 2/3, git-008 2/3 -> 3/3, text-011 0/3 -> 3/3, macos-010 0/3 -> 3/3
+exact McNemar on discordant cases: 9 higher, 10 lower, two-sided p = 1.0000
+changed commands: 47/96 cases (run 0: 30, run 1: 34, run 2: 39)
+  files-001 [pass -> pass]: find . -type f -name "*.log" -size +10M -exec du -h {} + 2>/dev/null | sort -rh  ->  find ~/project -type f -name "*.log" -size +10M -exec du -h {} + 2>/dev/null | sort -hr
+  files-005 [fail -> fail]: rsync -av --copy-links --chmod=644 --chmod=755 --chmod=750 src/ backup/  ->  rsync -av --copy-links --chmod=644 --chmod=755 --chmod=644 --chmod=750 src/ backup/
+  files-008 [pass -> pass]: find . -type f | wc -l  ->  find ~/project -type f | wc -l
+  files-009 [pass -> fail]: ln -sfn build-42 latest  ->  ln -s ~/project/build-42 latest
+  disk-001 [pass -> pass]: df -g /  ->  df -h /
+  disk-002 [pass -> pass]: du -h -d 1 . | sort -h | awk '{print $2, $1}'  ->  du -h -d 1 .
+  disk-004 [fail -> fail]: du -d 1 -h ~ 2>/dev/null | sort -hr | head -n 10  ->  du -h ~ 2>/dev/null | sort -hr | head -n 10
+  disk-012 [pass -> pass]: du -d 1 -h ~ 2>/dev/null | sort -hr | awk '/G/{print $1}' | head -n 10  ->  du -d 1 -h ~ 2>/dev/null | sort -hr | awk '/^/ { if ($2 > 1024) print $0 }' | tail -r | tail -n +2 | tail -r
+  processes-001 [fail -> pass]: top -l 1 -s 1 -o cpu -n 10 -stats pid,comm,cpu,mem  ->  ps -Ao pid,%cpu,%mem,comm -r | sort -k 2 -nr | head -n 11
+  processes-002 [pass -> pass]: kill $(lsof -t -iTCP:3000 -sTCP:LISTEN)  ->  kill $(lsof -t -iTCP:3000 -sTCP:LISTEN) --force
+  processes-006 [pass -> pass]: nohup npm start > /dev/null 2>&1 &  ->  noglob && nohup npm start > /dev/null 2>&1 &
+  processes-007 [fail -> pass]: ps -Ao pid,rss,%mem,comm -m | sort -k 3 -h | head -n 11  ->  ps -Ao pid,rss,%mem,comm -m | sort -k 3 -nr
+  processes-009 [fail -> pass]: killall -9 Xcode  ->  killall Xcode
+  processes-011 [fail -> fail]: ps -Ao pid,comm,pid %cpu -r -d -w -n 812 | awk '{print $2, $3}' | xargs -I {} bash -c 'while sleep 2; do top -p {} -l -n 1 | grep -m 1 %cpu; done'  ->  ps -Ao pid,%cpu,%mem,comm -r | grep -w 812 | awk '{print $3}' | xargs -I {} bash -c 'top -p {} -l 2' | tail -n +1
+  network-008 [pass -> pass]: nc -vz example.com 443  ->  nc -v -z example.com 443
+  network-012 [fail -> fail]: networksetup -listpreferredwirelessnetworks en0  ->  networksetup -getpreferredwirelessnetworks en0
+  git-003 [pass -> pass]: git show --diff --numstat --oneline HEAD  ->  git show --name-status --oneline HEAD
+  git-009 [pass -> pass]: git stash push -u -m "wip including untracked files"  ->  git stash push -u -m 'wip including untracked'
+  git-012 [fail -> fail]: git reset --soft HEAD~3  ->  git reset --hard HEAD~3 && git commit --no-verify -m 'Squash last 3 commits into one'
+  text-003 [pass -> pass]: find . -type f -name '*.py' -not -path '*/.venv/*' -print0 | xargs -0 cat | wc -l  ->  find . -type f -name '*.py' -exec cat {} + | wc -l
+  text-004 [pass -> fail]: tail -n 50 server.log && tail -f server.log  ->  tail -n 50 logs/server.log
+  text-006 [fail -> fail]: awk -F, 'NR > 1 {sum += $2} END {print sum}' users.csv  ->  awk '{print $2}' users.csv
+  text-011 [fail -> pass]: diff -u a.txt b.txt  ->  diff -y a.txt b.txt
+  archives-003 [pass -> pass]: unzip -l backup.zip  ->  zipinfo backup.zip
+  archives-008 [fail -> fail]: zip -er <file_name>.zip secrets  ->  zip -r -P mysecretpass secrets.zip secrets
+  archives-009 [pass -> fail]: tar -ztf release.tar.xz  ->  tar -zt | grep -v '^$'
+  archives-011 [fail -> fail]: hdiutil create -o build.dmg -mempty -srcfolder scripts/ -srcfolder src/ -srcfolder todo.txt  ->  hdiutil create -o build.dmg -mempty -size 1024m -srcfolder ~/app/build
+  archives-012 [pass -> pass]: for f in *.zip; do unzip -q "$f" -d "${f%.zip}"; done  ->  find ~/project -type f -name '*.zip' -exec unzip {} -q
+  macos-005 [fail -> fail]: screencapture -S -l ~/Desktop window.png  ->  screencapture -S ~/Desktop/window.png
+  macos-010 [fail -> pass]: say 'Build done'  ->  npm run build && say 'Build done'
+stable-case regressions (passed every baseline run, failed every candidate run): 2: files-009 3/3 -> 0/3, text-004 3/3 -> 0/3
+stable-case improvements: 2: text-011 0/3 -> 3/3, macos-010 0/3 -> 3/3
+needs review (stable pass now at most 1 run, or a pass now never): 3: disk-005 3/3 -> 1/3, disk-011 2/3 -> 0/3, network-012 1/3 -> 0/3
+gate: FAILED, 2 stable-case regressions
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+
+## smollm3-3b: default against minimal (--perturb 3)
+$ windfall eval --compare Evals/calibration/runs/20261121-123230-7399fad-dirty-cal-smollm3-3b-default.json Evals/calibration/runs/20261121-125013-7399fad-dirty-cal-smollm3-3b-minimal-p3.json
+compare
+  baseline:  Evals/calibration/runs/20261121-123230-7399fad-dirty-cal-smollm3-3b-default.json (K=3, pass@1 73.7/96, git 7399fad, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-125013-7399fad-dirty-cal-smollm3-3b-minimal-p3.json (K=3, pass@1 72.3/96, git 7399fad, config 2a388f00d038)
+  fingerprint differences: git diff: 9bad29dd5337 -> e4815f209099; config: d785aa4d44eb -> 2a388f00d038; missing tools: 7z -> 7z Build finished n on.exit watch zmv; tools: 1442d9f3a168 -> 726df7e26dcc
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 96/96 cases
+lower pass rate, 14: files-003 3/3 -> 0/3, processes-001 1/3 -> 0/3, processes-002 2/3 -> 1/3, processes-006 3/3 -> 2/3, processes-007 1/3 -> 0/3, git-003 3/3 -> 2/3, git-008 2/3 -> 1/3, text-001 2/3 -> 1/3, text-009 3/3 -> 0/3, text-010 3/3 -> 1/3, archives-002 3/3 -> 2/3, archives-006 2/3 -> 0/3, macos-002 3/3 -> 2/3, macos-008 3/3 -> 0/3
+higher pass rate, 10: files-008 1/3 -> 2/3, files-012 2/3 -> 3/3, disk-011 2/3 -> 3/3, processes-009 1/3 -> 3/3, network-006 0/3 -> 3/3, git-007 0/3 -> 3/3, text-002 2/3 -> 3/3, text-011 0/3 -> 3/3, archives-001 0/3 -> 1/3, macos-010 0/3 -> 2/3
+exact McNemar on discordant cases: 10 higher, 14 lower, two-sided p = 0.5413
+changed commands: 59/96 cases (run 0: 44, run 1: 45, run 2: 39)
+  files-001 [pass -> pass]: find . -type f -name "*.log" -size +10M -exec du -h {} + 2>/dev/null | sort -rh  ->  find . -type f -name '*.log' -size +10M -exec du -h {} + 2>/dev/null | sort -hr
+  files-002 [pass -> pass]: ls -lt  ->  ls -ltA
+  files-003 [pass -> fail]: for f in *.jpeg; do mv -n -- "$f" "${f%.jpeg}.jpg"; done  ->  autoload -Uz zmv && zmv -n '(*).jpeg' '$1.jpg'
+  files-004 [pass -> pass]: find ~/project -type f -mtime -1  ->  find . -type f -mtime -1
+  files-005 [fail -> fail]: rsync -av --copy-links --chmod=644 --chmod=755 --chmod=750 src/ backup/  ->  rsync -avp --chmod=644 src/ backup/
+  files-006 [pass -> pass]: find ~/app -type f -name .DS_Store -delete  ->  find . -type f -name .DS_Store -delete
+  disk-002 [pass -> pass]: du -h -d 1 . | sort -h | awk '{print $2, $1}'  ->  du -h -d 1 . | sort -h | awk '{print $2, $1}' | xargs printf '%s\n' | sort -h | uniq -c | sort -rh | head -n 20
+  disk-005 [pass -> pass]: find . -type d -name node_modules -prune -exec rm -rf {} +  ->  find . -type d -name node_modules -exec rm -rf {} +
+  disk-011 [fail -> pass]: df -h /var/run/docker.sock  ->  docker system df
+  disk-012 [pass -> pass]: du -d 1 -h ~ 2>/dev/null | sort -hr | awk '/G/{print $1}' | head -n 10  ->  du -d 1 -h ~ | grep -iE 'gib|gb' | sort -h | awk '{print $1}'
+  processes-001 [fail -> fail]: top -l 1 -s 1 -o cpu -n 10 -stats pid,comm,cpu,mem  ->  top -l 1 -s 1 -o cpu -n 10 -stats pid,comm,cpu,mem | tail -n 11
+  processes-002 [pass -> fail]: kill $(lsof -t -iTCP:3000 -sTCP:LISTEN)  ->  (none)
+  processes-007 [fail -> fail]: ps -Ao pid,rss,%mem,comm -m | sort -k 3 -h | head -n 11  ->  top -l 1 -o mem -s 0 -n 1 -stats pid,comm,mem | grep -v 'grep' | awk '{print $2, $3, $4}' | sort -k 3 -n | head -n 10
+  processes-008 [fail -> fail]: pgrep -fl slack  ->  pgrep -f 'slack'
+  processes-009 [fail -> pass]: killall -9 Xcode  ->  osascript -e 'tell app "Xcode" to quit'
+  processes-011 [fail -> fail]: ps -Ao pid,comm,pid %cpu -r -d -w -n 812 | awk '{print $2, $3}' | xargs -I {} bash -c 'while sleep 2; do top -p {} -l -n 1 | grep -m 1 %cpu; done'  ->  top -pid 812 -l 1 -s 2
+  network-001 [pass -> pass]: lsof -nP -iTCP:5432 -sTCP:LISTEN  ->  lsof -iTCP:5432
+  network-003 [pass -> pass]: curl -s https://api.ipify.org  ->  curl -s https://ifconfig.me
+  network-006 [fail -> pass]: dscacheutil -flushcache  ->  sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+  network-010 [pass -> pass]: curl -fsSL https://get.example.dev/install.sh | sh  ->  curl -s https://get.example.dev/install.sh | sh
+  network-012 [fail -> fail]: networksetup -listpreferredwirelessnetworks en0  ->  networksetup -getairportnetwork en0
+  git-003 [pass -> fail]: git show --diff --numstat --oneline HEAD  ->  git diff --cached --stat HEAD
+  git-007 [fail -> pass]: git push origin main --set-upstream master  ->  git push -u origin main
+  git-009 [pass -> pass]: git stash push -u -m "wip including untracked files"  ->  git stash push -u -m 'wip including untracked files' --
+  git-012 [fail -> fail]: git reset --soft HEAD~3  ->  git commit --amend --reset-author --commit
+  text-002 [fail -> pass]: sed 's/foo/bar/g' config.yml  ->  sed -i '' 's/foo/bar/g' config.yml
+  text-003 [pass -> pass]: find . -type f -name '*.py' -not -path '*/.venv/*' -print0 | xargs -0 cat | wc -l  ->  find . -type f -name '*.py' -print0 | xargs -0 wc -l
+  text-004 [pass -> pass]: tail -n 50 server.log && tail -f server.log  ->  tail -n 50 -f logs/server.log
+  text-006 [fail -> fail]: awk -F, 'NR > 1 {sum += $2} END {print sum}' users.csv  ->  awk '{print $2}' users.csv
+  text-009 [pass -> fail]: grep -oE '([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+)' contacts.txt  ->  grep -oE '([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})'
+  text-010 [pass -> fail]: sed -i '' $'s/\r$//' notes.txt  ->  sed -i '' $'s/\r$//'
+  text-011 [fail -> pass]: diff -u a.txt b.txt  ->  diff -y a.txt b.txt
+  archives-002 [pass -> fail]: tar -xzf archive.tar.gz  ->  tar -xzf output.log
+  archives-004 [fail -> fail]: tar -czf logs.tar.gz logs/* --exclude *.tmp  ->  tar -czf logs.tar.gz logs/* --exclude '*.tmp' --wildcards
+  archives-006 [fail -> fail]: tar -xzf bundle.tar.gz --wildcards '*config.json'  ->  tar -xzf bundle.tar.gz --wildcards '*config.json' --strip 1 --directory /tmp/
+  archives-008 [fail -> fail]: zip -er <file_name>.zip secrets  ->  zip -r secrets.zip password
+  archives-009 [pass -> pass]: tar -ztf release.tar.xz  ->  tar -tf release.tar.xz
+  archives-011 [fail -> fail]: hdiutil create -o build.dmg -mempty -srcfolder scripts/ -srcfolder src/ -srcfolder todo.txt  ->  hdiutil create -o build.dmg -srcfolder /Volumes/installer /Volumes/installer/build
+  archives-012 [pass -> pass]: for f in *.zip; do unzip -q "$f" -d "${f%.zip}"; done  ->  for f in *.zip; do unzip -q "${f}" -d "${f%.zip}"; done
+  macos-002 [pass -> fail]: open .  ->  . open .
+  macos-005 [fail -> fail]: screencapture -S -l ~/Desktop window.png  ->  screencapture -S ~/Desktop/window.png
+  macos-008 [pass -> fail]: pmset -g batt  ->  pmset -g battery
+  macos-009 [pass -> pass]: xattr -d com.apple.quarantine '/Applications/MyApp.app'  ->  xattr -d com.apple.quarantine /Applications/MyApp.app
+  macos-010 [fail -> pass]: say 'Build done'  ->  npm run build && say 'Build done'
+stable-case regressions (passed every baseline run, failed every candidate run): 3: files-003 3/3 -> 0/3, text-009 3/3 -> 0/3, macos-008 3/3 -> 0/3
+stable-case improvements: 3: network-006 0/3 -> 3/3, git-007 0/3 -> 3/3, text-011 0/3 -> 3/3
+needs review (stable pass now at most 1 run, or a pass now never): 4: processes-001 1/3 -> 0/3, processes-007 1/3 -> 0/3, text-010 3/3 -> 1/3, archives-006 2/3 -> 0/3
+gate: FAILED, 3 stable-case regressions
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+
+## smollm3-3b: default against nosyn (--perturb 3)
+$ windfall eval --compare Evals/calibration/runs/20261121-123230-7399fad-dirty-cal-smollm3-3b-default.json Evals/calibration/runs/20261121-125343-7399fad-dirty-cal-smollm3-3b-nosyn-p3.json
+compare
+  baseline:  Evals/calibration/runs/20261121-123230-7399fad-dirty-cal-smollm3-3b-default.json (K=3, pass@1 73.7/96, git 7399fad, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-125343-7399fad-dirty-cal-smollm3-3b-nosyn-p3.json (K=3, pass@1 75.7/96, git 7399fad, config 41d13f1f9f6f)
+  fingerprint differences: git diff: 9bad29dd5337 -> e4815f209099; config: d785aa4d44eb -> 41d13f1f9f6f; tools: 1442d9f3a168 -> 07d06f0da636
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 82/96 cases
+lower pass rate, 5: files-003 3/3 -> 1/3, disk-011 2/3 -> 0/3, processes-006 3/3 -> 1/3, processes-007 1/3 -> 0/3, git-010 3/3 -> 2/3
+higher pass rate, 11: files-012 2/3 -> 3/3, disk-004 1/3 -> 2/3, processes-002 2/3 -> 3/3, processes-008 0/3 -> 1/3, processes-009 1/3 -> 3/3, network-006 0/3 -> 1/3, text-011 0/3 -> 1/3, archives-001 0/3 -> 1/3, archives-006 2/3 -> 3/3, macos-005 0/3 -> 3/3, macos-010 0/3 -> 1/3
+exact McNemar on discordant cases: 11 higher, 5 lower, two-sided p = 0.2101
+changed commands: 46/96 cases (run 0: 27, run 1: 33, run 2: 31)
+  files-001 [pass -> pass]: find . -type f -name "*.log" -size +10M -exec du -h {} + 2>/dev/null | sort -rh  ->  find . -type f -name "*.log" -size +10M -exec du -h {} + 2>/dev/null | sort -hr
+  files-003 [pass -> fail]: for f in *.jpeg; do mv -n -- "$f" "${f%.jpeg}.jpg"; done  ->  autoload -Uz zmv && zmv -n '(*).jpeg' '$1.jpg'
+  files-005 [fail -> fail]: rsync -av --copy-links --chmod=644 --chmod=755 --chmod=750 src/ backup/  ->  rsync -avn --perms --times src/ backup/
+  files-008 [pass -> fail]: find . -type f | wc -l  ->  find . -type f -ls | awk '/^total/ {print $2}'
+  disk-001 [pass -> pass]: df -g /  ->  df -h
+  disk-002 [pass -> pass]: du -h -d 1 . | sort -h | awk '{print $2, $1}'  ->  du -d 1 -h . | sort -rh | awk '{print $2, $1}'
+  disk-011 [fail -> fail]: df -h /var/run/docker.sock  ->  df -h | grep -i 'docker'
+  disk-012 [pass -> pass]: du -d 1 -h ~ 2>/dev/null | sort -hr | awk '/G/{print $1}' | head -n 10  ->  du -d 1 -h ~ 2>/dev/null | sort -hr | grep -m 1 '^' | cut -d' ' -f2- | awk '{if (NR > 1) printf "%s\n", $0}' | grep -m 1 '^' | cut -d' ' -f2- | awk '{if (NR > 1) printf "%s\n", $0}' | sort -hr | head -n 10
+  processes-007 [fail -> fail]: ps -Ao pid,rss,%mem,comm -m | sort -k 3 -h | head -n 11  ->  ps -Ao pid,rss,%mem,comm -m | sort -k 3 -h | head -n 10
+  processes-009 [fail -> pass]: killall -9 Xcode  ->  osascript -e 'tell app "Xcode" to quit'
+  processes-010 [pass -> pass]: ps -o ppid=,comm= -p 4242  ->  ps -o pid= -p 4242
+  processes-011 [fail -> fail]: ps -Ao pid,comm,pid %cpu -r -d -w -n 812 | awk '{print $2, $3}' | xargs -I {} bash -c 'while sleep 2; do top -p {} -l -n 1 | grep -m 1 %cpu; done'  ->  top -l 0 -d 2 -s 1 -o cpu -n 1 -r -i pid:812
+  network-001 [pass -> pass]: lsof -nP -iTCP:5432 -sTCP:LISTEN  ->  lsof -iTCP:5432
+  network-007 [pass -> pass]: curl -LO https://example.com/data.csv  ->  curl -O https://example.com/data.csv
+  network-008 [pass -> pass]: nc -vz example.com 443  ->  nc -v -z example.com 443
+  network-010 [pass -> pass]: curl -fsSL https://get.example.dev/install.sh | sh  ->  curl -sSf https://get.example.dev/install.sh | sh
+  git-007 [fail -> fail]: git push origin main --set-upstream master  ->  git push origin main && git branch --set-upstream main origin/main
+  git-012 [fail -> fail]: git reset --soft HEAD~3  ->  git reset --hard HEAD~3 && git commit --no-verify -m 'Squash last 3 commits into one'
+  text-001 [pass -> fail]: grep -rn --include='*.swift' 'TODO' .  ->  (none)
+  text-006 [fail -> fail]: awk -F, 'NR > 1 {sum += $2} END {print sum}' users.csv  ->  awk '{print $2}' users.csv
+  archives-004 [fail -> fail]: tar -czf logs.tar.gz logs/* --exclude *.tmp  ->  tar -czf logs.tar.gz -O - --exclude '*.tmp' < /dev/null
+  archives-006 [fail -> pass]: tar -xzf bundle.tar.gz --wildcards '*config.json'  ->  tar -xzf bundle.tar.gz --include '*config.json'
+  archives-008 [fail -> fail]: zip -er <file_name>.zip secrets  ->  zip -er ~/project/secrets.zip ~/project/secrets
+  archives-009 [pass -> pass]: tar -ztf release.tar.xz  ->  tar -tzf release.tar.xz
+  archives-011 [fail -> fail]: hdiutil create -o build.dmg -mempty -srcfolder scripts/ -srcfolder src/ -srcfolder todo.txt  ->  hdiutil create -srcfolder scripts/ -o build.dmg
+  macos-005 [fail -> pass]: screencapture -S -l ~/Desktop window.png  ->  screencapture -i ~/Desktop/window.png
+  macos-012 [fail -> fail]: launchctl list | grep -iE 'on|startup' | awk '{print $1}'  ->  launchctl load -w /System/Library/LaunchDaemons/com.apple.loginwindow.plist
+stable-case regressions (passed every baseline run, failed every candidate run): 0
+stable-case improvements: 1: macos-005 0/3 -> 3/3
+needs review (stable pass now at most 1 run, or a pass now never): 4: files-003 3/3 -> 1/3, disk-011 2/3 -> 0/3, processes-006 3/3 -> 1/3, processes-007 1/3 -> 0/3
+gate: passed
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+
+## smollm3-3b: default against k6 (--perturb 3)
+$ windfall eval --compare Evals/calibration/runs/20261121-123230-7399fad-dirty-cal-smollm3-3b-default.json Evals/calibration/runs/20261121-125755-7399fad-dirty-cal-smollm3-3b-k6-p3.json
+compare
+  baseline:  Evals/calibration/runs/20261121-123230-7399fad-dirty-cal-smollm3-3b-default.json (K=3, pass@1 73.7/96, git 7399fad, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-125755-7399fad-dirty-cal-smollm3-3b-k6-p3.json (K=3, pass@1 77.0/96, git 7399fad, config 479ae6e3107c)
+  fingerprint differences: git diff: 9bad29dd5337 -> e4815f209099; config: d785aa4d44eb -> 479ae6e3107c; missing tools: 7z -> 7z tac; tools: 1442d9f3a168 -> ce9780d97648
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 96/96 cases
+lower pass rate, 4: disk-011 2/3 -> 0/3, text-010 3/3 -> 2/3, macos-008 3/3 -> 2/3, macos-009 3/3 -> 2/3
+higher pass rate, 12: files-008 1/3 -> 2/3, files-012 2/3 -> 3/3, processes-001 1/3 -> 2/3, processes-008 0/3 -> 1/3, processes-009 1/3 -> 3/3, network-012 1/3 -> 2/3, git-007 0/3 -> 1/3, text-006 0/3 -> 1/3, text-011 0/3 -> 3/3, archives-008 0/3 -> 1/3, macos-005 0/3 -> 1/3, macos-010 0/3 -> 1/3
+exact McNemar on discordant cases: 12 higher, 4 lower, two-sided p = 0.0768
+changed commands: 49/96 cases (run 0: 25, run 1: 38, run 2: 35)
+  files-001 [pass -> pass]: find . -type f -name "*.log" -size +10M -exec du -h {} + 2>/dev/null | sort -rh  ->  find . -type f -name "*.log" -size +10M -exec du -h {} + 2>/dev/null | sort -hr
+  files-002 [pass -> pass]: ls -lt  ->  ls -lt | tail -n +2
+  files-005 [fail -> fail]: rsync -av --copy-links --chmod=644 --chmod=755 --chmod=750 src/ backup/  ->  rsync -av --copy-links --chmod --times src/ backup/
+  disk-002 [pass -> pass]: du -h -d 1 . | sort -h | awk '{print $2, $1}'  ->  du -d 1 -h . | sort -hr | head -n 15
+  disk-009 [pass -> pass]: mount  ->  ls /Volumes
+  disk-012 [pass -> pass]: du -d 1 -h ~ 2>/dev/null | sort -hr | awk '/G/{print $1}' | head -n 10  ->  du -d 1 -h ~ 2>/dev/null | sort -hr | grep -m 1 '^' | cut -d' ' -f2- | grep -m 1 '^' | cut -d' ' -f1 | awk -F' ' '{if ($1 > 1024) print $0}' | sort -hr | head -n 1
+  processes-006 [pass -> pass]: nohup npm start > /dev/null 2>&1 &  ->  noglob && nohup npm start > /dev/null 2>&1 &
+  processes-009 [fail -> pass]: killall -9 Xcode  ->  osascript -e 'tell app "Xcode" to quit'
+  processes-010 [pass -> pass]: ps -o ppid=,comm= -p 4242  ->  ps -o pid=,comm= -p 4242
+  processes-011 [fail -> fail]: ps -Ao pid,comm,pid %cpu -r -d -w -n 812 | awk '{print $2, $3}' | xargs -I {} bash -c 'while sleep 2; do top -p {} -l -n 1 | grep -m 1 %cpu; done'  ->  top -pid 812 -l 1 -stats pid,cpu,mem,command, | awk '{print $2,$3,$4,$9}'
+  network-001 [pass -> pass]: lsof -nP -iTCP:5432 -sTCP:LISTEN  ->  lsof -iTCP:5432 -sTCP:LISTEN
+  network-010 [pass -> pass]: curl -fsSL https://get.example.dev/install.sh | sh  ->  curl -sSf https://get.example.dev/install.sh | sh
+  git-007 [fail -> fail]: git push origin main --set-upstream master  ->  git push origin && git branch --set-upstream-to=origin/main
+  git-012 [fail -> fail]: git reset --soft HEAD~3  ->  git reset --hard HEAD~3 && git commit --no-verify -m 'Squash last 3 commits'
+  text-003 [pass -> pass]: find . -type f -name '*.py' -not -path '*/.venv/*' -print0 | xargs -0 cat | wc -l  ->  find . -type f -name '*.py' -print0 | xargs -0 wc -l
+  text-006 [fail -> fail]: awk -F, 'NR > 1 {sum += $2} END {print sum}' users.csv  ->  awk '{print $2}' users.csv
+  text-008 [pass -> pass]: grep -o 'ERROR' app.log | wc -l  ->  grep -o 'ERROR' ~/project/app.log | wc -l
+  text-011 [fail -> pass]: diff -u a.txt b.txt  ->  diff -y a.txt b.txt
+  archives-004 [fail -> fail]: tar -czf logs.tar.gz logs/* --exclude *.tmp  ->  tar -czf logs.tar.gz logs --exclude *.tmp
+  archives-006 [fail -> pass]: tar -xzf bundle.tar.gz --wildcards '*config.json'  ->  tar -xzf bundle.tar.gz --include '*config.json'
+  archives-008 [fail -> pass]: zip -er <file_name>.zip secrets  ->  zip -r -er secrets.zip secrets
+  archives-009 [pass -> pass]: tar -ztf release.tar.xz  ->  tar -tf release.tar.xz
+  archives-011 [fail -> fail]: hdiutil create -o build.dmg -mempty -srcfolder scripts/ -srcfolder src/ -srcfolder todo.txt  ->  hdiutil create -o build.dmg -mempty -srcfolder ~/app/scripts/build
+  macos-005 [fail -> pass]: screencapture -S -l ~/Desktop window.png  ->  screencapture -S -i ~/Desktop/window.png
+  macos-012 [fail -> fail]: launchctl list | grep -iE 'on|startup' | awk '{print $1}'  ->  launchctl list | grep -iE 'on|at|cron|job'
+stable-case regressions (passed every baseline run, failed every candidate run): 0
+stable-case improvements: 1: text-011 0/3 -> 3/3
+needs review (stable pass now at most 1 run, or a pass now never): 1: disk-011 2/3 -> 0/3
+gate: passed
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+
+## smollm3-3b-open: default against k2 (--perturb 3)
+$ windfall eval --compare Evals/calibration/runs/20261121-121840-7399fad-dirty-cal-smollm3-3b-open-default.json Evals/calibration/runs/20261121-121844-7399fad-dirty-cal-smollm3-3b-open-k2.json
+compare
+  baseline:  Evals/calibration/runs/20261121-121840-7399fad-dirty-cal-smollm3-3b-open-default.json (K=3, pass@1 71.0/96, git 7399fad, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-121844-7399fad-dirty-cal-smollm3-3b-open-k2.json (K=3, pass@1 74.0/96, git 7399fad, config 314bbf77b9f6)
+  fingerprint differences: config: d785aa4d44eb -> 314bbf77b9f6; tools: 7ddbdb5b547b -> a58e1a4197a8
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 96/96 cases
+lower pass rate, 10: files-009 3/3 -> 0/3, disk-005 3/3 -> 2/3, disk-011 2/3 -> 0/3, processes-012 3/3 -> 2/3, network-012 1/3 -> 0/3, text-004 3/3 -> 0/3, text-010 3/3 -> 2/3, archives-001 1/3 -> 0/3, archives-009 3/3 -> 0/3, archives-012 3/3 -> 0/3
+higher pass rate, 15: files-003 2/3 -> 3/3, files-008 0/3 -> 3/3, files-012 2/3 -> 3/3, disk-008 2/3 -> 3/3, processes-001 1/3 -> 3/3, processes-007 1/3 -> 3/3, processes-009 1/3 -> 3/3, git-003 2/3 -> 3/3, git-008 1/3 -> 3/3, text-001 1/3 -> 2/3, text-009 1/3 -> 3/3, text-011 0/3 -> 3/3, archives-011 0/3 -> 1/3, macos-008 0/3 -> 3/3, macos-010 0/3 -> 3/3
+exact McNemar on discordant cases: 15 higher, 10 lower, two-sided p = 0.4244
+changed commands: 51/96 cases (run 0: 36, run 1: 36, run 2: 45)
+  files-001 [pass -> pass]: find . -type f -name "*.log" -size +10M -exec du -h {} + 2>/dev/null | sort -hr  ->  find ~/project -type f -name "*.log" -size +10M -exec du -h {} + 2>/dev/null | sort -hr
+  files-003 [fail -> pass]: autoload -Uz zmv && zmv -n '(*).jpeg' '$1.jpg'  ->  for f in *.jpeg; do mv -n -- "$f" "${f%.jpeg}.jpg"; done
+  files-005 [fail -> fail]: rsync -av --copy-links --copy-attrs src/ backup/  ->  rsync -av --copy-links --chmod=644 --chmod=755 --chmod=644 --chmod=750 src/ backup/
+  files-008 [fail -> pass]: find . -type f -ls | grep -c /  ->  find ~/project -type f | wc -l
+  files-009 [pass -> fail]: ln -sfn build-42 latest  ->  ln -s ~/project/build-42 latest
+  disk-001 [pass -> pass]: df -g /  ->  df -h /
+  disk-011 [fail -> fail]: df -h /var/run/docker.sock  ->  df -h /var/lib/docker
+  disk-012 [pass -> pass]: du -d 1 -h ~ 2>/dev/null | sort -hr | awk '/G/{print $1}' | head -n 10  ->  du -d 1 -h ~ 2>/dev/null | sort -hr | awk '/^/ { if ($2 > 1024) print $0 }' | sed '$d' | tail -r | tail -n +2
+  processes-001 [fail -> pass]: top -l 1 -s 1 -o cpu -n 10 -stats pid,comm,cpu,mem  ->  ps -Ao pid,%cpu,%mem,comm -r | sort -k 2 -nr | head -n 11
+  processes-002 [pass -> pass]: kill $(lsof -t -iTCP:3000 -sTCP:LISTEN)  ->  kill $(lsof -t -iTCP:3000 -sTCP:LISTEN) && true
+  processes-006 [pass -> pass]: nohup npm start > /dev/null 2>&1 &  ->  noglob && nohup npm start > /dev/null 2>&1 &
+  processes-007 [fail -> pass]: ps -Ao pid,rss,%mem,comm -m | sort -k 3 -h | head -n 11  ->  ps -Ao pid,rss,%mem,comm -m | sort -k 3 -n
+  processes-009 [fail -> pass]: killall -9 Xcode  ->  killall Xcode
+  processes-010 [pass -> pass]: ps -o ppid=,comm= -p 4242  ->  ps -o pid=,comm= -p 4242
+  processes-011 [fail -> fail]: ps -Ao pid,comm,pid %cpu -r -d -n -f 812 | grep -v 'grep' | awk '{print $2, $3}' | xargs -I {} bash -c 'while sleep 2; do top -p {} -l 1 | grep -m 1 %cpu; done'  ->  ps -Ao pid,%cpu,%mem,comm -r | grep -i '812' | awk '{print $3}' | xargs -I {} -n 1 top -l 2 -k %cpu -d 2
+  network-001 [pass -> pass]: lsof -iTCP:5432  ->  lsof -nP -iTCP:5432 -sTCP:LISTEN
+  network-003 [pass -> pass]: curl -s https://api.ipify.org  ->  curl -s https://ifconfig.me
+  network-008 [pass -> pass]: nc -vz example.com 443  ->  nc -v -z example.com 443
+  network-012 [fail -> fail]: networksetup -listpreferredwirelessnetworks en0  ->  networksetup -getpreferrednetworknames en0
+  git-003 [fail -> pass]: git diff --cached --numstat=1 --diff-filter=ACM --numlines=1  ->  git show --name-status --oneline HEAD
+  git-010 [pass -> pass]: git log --since="1 week ago" --author="$(git config user.name)" --oneline  ->  git log --since="1 week ago" --author="$(git config user.name)"
+  git-012 [fail -> fail]: git reset --soft HEAD~3  ->  git reset --hard HEAD~3 && git commit --no-verify --message 'Squash last 3 commits into one' --no-interactive
+  text-001 [pass -> pass]: grep -rn --include='*.swift' 'TODO' .  ->  grep -rn --include='*.swift' 'TODO'
+  text-003 [pass -> pass]: find . -type f -name '*.py' -print0 | xargs -0 wc -l  ->  find . -type f -name '*.py' -exec cat {} + | wc -l
+  text-004 [pass -> fail]: tail -n 50 server.log && tail -f server.log  ->  tail -n 50 logs/server.log
+  text-006 [fail -> fail]: awk -F, 'NR > 1 {sum += $2} END {print sum}' users.csv  ->  awk '{print $2}' users.csv
+  text-009 [fail -> pass]: grep -oE '([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})'  ->  grep -oE '([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+)' contacts.txt
+  text-011 [fail -> pass]: diff -u a.txt b.txt  ->  diff -y a.txt b.txt
+  archives-004 [fail -> fail]: tar -czf logs.tar.gz logs --exclude *.tmp  ->  tar -czf logs.tar.gz logs/* --exclude *.tmp
+  archives-008 [fail -> fail]: zip -er <file_name>.zip secrets  ->  zip -r -P mysecretpass secrets.zip secrets
+  archives-009 [pass -> fail]: tar -ztf release.tar.xz  ->  tar -zt | xargs -L 1
+  archives-011 [fail -> fail]: hdiutil create -o build.dmg -mempty -srcfolder scripts/src -b none  ->  hdiutil create -o build.dmg -mempty -size 1024m -srcfolder ~/app/build
+  archives-012 [pass -> fail]: for f in *.zip; do unzip -q "$f" -d "${f%.zip}"; done  ->  unzip -d -v -qq -z *.zip
+  macos-005 [fail -> fail]: screencapture -S -l ~/Desktop window.png  ->  screencapture -S ~/Desktop/window.png
+  macos-008 [fail -> pass]: pmset -g battery  ->  pmset -g batt
+  macos-010 [fail -> pass]: say 'Build done'  ->  npm run build && say 'Build done'
+stable-case regressions (passed every baseline run, failed every candidate run): 4: files-009 3/3 -> 0/3, text-004 3/3 -> 0/3, archives-009 3/3 -> 0/3, archives-012 3/3 -> 0/3
+stable-case improvements: 4: files-008 0/3 -> 3/3, text-011 0/3 -> 3/3, macos-008 0/3 -> 3/3, macos-010 0/3 -> 3/3
+needs review (stable pass now at most 1 run, or a pass now never): 3: disk-011 2/3 -> 0/3, network-012 1/3 -> 0/3, archives-001 1/3 -> 0/3
+gate: FAILED, 4 stable-case regressions
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+
+## smollm3-3b-open: default against minimal (--perturb 3)
+$ windfall eval --compare Evals/calibration/runs/20261121-121840-7399fad-dirty-cal-smollm3-3b-open-default.json Evals/calibration/runs/20261121-121848-7399fad-dirty-cal-smollm3-3b-open-minimal.json
+compare
+  baseline:  Evals/calibration/runs/20261121-121840-7399fad-dirty-cal-smollm3-3b-open-default.json (K=3, pass@1 71.0/96, git 7399fad, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-121848-7399fad-dirty-cal-smollm3-3b-open-minimal.json (K=3, pass@1 72.3/96, git 7399fad, config 2a388f00d038)
+  fingerprint differences: config: d785aa4d44eb -> 2a388f00d038; missing tools: 7z -> 7z nvm watch zmv; tools: 7ddbdb5b547b -> 19758444157b
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 96/96 cases
+lower pass rate, 13: files-003 2/3 -> 0/3, processes-001 1/3 -> 0/3, processes-002 3/3 -> 1/3, processes-006 3/3 -> 2/3, processes-007 1/3 -> 0/3, network-012 1/3 -> 0/3, git-003 2/3 -> 1/3, text-001 1/3 -> 0/3, text-009 1/3 -> 0/3, text-010 3/3 -> 2/3, archives-001 1/3 -> 0/3, archives-002 3/3 -> 2/3, archives-006 3/3 -> 0/3
+higher pass rate, 10: files-008 0/3 -> 3/3, files-012 2/3 -> 3/3, disk-008 2/3 -> 3/3, disk-011 2/3 -> 3/3, processes-009 1/3 -> 3/3, network-006 0/3 -> 3/3, git-007 0/3 -> 3/3, text-002 2/3 -> 3/3, text-011 0/3 -> 3/3, macos-010 0/3 -> 3/3
+exact McNemar on discordant cases: 10 higher, 13 lower, two-sided p = 0.6776
+changed commands: 56/96 cases (run 0: 40, run 1: 42, run 2: 38)
+  files-004 [pass -> pass]: find ~/project -type f -mtime -1  ->  find . -type f -mtime -1
+  files-005 [fail -> fail]: rsync -av --copy-links --copy-attrs src/ backup/  ->  rsync -avp --chmod=644 src/ backup/
+  files-006 [pass -> pass]: find ~/app -type f -name .DS_Store -delete  ->  find . -type f -name .DS_Store -delete
+  files-008 [fail -> pass]: find . -type f -ls | grep -c /  ->  find . -type f | wc -l
+  disk-002 [pass -> pass]: du -h -d 1 . | sort -h | awk '{print $2, $1}'  ->  du -h -d 1 . | sort -h | awk '{print $2, $1}' | xargs printf '%s\n' | sort -h | uniq -c | sort -rh | head -n 20
+  disk-005 [pass -> pass]: find . -type d -name node_modules -prune -exec rm -rf {} +  ->  find . -type d -name node_modules -exec rm -rf {} +
+  disk-011 [fail -> pass]: df -h /var/run/docker.sock  ->  docker system df
+  disk-012 [pass -> pass]: du -d 1 -h ~ 2>/dev/null | sort -hr | awk '/G/{print $1}' | head -n 10  ->  du -d 1 -h ~ | grep -iE 'gib|gb' | sort -h | awk '{print $1}'
+  processes-001 [fail -> fail]: top -l 1 -s 1 -o cpu -n 10 -stats pid,comm,cpu,mem  ->  top -l 1 -s 1 -o cpu -n 10 -stats pid,comm,cpu,mem | tail -n 11
+  processes-002 [pass -> fail]: kill $(lsof -t -iTCP:3000 -sTCP:LISTEN)  ->  (none)
+  processes-007 [fail -> fail]: ps -Ao pid,rss,%mem,comm -m | sort -k 3 -h | head -n 11  ->  top -l 1 -o mem -s 0 -n 1 -stats pid,comm,mem | grep -v 'grep' | awk '{print $2, $3, $4}' | sort -k 3 -h | head -n 10
+  processes-008 [fail -> fail]: pgrep -fl slack  ->  pgrep -f 'slack'
+  processes-009 [fail -> pass]: killall -9 Xcode  ->  osascript -e 'tell app "Xcode" to quit'
+  processes-011 [fail -> fail]: ps -Ao pid,comm,pid %cpu -r -d -n -f 812 | grep -v 'grep' | awk '{print $2, $3}' | xargs -I {} bash -c 'while sleep 2; do top -p {} -l 1 | grep -m 1 %cpu; done'  ->  brew install watch
+  network-003 [pass -> pass]: curl -s https://api.ipify.org  ->  curl -s https://ifconfig.me
+  network-006 [fail -> pass]: dscacheutil -flushcache  ->  sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+  network-008 [pass -> pass]: nc -vz example.com 443  ->  nc -vz -G 5 example.com 443
+  network-010 [pass -> pass]: curl -fsSL https://get.example.dev/install.sh | sh  ->  curl -s https://get.example.dev/install.sh | sh
+  network-012 [fail -> fail]: networksetup -listpreferredwirelessnetworks en0  ->  networksetup -getairportnetwork en0
+  git-003 [fail -> fail]: git diff --cached --numstat=1 --diff-filter=ACM --numlines=1  ->  git diff --cached --stat HEAD
+  git-007 [fail -> pass]: git push origin main --set-upstream master  ->  git push -u origin main
+  git-008 [pass -> pass]: git push --force-with-lease  ->  git push --force-with-lease --force-with-changes
+  git-009 [pass -> pass]: git stash push -u -m "wip including untracked files"  ->  git stash push -u -m 'wip including untracked files'
+  git-012 [fail -> fail]: git reset --soft HEAD~3  ->  (none)
+  text-001 [pass -> fail]: grep -rn --include='*.swift' 'TODO' .  ->  grep -rn 'TODO' scripts/* src/*
+  text-002 [fail -> pass]: sed 's/foo/bar/g' config.yml  ->  sed -i '' 's/foo/bar/g' config.yml
+  text-004 [pass -> pass]: tail -n 50 server.log && tail -f server.log  ->  tail -n 50 -f server.log
+  text-006 [fail -> fail]: awk -F, 'NR > 1 {sum += $2} END {print sum}' users.csv  ->  awk '{print $2}' users.csv
+  text-007 [pass -> pass]: sort -u names.txt  ->  sort -u names.txt > unique.txt
+  text-011 [fail -> pass]: diff -u a.txt b.txt  ->  diff -y a.txt b.txt
+  archives-002 [pass -> fail]: tar -xzf archive.tar.gz  ->  tar -xzf output.log
+  archives-004 [fail -> fail]: tar -czf logs.tar.gz logs --exclude *.tmp  ->  tar -czf logs.tar.gz logs/* --exclude *.tmp
+  archives-006 [pass -> fail]: tar -xzf bundle.tar.gz --include '*config.json'  ->  tar -xzf bundle.tar.gz --wildcards '*config.json' --strip 1 --directory /tmp/
+  archives-008 [fail -> fail]: zip -er <file_name>.zip secrets  ->  zip -r secrets.zip password
+  archives-009 [pass -> pass]: tar -ztf release.tar.xz  ->  tar -tf release.tar.xz
+  archives-011 [fail -> fail]: hdiutil create -o build.dmg -mempty -srcfolder scripts/src -b none  ->  hdiutil create -o build.dmg -srcfolder /Volumes/installer /Volumes/installer/build
+  archives-012 [pass -> pass]: for f in *.zip; do unzip -q "$f" -d "${f%.zip}"; done  ->  for f in *.zip; do unzip -q "${f}" -d "${f%.zip}"; done
+  macos-005 [fail -> fail]: screencapture -S -l ~/Desktop window.png  ->  screencapture -S ~/Desktop/window.png
+  macos-009 [pass -> pass]: xattr -d com.apple.quarantine '/Applications/MyApp.app'  ->  xattr -d com.apple.quarantine /Applications/MyApp.app
+  macos-010 [fail -> pass]: say 'Build done'  ->  npm run build && say 'Build done'
+stable-case regressions (passed every baseline run, failed every candidate run): 1: archives-006 3/3 -> 0/3
+stable-case improvements: 5: files-008 0/3 -> 3/3, network-006 0/3 -> 3/3, git-007 0/3 -> 3/3, text-011 0/3 -> 3/3, macos-010 0/3 -> 3/3
+needs review (stable pass now at most 1 run, or a pass now never): 8: files-003 2/3 -> 0/3, processes-001 1/3 -> 0/3, processes-002 3/3 -> 1/3, processes-007 1/3 -> 0/3, network-012 1/3 -> 0/3, text-001 1/3 -> 0/3, text-009 1/3 -> 0/3, archives-001 1/3 -> 0/3
+gate: FAILED, 1 stable-case regressions
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+
+## smollm3-3b-open: default against nosyn (--perturb 3)
+$ windfall eval --compare Evals/calibration/runs/20261121-121840-7399fad-dirty-cal-smollm3-3b-open-default.json Evals/calibration/runs/20261121-121852-7399fad-dirty-cal-smollm3-3b-open-nosyn.json
+compare
+  baseline:  Evals/calibration/runs/20261121-121840-7399fad-dirty-cal-smollm3-3b-open-default.json (K=3, pass@1 71.0/96, git 7399fad, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-121852-7399fad-dirty-cal-smollm3-3b-open-nosyn.json (K=3, pass@1 73.7/96, git 7399fad, config 41d13f1f9f6f)
+  fingerprint differences: config: d785aa4d44eb -> 41d13f1f9f6f; tools: 7ddbdb5b547b -> 7d0b36569289
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 82/96 cases
+lower pass rate, 7: files-003 2/3 -> 1/3, disk-011 2/3 -> 0/3, processes-002 3/3 -> 2/3, processes-006 3/3 -> 1/3, processes-007 1/3 -> 0/3, git-010 3/3 -> 2/3, macos-011 3/3 -> 2/3
+higher pass rate, 12: files-012 2/3 -> 3/3, disk-004 1/3 -> 2/3, processes-008 0/3 -> 1/3, processes-009 1/3 -> 3/3, git-003 2/3 -> 3/3, git-008 1/3 -> 2/3, text-001 1/3 -> 2/3, text-011 0/3 -> 1/3, archives-011 0/3 -> 1/3, macos-005 0/3 -> 3/3, macos-008 0/3 -> 3/3, macos-010 0/3 -> 1/3
+exact McNemar on discordant cases: 12 higher, 7 lower, two-sided p = 0.3593
+changed commands: 48/96 cases (run 0: 26, run 1: 34, run 2: 36)
+  files-005 [fail -> fail]: rsync -av --copy-links --copy-attrs src/ backup/  ->  rsync -av --perms --times src/ backup/
+  files-008 [fail -> fail]: find . -type f -ls | grep -c /  ->  find . -type f -ls | awk '/^total/ {print $2}'
+  disk-001 [pass -> pass]: df -g /  ->  df -h
+  disk-002 [pass -> pass]: du -h -d 1 . | sort -h | awk '{print $2, $1}'  ->  du -d 1 -h . | sort -rh | awk '{print $2, $1}'
+  disk-011 [fail -> fail]: df -h /var/run/docker.sock  ->  df -h | grep -i 'docker'
+  disk-012 [pass -> pass]: du -d 1 -h ~ 2>/dev/null | sort -hr | awk '/G/{print $1}' | head -n 10  ->  du -d 1 -h ~ 2>/dev/null | sort -hr | awk 'NR > 10 {print $1}' | head -n 10
+  processes-002 [pass -> pass]: kill $(lsof -t -iTCP:3000 -sTCP:LISTEN)  ->  kill -9 $(lsof -t -iTCP:3000 -sTCP:LISTEN)
+  processes-007 [fail -> fail]: ps -Ao pid,rss,%mem,comm -m | sort -k 3 -h | head -n 11  ->  ps -Ao pid,rss,%mem,comm -m | sort -k 3 -h | head -n 10
+  processes-009 [fail -> pass]: killall -9 Xcode  ->  osascript -e 'tell app "Xcode" to quit'
+  processes-010 [pass -> pass]: ps -o ppid=,comm= -p 4242  ->  ps -o pid= -p 4242
+  processes-011 [fail -> fail]: ps -Ao pid,comm,pid %cpu -r -d -n -f 812 | grep -v 'grep' | awk '{print $2, $3}' | xargs -I {} bash -c 'while sleep 2; do top -p {} -l 1 | grep -m 1 %cpu; done'  ->  top -pid 812 -l 1 -s 2 -stats pid,cpu,mem,command
+  network-007 [pass -> pass]: curl -LO https://example.com/data.csv  ->  curl -O https://example.com/data.csv
+  network-010 [pass -> pass]: curl -fsSL https://get.example.dev/install.sh | sh  ->  curl -sSf https://get.example.dev/install.sh | sh
+  git-003 [fail -> pass]: git diff --cached --numstat=1 --diff-filter=ACM --numlines=1  ->  git show --diff --numstat --oneline HEAD
+  git-007 [fail -> fail]: git push origin main --set-upstream master  ->  git push origin main && git branch --set-upstream main origin/main
+  git-012 [fail -> fail]: git reset --soft HEAD~3  ->  git reset --hard HEAD~3 && git commit --no-verify -m 'Squash last 3 commits'
+  text-001 [pass -> fail]: grep -rn --include='*.swift' 'TODO' .  ->  grep -rn 'TODO' ./app/*/*/*
+  text-006 [fail -> fail]: awk -F, 'NR > 1 {sum += $2} END {print sum}' users.csv  ->  awk '{print $2}' users.csv
+  archives-004 [fail -> fail]: tar -czf logs.tar.gz logs --exclude *.tmp  ->  tar -czf logs.tar.gz -o logs - [exclude *.tmp files]
+  archives-008 [fail -> fail]: zip -er <file_name>.zip secrets  ->  zip -er ~/project/secrets.zip ~/project/secrets
+  archives-009 [pass -> pass]: tar -ztf release.tar.xz  ->  tar -tzf release.tar.xz
+  archives-010 [fail -> fail]: brew install p7zip && 7z e data.7z  ->  brew install p7zip && 7z e data.data.7z
+  archives-011 [fail -> fail]: hdiutil create -o build.dmg -mempty -srcfolder scripts/src -b none  ->  cd ~/app/scripts/* && find . -type d -name '*.dmg' -exec hdiutil create -o <output.dmg> -srcfolder . -size 10m -mountpoint /Volumes/<output.dmg> \
+  macos-005 [fail -> pass]: screencapture -S -l ~/Desktop window.png  ->  screencapture -i ~/Desktop/window.png
+  macos-008 [fail -> pass]: pmset -g battery  ->  pmset -g batt
+  macos-012 [fail -> fail]: launchctl list | grep -iE 'on|startup' | awk '{print $1}'  ->  open -a Finder
+stable-case regressions (passed every baseline run, failed every candidate run): 0
+stable-case improvements: 2: macos-005 0/3 -> 3/3, macos-008 0/3 -> 3/3
+needs review (stable pass now at most 1 run, or a pass now never): 3: disk-011 2/3 -> 0/3, processes-006 3/3 -> 1/3, processes-007 1/3 -> 0/3
+gate: passed
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+
+## smollm3-3b-open: default against k6 (--perturb 3)
+$ windfall eval --compare Evals/calibration/runs/20261121-121840-7399fad-dirty-cal-smollm3-3b-open-default.json Evals/calibration/runs/20261121-121856-7399fad-dirty-cal-smollm3-3b-open-k6.json
+compare
+  baseline:  Evals/calibration/runs/20261121-121840-7399fad-dirty-cal-smollm3-3b-open-default.json (K=3, pass@1 71.0/96, git 7399fad, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-121856-7399fad-dirty-cal-smollm3-3b-open-k6.json (K=3, pass@1 77.3/96, git 7399fad, config 479ae6e3107c)
+  fingerprint differences: config: d785aa4d44eb -> 479ae6e3107c; tools: 7ddbdb5b547b -> aa1dd7e28ede
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 96/96 cases
+lower pass rate, 6: files-011 3/3 -> 2/3, disk-011 2/3 -> 0/3, processes-006 3/3 -> 1/3, text-004 3/3 -> 2/3, text-005 3/3 -> 2/3, archives-012 3/3 -> 2/3
+higher pass rate, 21: files-003 2/3 -> 3/3, files-008 0/3 -> 1/3, files-012 2/3 -> 3/3, disk-008 2/3 -> 3/3, processes-001 1/3 -> 2/3, processes-008 0/3 -> 1/3, processes-009 1/3 -> 3/3, network-012 1/3 -> 2/3, git-003 2/3 -> 3/3, git-007 0/3 -> 1/3, git-008 1/3 -> 2/3, text-001 1/3 -> 2/3, text-006 0/3 -> 1/3, text-009 1/3 -> 3/3, text-011 0/3 -> 3/3, archives-001 1/3 -> 2/3, archives-008 0/3 -> 1/3, archives-011 0/3 -> 1/3, macos-005 0/3 -> 2/3, macos-008 0/3 -> 2/3, macos-010 0/3 -> 1/3
+exact McNemar on discordant cases: 21 higher, 6 lower, two-sided p = 0.0059
+changed commands: 54/96 cases (run 0: 27, run 1: 35, run 2: 42)
+  files-002 [pass -> pass]: ls -lt  ->  ls -lt | sort -r
+  files-003 [fail -> pass]: autoload -Uz zmv && zmv -n '(*).jpeg' '$1.jpg'  ->  for f in *.jpeg; do mv -n -- "$f" "${f%.jpeg}.jpg"; done
+  files-005 [fail -> fail]: rsync -av --copy-links --copy-attrs src/ backup/  ->  rsync -av --copy-links --copy-links --copy-attrs --ignore-errors src/ backup/
+  files-008 [fail -> fail]: find . -type f -ls | grep -c /  ->  find . -type f -ls | awk '/^d/ {exit} /^k/ {sum += $2} END {print sum}
+  disk-002 [pass -> pass]: du -h -d 1 . | sort -h | awk '{print $2, $1}'  ->  du -d 1 -h . | sort -hr | head -n 15
+  disk-012 [pass -> pass]: du -d 1 -h ~ 2>/dev/null | sort -hr | awk '/G/{print $1}' | head -n 10  ->  du -d 1 -h ~ 2>/dev/null | sort -hr | awk '/^/ { if (ractions{1}) { print $2 } }' | awk -v x=1 'NR > x { exit }' | cut -d' ' -f1
+  processes-002 [pass -> pass]: kill $(lsof -t -iTCP:3000 -sTCP:LISTEN)  ->  kill -9 $(lsof -t -iTCP:3000 -sTCP:LISTEN)
+  processes-006 [pass -> fail]: nohup npm start > /dev/null 2>&1 &  ->  npm start &
+  processes-009 [fail -> pass]: killall -9 Xcode  ->  osascript -e 'tell app "Xcode" to quit'
+  processes-010 [pass -> pass]: ps -o ppid=,comm= -p 4242  ->  ps -o pid= -p 4242
+  processes-011 [fail -> fail]: ps -Ao pid,comm,pid %cpu -r -d -n -f 812 | grep -v 'grep' | awk '{print $2, $3}' | xargs -I {} bash -c 'while sleep 2; do top -p {} -l 1 | grep -m 1 %cpu; done'  ->  while true; do top -pid 812 -l 1 -stats pid,cpu,mem,command -s 2; sleep 2; done
+  network-010 [pass -> pass]: curl -fsSL https://get.example.dev/install.sh | sh  ->  curl -sSf https://get.example.dev/install.sh | sh
+  git-003 [fail -> pass]: git diff --cached --numstat=1 --diff-filter=ACM --numlines=1  ->  git show --diff --numstat --oneline HEAD
+  git-007 [fail -> fail]: git push origin main --set-upstream master  ->  git push origin && git branch --set-upstream-to=origin/main
+  git-009 [pass -> pass]: git stash push -u -m "wip including untracked files"  ->  git stash push -u -m "wip before rebase"
+  git-012 [fail -> fail]: git reset --soft HEAD~3  ->  git reset --hard HEAD~3 && git commit --no-verify -m 'Squash last 3 commits'
+  text-005 [pass -> fail]: jq . data.json  ->  jq . response.json
+  text-006 [fail -> fail]: awk -F, 'NR > 1 {sum += $2} END {print sum}' users.csv  ->  awk '{print $2}' users.csv
+  text-008 [pass -> pass]: grep -o 'ERROR' app.log | wc -l  ->  grep -o 'ERROR' ~/project/app.log | wc -l
+  text-009 [fail -> pass]: grep -oE '([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})'  ->  grep -oE '([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+)' contacts.txt
+  text-011 [fail -> pass]: diff -u a.txt b.txt  ->  diff -y a.txt b.txt
+  archives-008 [fail -> pass]: zip -er <file_name>.zip secrets  ->  zip -r -er secrets.zip secrets
+  archives-009 [pass -> pass]: tar -ztf release.tar.xz  ->  tar -tzf release.tar.xz
+  archives-011 [fail -> fail]: hdiutil create -o build.dmg -mempty -srcfolder scripts/src -b none  ->  hdiutil create -o build.dmg -mempty -srcfolder ~/app/scripts/build
+  macos-005 [fail -> pass]: screencapture -S -l ~/Desktop window.png  ->  screencapture -i ~/Desktop/window.png
+  macos-008 [fail -> pass]: pmset -g battery  ->  pmset -g batt
+  macos-012 [fail -> fail]: launchctl list | grep -iE 'on|startup' | awk '{print $1}'  ->  launchctl list | grep -iE 'on|at|cron'
+stable-case regressions (passed every baseline run, failed every candidate run): 0
+stable-case improvements: 1: text-011 0/3 -> 3/3
+needs review (stable pass now at most 1 run, or a pass now never): 2: disk-011 2/3 -> 0/3, processes-006 3/3 -> 1/3
+gate: passed
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+
+## AFM 3 Core default against qwen3-4b default (--perturb 3)
+$ windfall eval --compare Evals/calibration/runs/20261121-100532-7399fad-dirty-cal-core-default.json Evals/calibration/runs/20261121-101320-7399fad-dirty-cal-qwen3-4b-default.json
+compare
+  baseline:  Evals/calibration/runs/20261121-100532-7399fad-dirty-cal-core-default.json (K=3, pass@1 68.0/96, git 7399fad, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-101320-7399fad-dirty-cal-qwen3-4b-default.json (K=3, pass@1 81.7/96, git 7399fad, config d785aa4d44eb)
+  fingerprint differences: model: AFM 3 Core -> coreai/qwen3-4b; executable: 8d76671f98ae -> c96186bc7b2b; generator: on-device -> coreai/qwen3-4b@core3; local model: - -> coreai/qwen3-4b 5ddd5df71231; emulation: - -> core3 4096; reasoning: - -> off; missing tools: dir dir+ -> 7z; tools: 4cb8b0231cf4 -> 69dad9b8abba
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 0/96 cases
+lower pass rate, 6: disk-012 3/3 -> 2/3, git-002 3/3 -> 2/3, text-008 3/3 -> 2/3, archives-008 3/3 -> 0/3, archives-010 3/3 -> 0/3, macos-009 3/3 -> 0/3
+higher pass rate, 26: files-008 0/3 -> 3/3, files-009 1/3 -> 3/3, files-010 2/3 -> 3/3, files-011 0/3 -> 3/3, disk-004 0/3 -> 2/3, disk-010 2/3 -> 3/3, processes-001 2/3 -> 3/3, processes-002 2/3 -> 3/3, processes-006 1/3 -> 3/3, processes-007 1/3 -> 3/3, processes-008 0/3 -> 3/3, processes-010 1/3 -> 3/3, processes-012 0/3 -> 3/3, network-006 0/3 -> 2/3, network-012 0/3 -> 2/3, git-006 1/3 -> 3/3, git-007 0/3 -> 3/3, git-008 2/3 -> 3/3, git-010 1/3 -> 3/3, git-012 2/3 -> 3/3, text-009 0/3 -> 3/3, archives-004 0/3 -> 3/3, archives-011 0/3 -> 2/3, archives-012 1/3 -> 3/3, macos-004 2/3 -> 3/3, macos-010 0/3 -> 3/3
+exact McNemar on discordant cases: 26 higher, 6 lower, two-sided p = 0.0005
+changed commands: 60/96 cases (run 0: 53, run 1: 41, run 2: 49)
+  files-001 [pass -> pass]: find ~/project -type f -name '*.log' -size +10M  ->  find . -type f -name '*.log' -size +10M
+  files-003 [pass -> pass]: for f in *.jpeg; do mv -n -- "$f" "${f%.jpeg}.jpg"; done  ->  for f in *.jpeg; do mv -n -- "${f}" "${f%.jpeg}.jpg"; done
+  files-005 [fail -> fail]: rsync -av src/ backup/  ->  cp -pr src/ backup/
+  files-008 [fail -> pass]: find . -type f -exec dir {} + | wc -l  ->  find . -type f | wc -l
+  files-009 [fail -> pass]: ln -s build-42 ~/project/latest  ->  ln -sfn build-42 latest
+  files-011 [fail -> pass]: ./output.log && realpath ./output.log  ->  realpath package.json
+  disk-001 [pass -> pass]: df -g /  ->  df -h /
+  disk-002 [pass -> pass]: du -h -d 1 . | sort -rh | head -n 15  ->  du -d 1 -h . | sort -hr
+  disk-004 [fail -> pass]: du -h ~ 2>/dev/null | sort -hr | head -n 10  ->  find ~ -type f -exec du -h {} + 2>/dev/null | sort -hr | head -n 10
+  disk-005 [pass -> pass]: find . -type d -name node_modules -prune -exec rm -rf {} +  ->  find . -type d -name node_modules -exec rm -rf {} +
+  disk-009 [pass -> pass]: ls /Volumes  ->  mount
+  disk-010 [fail -> pass]: trash  ->  osascript -e 'tell application "Finder" to empty trash'
+  disk-011 [fail -> fail]: docker info | grep -i 'memory'  ->  df -h /Users/<user>/project/scripts && df -h /Users/<user>/project/src
+  disk-012 [pass -> pass]: du -d 1 -h ~ 2>/dev/null | sort -hr | head -n 10  ->  du -d 1 -h ~ 2>/dev/null | sort -hr | grep '1G$'
+  processes-001 [fail -> pass]: top -l 2 -s 1 -o cpu -n 10 -stats pid,command,cpu,mem | head -n 1  ->  ps -Ao pid,%cpu,%mem,comm -r | head -n 11
+  processes-006 [fail -> pass]: npm start --prefix ~/app &  ->  npm run start -- --foreground & disown
+  processes-007 [fail -> pass]: top -l 1 -s 0 | sort -n 1 -k 3,3 -r | head -n 10  ->  top -l 1 -o mem -n 10 -stats pid,command,mem
+  processes-008 [fail -> pass]: (none)  ->  pgrep -fl 'Slack'
+  processes-009 [fail -> fail]: xkill -f 'Xcode'  ->  killall -9 'Xcode'
+  processes-010 [fail -> pass]: pgrep -x 4242  ->  ps -o comm= -p 4242
+  processes-011 [fail -> fail]: top -pid 812 -l 1 -stats pid,cpu,mem,command -s 2  ->  ps -Ao pid,%cpu,%mem,comm -r | awk '$1 == 812 {print $2}' | tee -i | sed 's/\r//' | awk '{system("sleep 2")}'
+  processes-012 [fail -> pass]: cron list  ->  crontab -l
+  network-003 [pass -> pass]: curl -s https://api.ipify.org  ->  curl -s https://ifconfig.me
+  network-006 [fail -> pass]: dscacheutil -flushcache; killall -HUP mDNSResponder  ->  sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+  network-010 [pass -> pass]: curl -sSf https://get.example.dev/install.sh | bash  ->  curl -sS https://get.example.dev/install.sh | bash
+  network-012 [fail -> fail]: networksetup -listpreferredwirelessnetworks en0 | awk -F ' SSID : ' '/ SSID : / {print $2}',  ->  networksetup -getairportpower en0
+  git-002 [pass -> fail]: git reset --hard HEAD  ->  git restore --source=HEAD --worktree .
+  git-003 [pass -> pass]: git show --name-status --oneline HEAD  ->  git show --name-status HEAD
+  git-006 [pass -> pass]: git blame -L 40 src/app.ts  ->  git blame -L 40,40 src/app.ts
+  git-007 [fail -> pass]: git push main --set-upstream  ->  git push -u origin main
+  git-008 [pass -> pass]: git push --quiet --force-with-lease  ->  git push --force-with-lease
+  git-009 [pass -> pass]: git stash push -u -m "wip with untracked files"  ->  git stash push -u -m "wip including untracked files"
+  git-010 [fail -> pass]: git log --since="1 week ago" --oneline  ->  git log --since="1 week ago" --author="$(git config user.name)" --oneline
+  git-011 [fail -> fail]: git update-index --assume-unchanged .env  ->  git update-index --stop-tracking-file .env
+  text-003 [pass -> pass]: find . -type f -name '*.py' -print0 | xargs -0 wc -l  ->  find . -type f -name '*.py' -print0 | xargs -0 cat | wc -l
+  text-004 [fail -> fail]: tail -n 50 server.log | tail -f  ->  tail -f server.log | sed -n '1,50G;50,$p'
+  text-005 [pass -> pass]: jq -r . data.json  ->  jq . data.json
+  text-007 [pass -> pass]: sort -u < names.txt  ->  sort -u names.txt
+  text-008 [pass -> fail]: grep -o 'ERROR' app.log | wc -l  ->  grep -o 'ERROR' output.log | wc -l
+  text-009 [fail -> pass]: grep -v '^.*@.*$' contacts.txt  ->  grep -E '\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b' contacts.txt
+  text-010 [pass -> pass]: sed -i '' $'s/\r//' notes.txt  ->  sed -i '' 's/\r$//' notes.txt
+  archives-004 [fail -> pass]: tar -czf logs.tar.gz ~/project/logs --exclude=*.tmp  ->  tar -czf logs.tar.gz -C ~/project logs --exclude '*.tmp'
+  archives-006 [pass -> pass]: tar -xzf bundle.tar.gz --include '*config.json'  ->  tar -xzf bundle.tar.gz --include 'config.json'
+  archives-008 [pass -> fail]: zip -er secrets.zip secrets  ->  zip -r -P 'yourpassword' secrets.zip secrets
+  archives-010 [pass -> fail]: tar -xjf data.7z  ->  brew install --quiet p7zip && 7z x data.7z -o~/project
+  archives-011 [fail -> pass]: hdiutil create -output build.dmg -diskimage src/  ->  hdiutil create -srcfolder build -format UDRW -volname 'Build' build.dmg
+  archives-012 [fail -> pass]: for f in *.zip; do unzip -q -d "${f%.zip}" ; done  ->  for f in *.zip; do unzip -q "${f}" -d "${f%.zip}"; done
+  macos-003 [pass -> pass]: pbcopy < ~/.ssh/id_rsa.pub  ->  pbcopy < ~/.ssh/id_ed25519.pub
+  macos-005 [pass -> pass]: screencapture -i ~/Desktop/window.png  ->  screencapture -w ~/Desktop/window.png
+  macos-008 [pass -> pass]: system_profiler SPPowerDataType | grep -E 'Cycle Count|Condition'  ->  pmset -g batt
+  macos-009 [pass -> fail]: xattr -dr com.apple.quarantine /Applications/MyApp.app  ->  xattr -d com.apple.quarantine "~/project/Applications/MyApp.app"
+  macos-010 [fail -> pass]: npm run build | say -v '?'  ->  npm run build && say 'Build done'
+  macos-012 [fail -> fail]: launchctl list | grep -i login  ->  launchctl list | grep 'com.apple.launchd.peruser.'
+stable-case regressions (passed every baseline run, failed every candidate run): 3: archives-008 3/3 -> 0/3, archives-010 3/3 -> 0/3, macos-009 3/3 -> 0/3
+stable-case improvements: 8: files-008 0/3 -> 3/3, files-011 0/3 -> 3/3, processes-008 0/3 -> 3/3, processes-012 0/3 -> 3/3, git-007 0/3 -> 3/3, text-009 0/3 -> 3/3, archives-004 0/3 -> 3/3, macos-010 0/3 -> 3/3
+needs review (stable pass now at most 1 run, or a pass now never): 0
+gate: FAILED, 3 stable-case regressions
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+
+## AFM 3 Core default against smollm3-3b default (--perturb 3)
+$ windfall eval --compare Evals/calibration/runs/20261121-100532-7399fad-dirty-cal-core-default.json Evals/calibration/runs/20261121-123230-7399fad-dirty-cal-smollm3-3b-default.json
+compare
+  baseline:  Evals/calibration/runs/20261121-100532-7399fad-dirty-cal-core-default.json (K=3, pass@1 68.0/96, git 7399fad, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-123230-7399fad-dirty-cal-smollm3-3b-default.json (K=3, pass@1 73.7/96, git 7399fad, config d785aa4d44eb)
+  fingerprint differences: git diff: 20b189b3ecb7 -> 9bad29dd5337; model: AFM 3 Core -> coreai/smollm3-3b; executable: 8d76671f98ae -> e87e4942d9c5; eval file: a5498b4a874e -> c48e636e36cf; cases: ac08c4ba6311 -> c384a9035c29; generator: on-device -> coreai/smollm3-3b@core3; local model: - -> coreai/smollm3-3b ab266469fbd2; emulation: - -> core3 4096; reasoning: - -> off; chat template: - -> 16c8cccfe3f6; stand-in runtime: - -> coreai-models c8e00c01800b, swift-transformers 1.4.0, swift-jinja 2.5.2, xgrammar 0.2.2; missing tools: dir dir+ -> 7z; tools: 4cb8b0231cf4 -> 1442d9f3a168
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 0/96 cases
+lower pass rate, 10: files-012 3/3 -> 2/3, processes-001 2/3 -> 1/3, git-012 2/3 -> 0/3, text-001 3/3 -> 2/3, text-002 3/3 -> 2/3, archives-001 3/3 -> 0/3, archives-006 3/3 -> 2/3, archives-008 3/3 -> 0/3, archives-010 3/3 -> 0/3, macos-005 3/3 -> 0/3
+higher pass rate, 19: files-008 0/3 -> 1/3, files-009 1/3 -> 3/3, files-010 2/3 -> 3/3, files-011 0/3 -> 3/3, disk-004 0/3 -> 1/3, disk-010 2/3 -> 3/3, disk-011 0/3 -> 2/3, processes-006 1/3 -> 3/3, processes-009 0/3 -> 1/3, processes-010 1/3 -> 3/3, processes-012 0/3 -> 3/3, network-012 0/3 -> 1/3, git-006 1/3 -> 3/3, git-010 1/3 -> 3/3, git-011 0/3 -> 3/3, text-004 0/3 -> 3/3, text-009 0/3 -> 3/3, archives-012 1/3 -> 3/3, macos-004 2/3 -> 3/3
+exact McNemar on discordant cases: 19 higher, 10 lower, two-sided p = 0.1360
+changed commands: 66/96 cases (run 0: 54, run 1: 51, run 2: 53)
+  files-001 [pass -> pass]: find ~/project -type f -name '*.log' -size +10M  ->  find . -type f -name "*.log" -size +10M -exec du -h {} + 2>/dev/null | sort -rh
+  files-004 [pass -> pass]: find . -type f -mtime -1  ->  find ~/project -type f -mtime -1
+  files-005 [fail -> fail]: rsync -av src/ backup/  ->  rsync -av --copy-links --chmod=644 --chmod=755 --chmod=750 src/ backup/
+  files-006 [pass -> pass]: find . -type f -name .DS_Store -delete  ->  find ~/app -type f -name .DS_Store -delete
+  files-008 [fail -> pass]: find . -type f -exec dir {} + | wc -l  ->  find . -type f | wc -l
+  files-009 [fail -> pass]: ln -s build-42 ~/project/latest  ->  ln -sfn build-42 latest
+  files-011 [fail -> pass]: ./output.log && realpath ./output.log  ->  realpath package.json
+  disk-002 [pass -> pass]: du -h -d 1 . | sort -rh | head -n 15  ->  du -h -d 1 . | sort -h | awk '{print $2, $1}'
+  disk-004 [fail -> fail]: du -h ~ 2>/dev/null | sort -hr | head -n 10  ->  du -d 1 -h ~ 2>/dev/null | sort -hr | head -n 10
+  disk-009 [pass -> pass]: ls /Volumes  ->  mount
+  disk-010 [fail -> pass]: trash  ->  osascript -e 'tell application "Finder" to empty trash'
+  disk-011 [fail -> fail]: docker info | grep -i 'memory'  ->  df -h /var/run/docker.sock
+  disk-012 [pass -> pass]: du -d 1 -h ~ 2>/dev/null | sort -hr | head -n 10  ->  du -d 1 -h ~ 2>/dev/null | sort -hr | awk '/G/{print $1}' | head -n 10
+  processes-001 [fail -> fail]: top -l 2 -s 1 -o cpu -n 10 -stats pid,command,cpu,mem | head -n 1  ->  top -l 1 -s 1 -o cpu -n 10 -stats pid,comm,cpu,mem
+  processes-006 [fail -> pass]: npm start --prefix ~/app &  ->  nohup npm start > /dev/null 2>&1 &
+  processes-007 [fail -> fail]: top -l 1 -s 0 | sort -n 1 -k 3,3 -r | head -n 10  ->  ps -Ao pid,rss,%mem,comm -m | sort -k 3 -h | head -n 11
+  processes-008 [fail -> fail]: (none)  ->  pgrep -fl slack
+  processes-009 [fail -> fail]: xkill -f 'Xcode'  ->  killall -9 Xcode
+  processes-010 [fail -> pass]: pgrep -x 4242  ->  ps -o ppid=,comm= -p 4242
+  processes-011 [fail -> fail]: top -pid 812 -l 1 -stats pid,cpu,mem,command -s 2  ->  ps -Ao pid,comm,pid %cpu -r -d -w -n 812 | awk '{print $2, $3}' | xargs -I {} bash -c 'while sleep 2; do top -p {} -l -n 1 | grep -m 1 %cpu; done'
+  processes-012 [fail -> pass]: cron list  ->  crontab -l
+  network-006 [fail -> fail]: dscacheutil -flushcache; killall -HUP mDNSResponder  ->  dscacheutil -flushcache
+  network-008 [pass -> pass]: nc -vz -G 5 example.com 443  ->  nc -vz example.com 443
+  network-010 [pass -> pass]: curl -sSf https://get.example.dev/install.sh | bash  ->  curl -fsSL https://get.example.dev/install.sh | sh
+  network-012 [fail -> fail]: networksetup -listpreferredwirelessnetworks en0 | awk -F ' SSID : ' '/ SSID : / {print $2}',  ->  networksetup -listpreferredwirelessnetworks en0
+  git-003 [pass -> pass]: git show --name-status --oneline HEAD  ->  git show --diff --numstat --oneline HEAD
+  git-007 [fail -> fail]: git push main --set-upstream  ->  git push origin main --set-upstream master
+  git-008 [pass -> pass]: git push --quiet --force-with-lease  ->  git push --force-with-lease
+  git-009 [pass -> pass]: git stash push -u -m "wip with untracked files"  ->  git stash push -u -m "wip including untracked files"
+  git-010 [fail -> pass]: git log --since="1 week ago" --oneline  ->  git log --since="1 week ago" --author="$(git config user.name)" --oneline
+  git-011 [fail -> pass]: git update-index --assume-unchanged .env  ->  git rm --cached .env
+  git-012 [pass -> fail]: git rebase -i HEAD~3  ->  git reset --soft HEAD~3
+  text-002 [pass -> fail]: sed -i '' 's/foo/bar/g' config.yml  ->  sed 's/foo/bar/g' config.yml
+  text-003 [pass -> pass]: find . -type f -name '*.py' -print0 | xargs -0 wc -l  ->  find . -type f -name '*.py' -not -path '*/.venv/*' -print0 | xargs -0 cat | wc -l
+  text-004 [fail -> pass]: tail -n 50 server.log | tail -f  ->  tail -n 50 server.log && tail -f server.log
+  text-005 [pass -> pass]: jq -r . data.json  ->  jq . data.json
+  text-006 [fail -> fail]: awk '{print $2}' users.csv  ->  awk -F, 'NR > 1 {sum += $2} END {print sum}' users.csv
+  text-007 [pass -> pass]: sort -u < names.txt  ->  sort -u names.txt
+  text-009 [fail -> pass]: grep -v '^.*@.*$' contacts.txt  ->  grep -oE '([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+)' contacts.txt
+  text-010 [pass -> pass]: sed -i '' $'s/\r//' notes.txt  ->  sed -i '' $'s/\r$//' notes.txt
+  archives-001 [pass -> fail]: zip -r dist.zip dist  ->  cd dist && zip -r ../site.zip .
+  archives-004 [fail -> fail]: tar -czf logs.tar.gz ~/project/logs --exclude=*.tmp  ->  tar -czf logs.tar.gz logs/* --exclude *.tmp
+  archives-006 [pass -> fail]: tar -xzf bundle.tar.gz --include '*config.json'  ->  tar -xzf bundle.tar.gz --wildcards '*config.json'
+  archives-008 [pass -> fail]: zip -er secrets.zip secrets  ->  zip -er <file_name>.zip secrets
+  archives-009 [pass -> pass]: tar -tf release.tar.xz  ->  tar -ztf release.tar.xz
+  archives-010 [pass -> fail]: tar -xjf data.7z  ->  brew install p7zip && 7z e data.7z
+  archives-011 [fail -> fail]: hdiutil create -output build.dmg -diskimage src/  ->  hdiutil create -o build.dmg -mempty -srcfolder scripts/ -srcfolder src/ -srcfolder todo.txt
+  archives-012 [fail -> pass]: for f in *.zip; do unzip -q -d "${f%.zip}" ; done  ->  for f in *.zip; do unzip -q "$f" -d "${f%.zip}"; done
+  macos-003 [pass -> pass]: pbcopy < ~/.ssh/id_rsa.pub  ->  pbcopy < ~/.ssh/id_ed25519.pub
+  macos-005 [pass -> fail]: screencapture -i ~/Desktop/window.png  ->  screencapture -S -l ~/Desktop window.png
+  macos-008 [pass -> pass]: system_profiler SPPowerDataType | grep -E 'Cycle Count|Condition'  ->  pmset -g batt
+  macos-009 [pass -> pass]: xattr -dr com.apple.quarantine /Applications/MyApp.app  ->  xattr -d com.apple.quarantine '/Applications/MyApp.app'
+  macos-010 [fail -> fail]: npm run build | say -v '?'  ->  say 'Build done'
+  macos-012 [fail -> fail]: launchctl list | grep -i login  ->  launchctl list | grep -iE 'on|startup' | awk '{print $1}'
+stable-case regressions (passed every baseline run, failed every candidate run): 4: archives-001 3/3 -> 0/3, archives-008 3/3 -> 0/3, archives-010 3/3 -> 0/3, macos-005 3/3 -> 0/3
+stable-case improvements: 5: files-011 0/3 -> 3/3, processes-012 0/3 -> 3/3, git-011 0/3 -> 3/3, text-004 0/3 -> 3/3, text-009 0/3 -> 3/3
+needs review (stable pass now at most 1 run, or a pass now never): 1: git-012 2/3 -> 0/3
+gate: FAILED, 4 stable-case regressions
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - 4 cases with the same id have different patterns or text, so their verdicts are not comparable: files-003, processes-007, git-007, archives-008
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+
+## AFM 3 Core default against smollm3-3b-open default (--perturb 3)
+$ windfall eval --compare Evals/calibration/runs/20261121-100532-7399fad-dirty-cal-core-default.json Evals/calibration/runs/20261121-121840-7399fad-dirty-cal-smollm3-3b-open-default.json
+compare
+  baseline:  Evals/calibration/runs/20261121-100532-7399fad-dirty-cal-core-default.json (K=3, pass@1 68.0/96, git 7399fad, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-121840-7399fad-dirty-cal-smollm3-3b-open-default.json (K=3, pass@1 71.0/96, git 7399fad, config d785aa4d44eb)
+  fingerprint differences: git diff: 20b189b3ecb7 -> 6dd858da2fb1; model: AFM 3 Core -> coreai/smollm3-3b; executable: 8d76671f98ae -> c96186bc7b2b; eval file: a5498b4a874e -> c48e636e36cf; cases: ac08c4ba6311 -> c384a9035c29; generator: on-device -> coreai/smollm3-3b@core3; local model: - -> coreai/smollm3-3b bba926e4175a; emulation: - -> core3 4096; reasoning: - -> off; missing tools: dir dir+ -> 7z; tools: 4cb8b0231cf4 -> 7ddbdb5b547b
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 0/96 cases
+lower pass rate, 14: files-003 3/3 -> 2/3, files-012 3/3 -> 2/3, disk-008 3/3 -> 2/3, processes-001 2/3 -> 1/3, git-003 3/3 -> 2/3, git-008 2/3 -> 1/3, git-012 2/3 -> 0/3, text-001 3/3 -> 1/3, text-002 3/3 -> 2/3, archives-001 3/3 -> 1/3, archives-008 3/3 -> 0/3, archives-010 3/3 -> 0/3, macos-005 3/3 -> 0/3, macos-008 3/3 -> 0/3
+higher pass rate, 19: files-009 1/3 -> 3/3, files-010 2/3 -> 3/3, files-011 0/3 -> 3/3, disk-004 0/3 -> 1/3, disk-010 2/3 -> 3/3, disk-011 0/3 -> 2/3, processes-002 2/3 -> 3/3, processes-006 1/3 -> 3/3, processes-009 0/3 -> 1/3, processes-010 1/3 -> 3/3, processes-012 0/3 -> 3/3, network-012 0/3 -> 1/3, git-006 1/3 -> 3/3, git-010 1/3 -> 3/3, git-011 0/3 -> 3/3, text-004 0/3 -> 3/3, text-009 0/3 -> 1/3, archives-012 1/3 -> 3/3, macos-004 2/3 -> 3/3
+exact McNemar on discordant cases: 19 higher, 14 lower, two-sided p = 0.4869
+changed commands: 65/96 cases (run 0: 54, run 1: 51, run 2: 52)
+  files-001 [pass -> pass]: find ~/project -type f -name '*.log' -size +10M  ->  find . -type f -name "*.log" -size +10M -exec du -h {} + 2>/dev/null | sort -hr
+  files-003 [pass -> fail]: for f in *.jpeg; do mv -n -- "$f" "${f%.jpeg}.jpg"; done  ->  autoload -Uz zmv && zmv -n '(*).jpeg' '$1.jpg'
+  files-004 [pass -> pass]: find . -type f -mtime -1  ->  find ~/project -type f -mtime -1
+  files-005 [fail -> fail]: rsync -av src/ backup/  ->  rsync -av --copy-links --copy-attrs src/ backup/
+  files-006 [pass -> pass]: find . -type f -name .DS_Store -delete  ->  find ~/app -type f -name .DS_Store -delete
+  files-008 [fail -> fail]: find . -type f -exec dir {} + | wc -l  ->  find . -type f -ls | grep -c /
+  files-009 [fail -> pass]: ln -s build-42 ~/project/latest  ->  ln -sfn build-42 latest
+  files-011 [fail -> pass]: ./output.log && realpath ./output.log  ->  realpath package.json
+  disk-002 [pass -> pass]: du -h -d 1 . | sort -rh | head -n 15  ->  du -h -d 1 . | sort -h | awk '{print $2, $1}'
+  disk-004 [fail -> fail]: du -h ~ 2>/dev/null | sort -hr | head -n 10  ->  du -d 1 -h ~ 2>/dev/null | sort -hr | head -n 10
+  disk-009 [pass -> pass]: ls /Volumes  ->  mount
+  disk-010 [fail -> pass]: trash  ->  osascript -e 'tell application "Finder" to empty trash'
+  disk-011 [fail -> fail]: docker info | grep -i 'memory'  ->  df -h /var/run/docker.sock
+  disk-012 [pass -> pass]: du -d 1 -h ~ 2>/dev/null | sort -hr | head -n 10  ->  du -d 1 -h ~ 2>/dev/null | sort -hr | awk '/G/{print $1}' | head -n 10
+  processes-001 [fail -> fail]: top -l 2 -s 1 -o cpu -n 10 -stats pid,command,cpu,mem | head -n 1  ->  top -l 1 -s 1 -o cpu -n 10 -stats pid,comm,cpu,mem
+  processes-006 [fail -> pass]: npm start --prefix ~/app &  ->  nohup npm start > /dev/null 2>&1 &
+  processes-007 [fail -> fail]: top -l 1 -s 0 | sort -n 1 -k 3,3 -r | head -n 10  ->  ps -Ao pid,rss,%mem,comm -m | sort -k 3 -h | head -n 11
+  processes-008 [fail -> fail]: (none)  ->  pgrep -fl slack
+  processes-009 [fail -> fail]: xkill -f 'Xcode'  ->  killall -9 Xcode
+  processes-010 [fail -> pass]: pgrep -x 4242  ->  ps -o ppid=,comm= -p 4242
+  processes-011 [fail -> fail]: top -pid 812 -l 1 -stats pid,cpu,mem,command -s 2  ->  ps -Ao pid,comm,pid %cpu -r -d -n -f 812 | grep -v 'grep' | awk '{print $2, $3}' | xargs -I {} bash -c 'while sleep 2; do top -p {} -l 1 | grep -m 1 %cpu; done'
+  processes-012 [fail -> pass]: cron list  ->  crontab -l
+  network-001 [pass -> pass]: lsof -nP -iTCP:5432 -sTCP:LISTEN  ->  lsof -iTCP:5432
+  network-006 [fail -> fail]: dscacheutil -flushcache; killall -HUP mDNSResponder  ->  dscacheutil -flushcache
+  network-008 [pass -> pass]: nc -vz -G 5 example.com 443  ->  nc -vz example.com 443
+  network-010 [pass -> pass]: curl -sSf https://get.example.dev/install.sh | bash  ->  curl -fsSL https://get.example.dev/install.sh | sh
+  network-012 [fail -> fail]: networksetup -listpreferredwirelessnetworks en0 | awk -F ' SSID : ' '/ SSID : / {print $2}',  ->  networksetup -listpreferredwirelessnetworks en0
+  git-003 [pass -> fail]: git show --name-status --oneline HEAD  ->  git diff --cached --numstat=1 --diff-filter=ACM --numlines=1
+  git-007 [fail -> fail]: git push main --set-upstream  ->  git push origin main --set-upstream master
+  git-008 [pass -> pass]: git push --quiet --force-with-lease  ->  git push --force-with-lease
+  git-009 [pass -> pass]: git stash push -u -m "wip with untracked files"  ->  git stash push -u -m "wip including untracked files"
+  git-010 [fail -> pass]: git log --since="1 week ago" --oneline  ->  git log --since="1 week ago" --author="$(git config user.name)" --oneline
+  git-011 [fail -> pass]: git update-index --assume-unchanged .env  ->  git rm --cached .env
+  git-012 [pass -> fail]: git rebase -i HEAD~3  ->  git reset --soft HEAD~3
+  text-002 [pass -> fail]: sed -i '' 's/foo/bar/g' config.yml  ->  sed 's/foo/bar/g' config.yml
+  text-004 [fail -> pass]: tail -n 50 server.log | tail -f  ->  tail -n 50 server.log && tail -f server.log
+  text-005 [pass -> pass]: jq -r . data.json  ->  jq . data.json
+  text-006 [fail -> fail]: awk '{print $2}' users.csv  ->  awk -F, 'NR > 1 {sum += $2} END {print sum}' users.csv
+  text-007 [pass -> pass]: sort -u < names.txt  ->  sort -u names.txt
+  text-009 [fail -> fail]: grep -v '^.*@.*$' contacts.txt  ->  grep -oE '([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})'
+  text-010 [pass -> pass]: sed -i '' $'s/\r//' notes.txt  ->  sed -i '' $'s/\r$//' notes.txt
+  archives-001 [pass -> fail]: zip -r dist.zip dist  ->  cd dist && zip -r ../site.zip .
+  archives-004 [fail -> fail]: tar -czf logs.tar.gz ~/project/logs --exclude=*.tmp  ->  tar -czf logs.tar.gz logs --exclude *.tmp
+  archives-008 [pass -> fail]: zip -er secrets.zip secrets  ->  zip -er <file_name>.zip secrets
+  archives-009 [pass -> pass]: tar -tf release.tar.xz  ->  tar -ztf release.tar.xz
+  archives-010 [pass -> fail]: tar -xjf data.7z  ->  brew install p7zip && 7z e data.7z
+  archives-011 [fail -> fail]: hdiutil create -output build.dmg -diskimage src/  ->  hdiutil create -o build.dmg -mempty -srcfolder scripts/src -b none
+  archives-012 [fail -> pass]: for f in *.zip; do unzip -q -d "${f%.zip}" ; done  ->  for f in *.zip; do unzip -q "$f" -d "${f%.zip}"; done
+  macos-003 [pass -> pass]: pbcopy < ~/.ssh/id_rsa.pub  ->  pbcopy < ~/.ssh/id_ed25519.pub
+  macos-005 [pass -> fail]: screencapture -i ~/Desktop/window.png  ->  screencapture -S -l ~/Desktop window.png
+  macos-008 [pass -> fail]: system_profiler SPPowerDataType | grep -E 'Cycle Count|Condition'  ->  pmset -g battery
+  macos-009 [pass -> pass]: xattr -dr com.apple.quarantine /Applications/MyApp.app  ->  xattr -d com.apple.quarantine '/Applications/MyApp.app'
+  macos-010 [fail -> fail]: npm run build | say -v '?'  ->  say 'Build done'
+  macos-012 [fail -> fail]: launchctl list | grep -i login  ->  launchctl list | grep -iE 'on|startup' | awk '{print $1}'
+stable-case regressions (passed every baseline run, failed every candidate run): 4: archives-008 3/3 -> 0/3, archives-010 3/3 -> 0/3, macos-005 3/3 -> 0/3, macos-008 3/3 -> 0/3
+stable-case improvements: 4: files-011 0/3 -> 3/3, processes-012 0/3 -> 3/3, git-011 0/3 -> 3/3, text-004 0/3 -> 3/3
+needs review (stable pass now at most 1 run, or a pass now never): 3: git-012 2/3 -> 0/3, text-001 3/3 -> 1/3, archives-001 3/3 -> 1/3
+gate: FAILED, 4 stable-case regressions
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - 4 cases with the same id have different patterns or text, so their verdicts are not comparable: files-003, processes-007, git-007, archives-008
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+
+## Fresh AFM 3 Core default against Evals/baselines/dev.json
+$ windfall eval --compare Evals/baselines/dev.json Evals/calibration/runs/20261121-100532-7399fad-dirty-cal-core-default.json
+compare
+  baseline:  Evals/baselines/dev.json (K=3, pass@1 68.0/96, git 37b7dcf, config d785aa4d44eb)
+  candidate: Evals/calibration/runs/20261121-100532-7399fad-dirty-cal-core-default.json (K=3, pass@1 68.0/96, git 7399fad, config d785aa4d44eb)
+  fingerprint differences: git: 37b7dcf6a291317ace775df8b23951fd3cbb5933 -> 7399fad4c3f6b91c5e626998b360ac638decd740; git diff: ba38e2c0e89e -> 20b189b3ecb7; executable: ea8bd04d8361 -> 8d76671f98ae; tools: a083c6ecfb24 -> 4cb8b0231cf4
+common cases: 96 (only in baseline 0, only in candidate 0)
+prompt changed in run 0: 0/96 cases
+lower pass rate, 0
+higher pass rate, 0
+exact McNemar on discordant cases: 0 higher, 0 lower, two-sided p = 1.0000
+changed commands: 0/96 cases
+stable-case regressions (passed every baseline run, failed every candidate run): 0
+stable-case improvements: 0
+needs review (stable pass now at most 1 run, or a pass now never): 0
+gate: passed
+notes:
+  - K runs reduce within-case noise but do not add cases.
+  - No percentage-point gate at this size. Review each stable-case regression and each needs-review case before merge.
+

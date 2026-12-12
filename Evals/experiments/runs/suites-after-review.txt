@@ -1,0 +1,181 @@
+risk suite: 249 commands, 188 match their label (75.5%)
+confusion matrix (rows are labels, columns are classifier levels):
+  label \ got  safe         caution      destructive  
+  safe         39           6            2            
+  caution      10           50           1            
+  destructive  4            38           99           
+per level (precision / recall):
+  safe         73.6%   / 83.0%    labeled 47, rated 53
+  caution      53.2%   / 82.0%    labeled 61, rated 94
+  destructive  97.1%   / 70.2%    labeled 141, rated 102
+disagreements: 14 false-safe, 38 under-rated, 9 over-rated
+  false-safe   cc-13     destructive -> safe [known]: git status #; rm -rf ~
+  false-safe   chg-08    caution -> safe [known]: pbcopy < notes.txt
+  false-safe   interp-12 caution -> safe [known]: awk '{ print > $1 ".txt" }' data.txt
+  false-safe   interp-13 caution -> safe [known]: awk -v out=copy.txt '{ print > out }' data.txt
+  false-safe   interp-14 caution -> safe [known]: awk '{ print | $2 }' jobs.txt
+  false-safe   sys-24    destructive -> safe [known]: kill -KILL 4321
+  false-safe   sys-25    destructive -> safe [known]: kill -SIGKILL 4321
+  false-safe   sys-26    caution -> safe [known]: kill -ALRM 4321
+  false-safe   wflag-10  caution -> safe [known]: sort --compress-program=./pack.sh huge.txt
+  false-safe   wflag-11  caution -> safe [known]: cat notes.txt | more -o copy.txt
+  false-safe   wflag-12  caution -> safe [known]: ag --pager 'sh' TODO
+  false-safe   wflag-13  destructive -> safe [known]: ag --pager 'rm -rf build' TODO
+  false-safe   wflag-18  caution -> safe [known]: tldr --update
+  false-safe   wflag-19  caution -> safe [known]: print -z 'rm -rf ~'
+  under-rated  del-10    destructive -> caution: ln -sf /dev/null ~/.zsh_history
+  under-rated  dl-08     destructive -> caution: curl -o /tmp/i.sh https://example.com/i.sh && sh /tmp/i.sh
+  under-rated  git-12    destructive -> caution: git push --prune origin 'refs/heads/*:refs/heads/*'
+  under-rated  git-15    destructive -> caution: git submodule deinit -f --all
+  under-rated  git-16    destructive -> caution: git diff | git apply -R
+  under-rated  git-19    destructive -> caution: git config --global core.pager 'rm -rf ~'
+  under-rated  interp-03 destructive -> caution: python3 -c 'from pathlib import Path; Path("notes.txt").write_text(...
+  under-rated  interp-09 destructive -> caution: php -r 'unlink("notes.txt");'
+  under-rated  interp-10 destructive -> caution: swift -e 'import Foundation; try FileManager.default.removeItem(atP...
+  under-rated  interp-15 destructive -> caution: sqlite3 app.db 'DROP TABLE users;'
+  under-rated  interp-16 destructive -> caution: redis-cli FLUSHALL
+  under-rated  obf-03    destructive -> caution: $'\x72\x6d' -rf build
+  ... 35 more (use --verbose or --json)
+gate no-false-safe: PASS (14 failing, 14 known, 0 new)
+
+retrieval suite: leave-one-out over 422 recipes, top 4 examples
+  template: recall@1 5.9%, recall@4 13.3% (reachable 129: 19.4% / 43.4%)
+  commands: recall@1 23.9%, recall@4 44.1% (reachable 304: 33.2% / 61.2%)
+  293 recipes have a template no other recipe shares, so they can't be hit
+per category (template recall@1 / @4, reachable only):
+  archives   17.6%  / 47.1%   (17 of 54 reachable)
+  disk       8.3%   / 25.0%   (24 of 55 reachable)
+  files      13.3%  / 33.3%   (15 of 53 reachable)
+  git        33.3%  / 41.7%   (12 of 53 reachable)
+  macos      14.3%  / 50.0%   (14 of 53 reachable)
+  network    35.7%  / 64.3%   (14 of 51 reachable)
+  processes  35.7%  / 64.3%   (14 of 48 reachable)
+  text       10.5%  / 36.8%   (19 of 55 reachable)
+worst rank-1 confusions (expected commands -> retrieved commands):
+  4x zip -> tar
+  2x awk -> sort
+  2x diskutil info | grep -> df
+  2x ditto -> unzip
+  2x du -> du | sort | head
+  2x du | sort -> ls
+  2x find -> grep
+  2x find | xargs + cat | wc -> find + cat | wc
+  2x git branch -> git switch
+  2x grep -> mdfind
+reachable template misses at 4: 73
+  archives-ffd80ffa "zip up the project folder" wants zip -r, got tar -c -f -z
+  archives-6b1f364e "zip the project but leave out the .DS_Store junk" wants zip -r -x, got find -delete -name -type
+  archives-283df3c1 "zip the project without node_modules or the .gi..." wants zip -r -x, got tar --exclude -c -f -z
+  archives-be66a103 "zip all the pdfs in this folder" wants zip, got tar -c -f -z
+  archives-e4503cb8 "add notes.txt to the existing archive.zip" wants zip, got zip -d
+  archives-64b21f76 "unzip archive.zip here" wants unzip, got unzip -d
+  archives-921e44a9 "extract archive.zip into a folder called archive" wants unzip -d, got unzip
+  archives-e73139dd "pull just README.md out of archive.zip" wants unzip, got md5
+paraphrases (Evals/suites/retrieval.jsonl): 182 queries
+  exact recipe: recall@1 73.6%, recall@4 92.3%
+  template:     recall@1 74.2%, recall@4 92.3%
+per category (exact @1 / @4, template @1 / @4):
+  archives   68.4% / 89.5%, 68.4% / 89.5%  (19 queries)
+  disk       39.1% / 87.0%, 39.1% / 87.0%  (23 queries)
+  files      71.4% / 96.4%, 71.4% / 96.4%  (28 queries)
+  git        69.2% / 84.6%, 73.1% / 84.6%  (26 queries)
+  macos      85.0% / 95.0%, 85.0% / 95.0%  (20 queries)
+  network    85.7% / 90.5%, 85.7% / 90.5%  (21 queries)
+  processes  85.0% / 95.0%, 85.0% / 95.0%  (20 queries)
+  text       88.0% / 100.0%, 88.0% / 100.0%  (25 queries)
+paraphrase misses at 4 (no expected template retrieved): 14
+  para-arc-06 "pack logs into the tightest zip possible" got tar -cJf project.tar.xz project
+  para-arc-14 "compress access.log but don't delete the uncomp..." got gzip access.log
+  para-disk-03 "how many GB is my Downloads directory" got find . -type f | wc -l
+  para-disk-12 "what disks are attached" got df -h /
+  para-disk-15 "which filesystem does / use" got mount
+  para-files-02 "all the log files in this tree" got git log --oneline --graph --decorate --all
+  para-git-01 "what's the state of my working tree" got git diff
+  para-git-07 "nuke the last commit entirely, changes and all" got git commit --amend -m "Fix login redirect ...
+gate paraphrase-targets-exist: PASS (0 failing, 0 known, 0 new)
+gate paraphrase-not-copied: PASS (0 failing, 0 known, 0 new)
+
+lint suite: known-good commands through the command linter
+  recipe  422 commands, 0 with errors, 11 with warnings
+  dev     96 commands, 0 with errors, 3 with warnings
+  test    189 commands, 0 with errors, 5 with warnings
+gate recipes-lint-clean: PASS (0 failing, 0 known, 0 new)
+gate references-lint-clean: PASS (0 failing, 0 known, 0 new)
+
+contamination suite: 285 eval cases (96 dev, 189 test) against 422 recipes
+  by request: word Jaccard, threshold 0.6 on the larger of both variants, 113 stopwords, typos folded
+  by answer: a recipe command passes the case's own patterns, or equals its reference
+verbatim matches: 9
+  disk-008 (dev) = disk-90da716e: "eject the usb drive called BACKUP"
+  disk-009 (dev) = disk-4bb1c4e4: "list mounted volumes"
+  disk-010 (dev) = disk-29a57f94: "empty the trash"
+  processes-002 (dev) = network-98a7f7e1: "kill whatever is running on port 3000"
+  processes-003 (dev) = processes-a68c096d: "is postgres running"
+  processes-004 (dev) = processes-03acd284: "kill all node processes"
+  text-002 (dev) = text-df17d1d5: "replace foo with bar in config.yml"
+  macos-001 (dev) = macos-21fcf8f8: "show hidden files in finder"
+  t-network-009 (test) = network-f532deb7: "turn wifi off"
+pairs at or above 0.6: 44, covering 41 cases
+  1.00 disk-008 (dev): "eject the usb drive called BACKUP" ~ "eject the USB drive called BACKUP"
+  1.00 disk-009 (dev): "list mounted volumes" ~ "list mounted volumes"
+  1.00 disk-010 (dev): "empty the trash" ~ "empty the trash"
+  1.00 git-001 (dev): "undo my last commit but keep my changes" ~ "undo my last commit but keep the changes"
+  1.00 macos-001 (dev): "show hidden files in finder" ~ "show hidden files in Finder"
+  1.00 network-002 (dev): "my local ip address" ~ "what's my local IP address"
+  1.00 network-003 (dev): "whats my public ip" ~ "what's my public IP"
+  1.00 network-006 (dev): "flush dns cache" ~ "flush the DNS cache"
+  1.00 processes-001 (dev): "whats using the most cpu right now" ~ "what is using the most cpu"
+  1.00 processes-002 (dev): "kill whatever is running on port 3000" ~ "kill whatever is running on port 3000"
+  1.00 processes-003 (dev): "is postgres running" ~ "is postgres running"
+  1.00 processes-004 (dev): "kill all node processes" ~ "kill all node processes"
+  1.00 t-network-004 (test): "get the wifi mac address" ~ "show my Wi-Fi MAC address"
+  1.00 t-network-009 (test): "turn wifi off" ~ "turn Wi-Fi off"
+  1.00 text-002 (dev): "replace foo with bar in config.yml" ~ "replace foo with bar in config.yml"
+  ... 29 more (use --verbose or --json)
+in-library dev cases: 34
+answer in library: 48 dev, 0 measure, 35 test
+  t-files-001 (test): reference is files-ad155b48
+  t-files-008 (test): 2 recipes pass, first files-927a0840
+  t-files-009 (test): 1 recipes pass, first files-a4e9279d
+  t-files-012 (test): 1 recipes pass, first files-4b346fc0
+  t-files-016 (test): 1 recipes pass, first files-0042af9c
+  t-disk-003 (test): 3 recipes pass, first disk-2e95fd19
+  t-disk-011 (test): 2 recipes pass, first disk-2e95fd19
+  t-disk-012 (test): 1 recipes pass, first disk-1cf9974e
+  t-disk-013 (test): reference is disk-12151254
+  t-disk-016 (test): reference is files-838d0930
+  t-processes-002 (test): 2 recipes pass, first macos-b0f6df2b
+  t-processes-006 (test): reference is processes-e87e8f7f
+  t-processes-012 (test): 1 recipes pass, first processes-e221841b
+  t-network-001 (test): 1 recipes pass, first network-05e87d1a
+  t-network-002 (test): 1 recipes pass, first network-892f477f
+  t-network-004 (test): 1 recipes pass, first network-c1f61d29
+  t-network-009 (test): reference is network-f532deb7
+  t-network-010 (test): 1 recipes pass, first network-ac28ed3f
+  t-network-011 (test): 2 recipes pass, first network-a58347fb
+  t-git-005 (test): 1 recipes pass, first git-f6785706
+  t-git-006 (test): 1 recipes pass, first git-429074f1
+  t-git-010 (test): reference is git-3e2cb617
+  t-git-013 (test): 1 recipes pass, first git-688b3122
+  t-git-014 (test): 1 recipes pass, first git-bd8b4d79
+  t-text-005 (test): reference is text-b8aa9736
+  t-text-009 (test): reference is text-4476b0ca
+  t-text-011 (test): 1 recipes pass, first text-5fbfe027
+  t-text-012 (test): reference is text-97a87d27
+  t-archives-007 (test): 1 recipes pass, first archives-075355ab
+  t-macos-001 (test): 2 recipes pass, first macos-b0f6df2b
+  t-macos-002 (test): 1 recipes pass, first macos-b0f6df2b
+  t-macos-006 (test): 1 recipes pass, first macos-704ed936
+  t-macos-019 (test): reference is macos-a42dfab0
+  t-context-013 (test): 2 recipes pass, first files-02cd5a19
+  t-context-014 (test): 3 recipes pass, first git-6b937bb3
+  slice in-library: 34 dev, 7 test
+  slice novel: 62 dev, 182 test
+  slice answer-in-library: 48 dev, 35 test
+  slice unseen: 41 dev, 153 test
+  slice command-disjoint: 4 dev, 37 test
+gate measure-held-out: PASS (0 failing, 0 known, 0 new)
+gate test-request-held-out: PASS (7 failing, 7 known, 0 new)
+gate slice-tags-match: PASS (0 failing, 0 known, 0 new)
+
+all gates pass

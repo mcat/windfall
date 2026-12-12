@@ -1,0 +1,5 @@
+# Lint suite: recipe ids (category plus a hash of the command, as printed by
+# windfall suite lint) and reference ids (<split>:<case id>) that may get lint
+# errors for now. The recipes-lint-clean and references-lint-clean gates ignore
+# these ids. Remove a line once the command or the linter is fixed.
+# Format: id, then the reason. Empty at baseline: no recipe or reference gets an error.

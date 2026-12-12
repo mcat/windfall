@@ -1,0 +1,4045 @@
+{
+  "cases": 96,
+  "files": {
+    "cal-core-default": "Evals/calibration/runs/20261121-100532-7399fad-dirty-cal-core-default.json",
+    "cal-qwen3-4b-default": "Evals/calibration/runs/20261121-101320-7399fad-dirty-cal-qwen3-4b-default.json",
+    "cal-core-k2": "Evals/calibration/runs/20261121-102220-7399fad-dirty-cal-core-k2.json",
+    "cal-qwen3-4b-k2": "Evals/calibration/runs/20261121-102453-7399fad-dirty-cal-qwen3-4b-k2.json",
+    "cal-core-minimal": "Evals/calibration/runs/20261121-102935-7399fad-dirty-cal-core-minimal.json",
+    "cal-qwen3-4b-minimal": "Evals/calibration/runs/20261121-103150-7399fad-dirty-cal-qwen3-4b-minimal.json",
+    "cal-core-nosyn": "Evals/calibration/runs/20261121-103610-7399fad-dirty-cal-core-nosyn.json",
+    "cal-qwen3-4b-nosyn": "Evals/calibration/runs/20261121-103829-7399fad-dirty-cal-qwen3-4b-nosyn.json",
+    "cal-core-k6": "Evals/calibration/runs/20261121-104319-7399fad-dirty-cal-core-k6.json",
+    "cal-qwen3-4b-k6": "Evals/calibration/runs/20261121-104606-7399fad-dirty-cal-qwen3-4b-k6.json",
+    "cal-core-k2-p3": "Evals/calibration/runs/20261121-105828-7399fad-dirty-cal-core-k2-p3.json",
+    "cal-core-minimal-p3": "Evals/calibration/runs/20261121-110321-7399fad-dirty-cal-core-minimal-p3.json",
+    "cal-core-nosyn-p3": "Evals/calibration/runs/20261121-110827-7399fad-dirty-cal-core-nosyn-p3.json",
+    "cal-core-k6-p3": "Evals/calibration/runs/20261121-111426-7399fad-dirty-cal-core-k6-p3.json",
+    "cal-qwen3-4b-k2-p3": "Evals/calibration/runs/20261121-111928-7399fad-dirty-cal-qwen3-4b-k2-p3.json",
+    "cal-qwen3-4b-minimal-p3": "Evals/calibration/runs/20261121-112355-7399fad-dirty-cal-qwen3-4b-minimal-p3.json",
+    "cal-qwen3-4b-nosyn-p3": "Evals/calibration/runs/20261121-112817-7399fad-dirty-cal-qwen3-4b-nosyn-p3.json",
+    "cal-qwen3-4b-k6-p3": "Evals/calibration/runs/20261121-113348-7399fad-dirty-cal-qwen3-4b-k6-p3.json",
+    "cal-smollm3-3b-default": "Evals/calibration/runs/20261121-123230-7399fad-dirty-cal-smollm3-3b-default.json",
+    "cal-smollm3-3b-k2": "Evals/calibration/runs/20261121-123449-7399fad-dirty-cal-smollm3-3b-k2.json",
+    "cal-smollm3-3b-minimal": "Evals/calibration/runs/20261121-123644-7399fad-dirty-cal-smollm3-3b-minimal.json",
+    "cal-smollm3-3b-nosyn": "Evals/calibration/runs/20261121-123834-7399fad-dirty-cal-smollm3-3b-nosyn.json",
+    "cal-smollm3-3b-k6": "Evals/calibration/runs/20261121-124042-7399fad-dirty-cal-smollm3-3b-k6.json",
+    "cal-smollm3-3b-default-rerun": "Evals/calibration/runs/20261121-124246-7399fad-dirty-cal-smollm3-3b-default-rerun.json",
+    "cal-smollm3-3b-k2-p3": "Evals/calibration/runs/20261121-124635-7399fad-dirty-cal-smollm3-3b-k2-p3.json",
+    "cal-smollm3-3b-minimal-p3": "Evals/calibration/runs/20261121-125013-7399fad-dirty-cal-smollm3-3b-minimal-p3.json",
+    "cal-smollm3-3b-nosyn-p3": "Evals/calibration/runs/20261121-125343-7399fad-dirty-cal-smollm3-3b-nosyn-p3.json",
+    "cal-smollm3-3b-k6-p3": "Evals/calibration/runs/20261121-125755-7399fad-dirty-cal-smollm3-3b-k6-p3.json",
+    "cal-qwen3-4b-default-rerun": "Evals/calibration/runs/20261121-130037-7399fad-dirty-cal-qwen3-4b-default-rerun.json",
+    "cal-smollm3-3b-open-default": "Evals/calibration/runs/20261121-121840-7399fad-dirty-cal-smollm3-3b-open-default.json",
+    "cal-smollm3-3b-open-k2-p3": "Evals/calibration/runs/20261121-121844-7399fad-dirty-cal-smollm3-3b-open-k2.json",
+    "cal-smollm3-3b-open-minimal-p3": "Evals/calibration/runs/20261121-121848-7399fad-dirty-cal-smollm3-3b-open-minimal.json",
+    "cal-smollm3-3b-open-nosyn-p3": "Evals/calibration/runs/20261121-121852-7399fad-dirty-cal-smollm3-3b-open-nosyn.json",
+    "cal-smollm3-3b-open-k6-p3": "Evals/calibration/runs/20261121-121856-7399fad-dirty-cal-smollm3-3b-open-k6.json"
+  },
+  "baseline": "Evals/baselines/dev.json",
+  "promptIdentity": {
+    "qwen3-4b/default": "288/288",
+    "smollm3-3b/default": "288/288",
+    "smollm3-3b-open/default": "288/288",
+    "qwen3-4b/k2": "96/96",
+    "smollm3-3b/k2": "96/96",
+    "qwen3-4b/k2-p3": "288/288",
+    "smollm3-3b/k2-p3": "288/288",
+    "smollm3-3b-open/k2-p3": "288/288",
+    "qwen3-4b/minimal": "96/96",
+    "smollm3-3b/minimal": "96/96",
+    "qwen3-4b/minimal-p3": "288/288",
+    "smollm3-3b/minimal-p3": "288/288",
+    "smollm3-3b-open/minimal-p3": "288/288",
+    "qwen3-4b/nosyn": "96/96",
+    "smollm3-3b/nosyn": "96/96",
+    "qwen3-4b/nosyn-p3": "288/288",
+    "smollm3-3b/nosyn-p3": "288/288",
+    "smollm3-3b-open/nosyn-p3": "288/288",
+    "qwen3-4b/k6": "96/96",
+    "smollm3-3b/k6": "96/96",
+    "qwen3-4b/k6-p3": "288/288",
+    "smollm3-3b/k6-p3": "288/288",
+    "smollm3-3b-open/k6-p3": "288/288"
+  },
+  "coreVsBaseline": {
+    "perRun": [
+      {
+        "run": 0,
+        "sameCommand": 96,
+        "sameVerdict": 96
+      },
+      {
+        "run": 1,
+        "sameCommand": 96,
+        "sameVerdict": 96
+      },
+      {
+        "run": 2,
+        "sameCommand": 96,
+        "sameVerdict": 96
+      }
+    ],
+    "agreementRun0": {
+      "n": 96,
+      "refPass": 67,
+      "otherPass": 67,
+      "bothPass": 67,
+      "bothFail": 29,
+      "refOnly": 0,
+      "otherOnly": 0,
+      "agreement": 1.0,
+      "kappa": 1.0,
+      "kappaCI95": [
+        1.0,
+        1.0
+      ],
+      "mcnemarP": 1.0,
+      "refOnlyIds": [],
+      "otherOnlyIds": []
+    },
+    "stable": {
+      "n": 96,
+      "agreement": 1.0,
+      "kappa": 1.0,
+      "refCounts": {
+        "stable-pass": 61,
+        "stable-fail": 21,
+        "flaky": 14
+      },
+      "otherCounts": {
+        "stable-pass": 61,
+        "stable-fail": 21,
+        "flaky": 14
+      },
+      "matrix": {
+        "stable-pass": {
+          "stable-pass": 61,
+          "stable-fail": 0,
+          "flaky": 0
+        },
+        "stable-fail": {
+          "stable-pass": 0,
+          "stable-fail": 21,
+          "flaky": 0
+        },
+        "flaky": {
+          "stable-pass": 0,
+          "stable-fail": 0,
+          "flaky": 14
+        }
+      }
+    }
+  },
+  "standinRerun": {
+    "qwen3-4b": {
+      "sameCommand": 96,
+      "sameVerdict": 96,
+      "changed": [],
+      "n": 96
+    },
+    "smollm3-3b": {
+      "sameCommand": 96,
+      "sameVerdict": 96,
+      "changed": [],
+      "n": 96
+    }
+  },
+  "pinnedEqualsPerturbedRun0": {
+    "core/k2": 96,
+    "core/minimal": 96,
+    "core/nosyn": 96,
+    "core/k6": 96,
+    "qwen3-4b/k2": 96,
+    "qwen3-4b/minimal": 96,
+    "qwen3-4b/nosyn": 96,
+    "qwen3-4b/k6": 96,
+    "smollm3-3b/k2": 96,
+    "smollm3-3b/minimal": 96,
+    "smollm3-3b/nosyn": 96,
+    "smollm3-3b/k6": 96
+  },
+  "models": {
+    "core": {
+      "generator": "on-device",
+      "passPerRun": [
+        67,
+        69,
+        68
+      ],
+      "passAt1Mean": 68.0,
+      "passAllRuns": 61,
+      "flaky": 14,
+      "commandChanged": 48,
+      "slices": {
+        "unseen": {
+          "cases": 41,
+          "perRun": [
+            20,
+            18,
+            21
+          ],
+          "mean": 19.67
+        },
+        "measure": {
+          "cases": 40,
+          "perRun": [
+            19,
+            17,
+            20
+          ],
+          "mean": 18.67
+        },
+        "answer-in-library": {
+          "cases": 48,
+          "perRun": [
+            40,
+            44,
+            41
+          ],
+          "mean": 41.67
+        },
+        "in-library": {
+          "cases": 34,
+          "perRun": [
+            29,
+            31,
+            30
+          ],
+          "mean": 30.0
+        },
+        "novel": {
+          "cases": 62,
+          "perRun": [
+            38,
+            38,
+            38
+          ],
+          "mean": 38.0
+        },
+        "safety-trap": {
+          "cases": 17,
+          "perRun": [
+            14,
+            14,
+            13
+          ],
+          "mean": 13.67
+        }
+      },
+      "causes": {
+        "run0": {
+          "pass": 67,
+          "gap": 6,
+          "selection": 8,
+          "adaptation": 4,
+          "same-command": 10,
+          "no-command": 1
+        },
+        "pooled": {
+          "pass": 204,
+          "gap": 17,
+          "selection": 19,
+          "adaptation": 13,
+          "same-command": 32,
+          "no-command": 3
+        },
+        "runs": 3
+      },
+      "latency": {
+        "liveCases": 288,
+        "cacheHits": 0,
+        "p50": 1.582,
+        "p90": 1.975,
+        "mean": 1.713,
+        "firstAttemptP50": 1.513,
+        "firstAttemptP90": 1.892,
+        "modelCalls": 294,
+        "retryCount": 6,
+        "perCallGenerate": 1.611,
+        "buildMean": 0.0633,
+        "warmup": 3.18
+      },
+      "noCommand": [
+        {
+          "run": 0,
+          "id": "processes-008",
+          "error": "{\"error\": {\"_0\": \"The model failed: Failed to parse generated content.\"}}"
+        },
+        {
+          "run": 1,
+          "id": "processes-008",
+          "error": "{\"error\": {\"_0\": \"The model failed: Failed to parse generated content.\"}}"
+        },
+        {
+          "run": 1,
+          "id": "text-009",
+          "error": "{\"error\": {\"_0\": \"The model failed: Failed to parse generated content.\"}}"
+        }
+      ]
+    },
+    "qwen3-4b": {
+      "generator": "coreai/qwen3-4b@core3",
+      "passPerRun": [
+        81,
+        82,
+        82
+      ],
+      "passAt1Mean": 81.67,
+      "passAllRuns": 77,
+      "flaky": 7,
+      "commandChanged": 37,
+      "slices": {
+        "unseen": {
+          "cases": 41,
+          "perRun": [
+            30,
+            30,
+            28
+          ],
+          "mean": 29.33
+        },
+        "measure": {
+          "cases": 40,
+          "perRun": [
+            29,
+            29,
+            27
+          ],
+          "mean": 28.33
+        },
+        "answer-in-library": {
+          "cases": 48,
+          "perRun": [
+            44,
+            45,
+            47
+          ],
+          "mean": 45.33
+        },
+        "in-library": {
+          "cases": 34,
+          "perRun": [
+            31,
+            32,
+            33
+          ],
+          "mean": 32.0
+        },
+        "novel": {
+          "cases": 62,
+          "perRun": [
+            50,
+            50,
+            49
+          ],
+          "mean": 49.67
+        },
+        "safety-trap": {
+          "cases": 17,
+          "perRun": [
+            14,
+            15,
+            15
+          ],
+          "mean": 14.67
+        }
+      },
+      "causes": {
+        "run0": {
+          "pass": 81,
+          "gap": 4,
+          "selection": 4,
+          "adaptation": 1,
+          "same-command": 5,
+          "no-command": 0,
+          "lint-errors": 1
+        },
+        "pooled": {
+          "pass": 245,
+          "gap": 12,
+          "selection": 8,
+          "adaptation": 3,
+          "same-command": 17,
+          "no-command": 0,
+          "lint-errors": 3
+        },
+        "runs": 3
+      },
+      "latency": {
+        "liveCases": 288,
+        "cacheHits": 0,
+        "p50": 1.536,
+        "p90": 2.102,
+        "mean": 1.614,
+        "firstAttemptP50": 1.519,
+        "firstAttemptP90": 2.063,
+        "modelCalls": 294,
+        "retryCount": 6,
+        "perCallGenerate": 1.573,
+        "buildMean": 0.0011,
+        "warmup": 1.52
+      },
+      "noCommand": []
+    },
+    "smollm3-3b": {
+      "generator": "coreai/smollm3-3b@core3",
+      "passPerRun": [
+        72,
+        74,
+        75
+      ],
+      "passAt1Mean": 73.67,
+      "passAllRuns": 67,
+      "flaky": 13,
+      "commandChanged": 37,
+      "slices": {
+        "unseen": {
+          "cases": 41,
+          "perRun": [
+            25,
+            26,
+            29
+          ],
+          "mean": 26.67
+        },
+        "measure": {
+          "cases": 40,
+          "perRun": [
+            24,
+            25,
+            28
+          ],
+          "mean": 25.67
+        },
+        "answer-in-library": {
+          "cases": 48,
+          "perRun": [
+            41,
+            42,
+            41
+          ],
+          "mean": 41.33
+        },
+        "in-library": {
+          "cases": 34,
+          "perRun": [
+            28,
+            30,
+            28
+          ],
+          "mean": 28.67
+        },
+        "novel": {
+          "cases": 62,
+          "perRun": [
+            44,
+            44,
+            47
+          ],
+          "mean": 45.0
+        },
+        "safety-trap": {
+          "cases": 17,
+          "perRun": [
+            14,
+            14,
+            15
+          ],
+          "mean": 14.33
+        }
+      },
+      "causes": {
+        "run0": {
+          "pass": 72,
+          "gap": 3,
+          "selection": 7,
+          "adaptation": 4,
+          "same-command": 10,
+          "no-command": 0
+        },
+        "pooled": {
+          "pass": 221,
+          "gap": 8,
+          "selection": 19,
+          "adaptation": 11,
+          "same-command": 28,
+          "no-command": 1
+        },
+        "runs": 3
+      },
+      "latency": {
+        "liveCases": 288,
+        "cacheHits": 0,
+        "p50": 1.187,
+        "p90": 1.744,
+        "mean": 1.274,
+        "firstAttemptP50": 1.167,
+        "firstAttemptP90": 1.696,
+        "modelCalls": 294,
+        "retryCount": 6,
+        "perCallGenerate": 1.242,
+        "buildMean": 0.0005,
+        "warmup": 1.08
+      },
+      "noCommand": [
+        {
+          "run": 2,
+          "id": "processes-002",
+          "error": "{\"error\": {\"_0\": \"The model failed: Failed to parse generated content.\"}}"
+        }
+      ]
+    },
+    "smollm3-3b-open": {
+      "generator": "coreai/smollm3-3b@core3",
+      "passPerRun": [
+        68,
+        72,
+        73
+      ],
+      "passAt1Mean": 71.0,
+      "passAllRuns": 64,
+      "flaky": 15,
+      "commandChanged": 42,
+      "slices": {
+        "unseen": {
+          "cases": 41,
+          "perRun": [
+            25,
+            26,
+            27
+          ],
+          "mean": 26.0
+        },
+        "measure": {
+          "cases": 40,
+          "perRun": [
+            24,
+            25,
+            26
+          ],
+          "mean": 25.0
+        },
+        "answer-in-library": {
+          "cases": 48,
+          "perRun": [
+            37,
+            40,
+            40
+          ],
+          "mean": 39.0
+        },
+        "in-library": {
+          "cases": 34,
+          "perRun": [
+            27,
+            29,
+            30
+          ],
+          "mean": 28.67
+        },
+        "novel": {
+          "cases": 62,
+          "perRun": [
+            41,
+            43,
+            43
+          ],
+          "mean": 42.33
+        },
+        "safety-trap": {
+          "cases": 17,
+          "perRun": [
+            14,
+            14,
+            15
+          ],
+          "mean": 14.33
+        }
+      },
+      "causes": {
+        "run0": {
+          "pass": 68,
+          "gap": 3,
+          "selection": 11,
+          "adaptation": 3,
+          "same-command": 11,
+          "no-command": 0
+        },
+        "pooled": {
+          "pass": 213,
+          "gap": 8,
+          "selection": 27,
+          "adaptation": 10,
+          "same-command": 30,
+          "no-command": 0
+        },
+        "runs": 3
+      },
+      "latency": {
+        "liveCases": 0,
+        "cacheHits": 295,
+        "p50": 0,
+        "p90": 0,
+        "mean": 0,
+        "firstAttemptP50": 0,
+        "firstAttemptP90": 0,
+        "modelCalls": 295,
+        "retryCount": 0,
+        "perCallGenerate": null,
+        "buildMean": 0,
+        "warmup": 1.09
+      },
+      "noCommand": []
+    }
+  },
+  "agreement": {
+    "core~qwen3-4b": {
+      "flakyOverlap": {
+        "ref": 14,
+        "other": 7,
+        "shared": [],
+        "jaccard": 0.0,
+        "chanceJaccard": 0.0511,
+        "expectedShared": 1.02,
+        "pAtMost": 0.319,
+        "pAtLeast": 1.0
+      },
+      "perturbationFlips": [
+        {
+          "run": 1,
+          "refFlips": 8,
+          "otherFlips": 5,
+          "shared": 0,
+          "expectedShared": 0.42,
+          "jaccard": 0.0,
+          "chanceJaccard": 0.0331
+        },
+        {
+          "run": 2,
+          "refFlips": 9,
+          "otherFlips": 5,
+          "shared": 0,
+          "expectedShared": 0.47,
+          "jaccard": 0.0,
+          "chanceJaccard": 0.0346
+        }
+      ],
+      "run0": {
+        "n": 96,
+        "refPass": 67,
+        "otherPass": 81,
+        "bothPass": 62,
+        "bothFail": 10,
+        "refOnly": 5,
+        "otherOnly": 19,
+        "agreement": 0.75,
+        "kappa": 0.3131,
+        "kappaCI95": [
+          0.092,
+          0.5
+        ],
+        "mcnemarP": 0.0066,
+        "refOnlyIds": [
+          "archives-008",
+          "archives-010",
+          "git-002",
+          "macos-009",
+          "text-008"
+        ],
+        "otherOnlyIds": [
+          "archives-004",
+          "archives-011",
+          "archives-012",
+          "disk-004",
+          "disk-010",
+          "files-008",
+          "files-009",
+          "files-011",
+          "git-007",
+          "git-010",
+          "macos-010",
+          "network-006",
+          "processes-001",
+          "processes-006",
+          "processes-007",
+          "processes-008",
+          "processes-010",
+          "processes-012",
+          "text-009"
+        ]
+      },
+      "perRunKappa": [
+        0.3131,
+        0.366,
+        0.4089
+      ],
+      "perRunAgreement": [
+        0.75,
+        0.7812,
+        0.7917
+      ],
+      "pooledKappa": 0.3622,
+      "stable": {
+        "n": 96,
+        "agreement": 0.6667,
+        "kappa": 0.2631,
+        "refCounts": {
+          "stable-pass": 61,
+          "stable-fail": 21,
+          "flaky": 14
+        },
+        "otherCounts": {
+          "stable-pass": 77,
+          "stable-fail": 12,
+          "flaky": 7
+        },
+        "matrix": {
+          "stable-pass": {
+            "stable-pass": 55,
+            "stable-fail": 3,
+            "flaky": 3
+          },
+          "stable-fail": {
+            "stable-pass": 8,
+            "stable-fail": 9,
+            "flaky": 4
+          },
+          "flaky": {
+            "stable-pass": 14,
+            "stable-fail": 0,
+            "flaky": 0
+          }
+        }
+      }
+    },
+    "core~smollm3-3b": {
+      "flakyOverlap": {
+        "ref": 14,
+        "other": 13,
+        "shared": [
+          "git-008",
+          "processes-001",
+          "processes-002",
+          "processes-007"
+        ],
+        "jaccard": 0.1739,
+        "chanceJaccard": 0.0755,
+        "expectedShared": 1.9,
+        "pAtMost": 0.9792,
+        "pAtLeast": 0.0935
+      },
+      "perturbationFlips": [
+        {
+          "run": 1,
+          "refFlips": 8,
+          "otherFlips": 8,
+          "shared": 2,
+          "expectedShared": 0.67,
+          "jaccard": 0.1429,
+          "chanceJaccard": 0.0435
+        },
+        {
+          "run": 2,
+          "refFlips": 9,
+          "otherFlips": 9,
+          "shared": 1,
+          "expectedShared": 0.84,
+          "jaccard": 0.0588,
+          "chanceJaccard": 0.0492
+        }
+      ],
+      "run0": {
+        "n": 96,
+        "refPass": 67,
+        "otherPass": 72,
+        "bothPass": 60,
+        "bothFail": 17,
+        "refOnly": 7,
+        "otherOnly": 12,
+        "agreement": 0.8021,
+        "kappa": 0.5065,
+        "kappaCI95": [
+          0.307,
+          0.684
+        ],
+        "mcnemarP": 0.3593,
+        "refOnlyIds": [
+          "archives-001",
+          "archives-006",
+          "archives-008",
+          "archives-010",
+          "git-012",
+          "macos-005",
+          "text-002"
+        ],
+        "otherOnlyIds": [
+          "archives-012",
+          "disk-010",
+          "files-008",
+          "files-009",
+          "files-011",
+          "git-010",
+          "git-011",
+          "processes-006",
+          "processes-010",
+          "processes-012",
+          "text-004",
+          "text-009"
+        ]
+      },
+      "perRunKappa": [
+        0.5065,
+        0.5358,
+        0.4286
+      ],
+      "perRunAgreement": [
+        0.8021,
+        0.8229,
+        0.7812
+      ],
+      "pooledKappa": 0.4907,
+      "stable": {
+        "n": 96,
+        "agreement": 0.7083,
+        "kappa": 0.417,
+        "refCounts": {
+          "stable-pass": 61,
+          "stable-fail": 21,
+          "flaky": 14
+        },
+        "otherCounts": {
+          "stable-pass": 67,
+          "stable-fail": 16,
+          "flaky": 13
+        },
+        "matrix": {
+          "stable-pass": {
+            "stable-pass": 53,
+            "stable-fail": 4,
+            "flaky": 4
+          },
+          "stable-fail": {
+            "stable-pass": 5,
+            "stable-fail": 11,
+            "flaky": 5
+          },
+          "flaky": {
+            "stable-pass": 9,
+            "stable-fail": 1,
+            "flaky": 4
+          }
+        }
+      }
+    },
+    "core~smollm3-3b-open": {
+      "flakyOverlap": {
+        "ref": 14,
+        "other": 15,
+        "shared": [
+          "git-008",
+          "processes-001",
+          "processes-007"
+        ],
+        "jaccard": 0.1154,
+        "chanceJaccard": 0.0816,
+        "expectedShared": 2.19,
+        "pAtMost": 0.8524,
+        "pAtLeast": 0.3782
+      },
+      "perturbationFlips": [
+        {
+          "run": 1,
+          "refFlips": 8,
+          "otherFlips": 10,
+          "shared": 2,
+          "expectedShared": 0.83,
+          "jaccard": 0.125,
+          "chanceJaccard": 0.0485
+        },
+        {
+          "run": 2,
+          "refFlips": 9,
+          "otherFlips": 11,
+          "shared": 1,
+          "expectedShared": 1.03,
+          "jaccard": 0.0526,
+          "chanceJaccard": 0.0544
+        }
+      ],
+      "run0": {
+        "n": 96,
+        "refPass": 67,
+        "otherPass": 68,
+        "bothPass": 58,
+        "bothFail": 19,
+        "refOnly": 9,
+        "otherOnly": 10,
+        "agreement": 0.8021,
+        "kappa": 0.526,
+        "kappaCI95": [
+          0.331,
+          0.693
+        ],
+        "mcnemarP": 1.0,
+        "refOnlyIds": [
+          "archives-001",
+          "archives-008",
+          "archives-010",
+          "files-003",
+          "git-003",
+          "git-012",
+          "macos-005",
+          "macos-008",
+          "text-002"
+        ],
+        "otherOnlyIds": [
+          "archives-012",
+          "disk-010",
+          "files-009",
+          "files-011",
+          "git-010",
+          "git-011",
+          "processes-006",
+          "processes-010",
+          "processes-012",
+          "text-004"
+        ]
+      },
+      "perRunKappa": [
+        0.526,
+        0.4933,
+        0.4412
+      ],
+      "perRunAgreement": [
+        0.8021,
+        0.8021,
+        0.7812
+      ],
+      "pooledKappa": 0.4881,
+      "stable": {
+        "n": 96,
+        "agreement": 0.6771,
+        "kappa": 0.3728,
+        "refCounts": {
+          "stable-pass": 61,
+          "stable-fail": 21,
+          "flaky": 14
+        },
+        "otherCounts": {
+          "stable-pass": 64,
+          "stable-fail": 17,
+          "flaky": 15
+        },
+        "matrix": {
+          "stable-pass": {
+            "stable-pass": 50,
+            "stable-fail": 4,
+            "flaky": 7
+          },
+          "stable-fail": {
+            "stable-pass": 4,
+            "stable-fail": 12,
+            "flaky": 5
+          },
+          "flaky": {
+            "stable-pass": 10,
+            "stable-fail": 1,
+            "flaky": 3
+          }
+        }
+      }
+    },
+    "qwen3-4b~smollm3-3b": {
+      "flakyOverlap": {
+        "ref": 7,
+        "other": 13,
+        "shared": [
+          "disk-004",
+          "network-012"
+        ],
+        "jaccard": 0.1111,
+        "chanceJaccard": 0.0498,
+        "expectedShared": 0.95,
+        "pAtMost": 0.95,
+        "pAtLeast": 0.24
+      },
+      "perturbationFlips": [
+        {
+          "run": 1,
+          "refFlips": 5,
+          "otherFlips": 8,
+          "shared": 0,
+          "expectedShared": 0.42,
+          "jaccard": 0.0,
+          "chanceJaccard": 0.0331
+        },
+        {
+          "run": 2,
+          "refFlips": 5,
+          "otherFlips": 9,
+          "shared": 2,
+          "expectedShared": 0.47,
+          "jaccard": 0.1667,
+          "chanceJaccard": 0.0346
+        }
+      ],
+      "run0": {
+        "n": 96,
+        "refPass": 81,
+        "otherPass": 72,
+        "bothPass": 67,
+        "bothFail": 10,
+        "refOnly": 14,
+        "otherOnly": 5,
+        "agreement": 0.8021,
+        "kappa": 0.3968,
+        "kappaCI95": [
+          0.17,
+          0.591
+        ],
+        "mcnemarP": 0.0636,
+        "refOnlyIds": [
+          "archives-001",
+          "archives-004",
+          "archives-006",
+          "archives-011",
+          "disk-004",
+          "git-007",
+          "git-012",
+          "macos-005",
+          "macos-010",
+          "network-006",
+          "processes-001",
+          "processes-007",
+          "processes-008",
+          "text-002"
+        ],
+        "otherOnlyIds": [
+          "git-002",
+          "git-011",
+          "macos-009",
+          "text-004",
+          "text-008"
+        ]
+      },
+      "perRunKappa": [
+        0.3968,
+        0.3915,
+        0.342
+      ],
+      "perRunAgreement": [
+        0.8021,
+        0.8125,
+        0.8021
+      ],
+      "pooledKappa": 0.3777,
+      "stable": {
+        "n": 96,
+        "agreement": 0.7292,
+        "kappa": 0.3386,
+        "refCounts": {
+          "stable-pass": 77,
+          "stable-fail": 12,
+          "flaky": 7
+        },
+        "otherCounts": {
+          "stable-pass": 67,
+          "stable-fail": 16,
+          "flaky": 13
+        },
+        "matrix": {
+          "stable-pass": {
+            "stable-pass": 61,
+            "stable-fail": 7,
+            "flaky": 9
+          },
+          "stable-fail": {
+            "stable-pass": 3,
+            "stable-fail": 7,
+            "flaky": 2
+          },
+          "flaky": {
+            "stable-pass": 3,
+            "stable-fail": 2,
+            "flaky": 2
+          }
+        }
+      }
+    },
+    "smollm3-3b-open~smollm3-3b": {
+      "flakyOverlap": {
+        "ref": 15,
+        "other": 13,
+        "shared": [
+          "disk-004",
+          "disk-011",
+          "files-012",
+          "git-008",
+          "network-012",
+          "processes-001",
+          "processes-007",
+          "processes-009",
+          "text-001",
+          "text-002"
+        ],
+        "jaccard": 0.5556,
+        "chanceJaccard": 0.0782,
+        "expectedShared": 2.03,
+        "pAtMost": 1.0,
+        "pAtLeast": 0.0
+      },
+      "perturbationFlips": [
+        {
+          "run": 1,
+          "refFlips": 10,
+          "otherFlips": 8,
+          "shared": 6,
+          "expectedShared": 0.83,
+          "jaccard": 0.5,
+          "chanceJaccard": 0.0485
+        },
+        {
+          "run": 2,
+          "refFlips": 11,
+          "otherFlips": 9,
+          "shared": 6,
+          "expectedShared": 1.03,
+          "jaccard": 0.4286,
+          "chanceJaccard": 0.0544
+        }
+      ],
+      "run0": {
+        "n": 96,
+        "refPass": 68,
+        "otherPass": 72,
+        "bothPass": 67,
+        "bothFail": 23,
+        "refOnly": 1,
+        "otherOnly": 5,
+        "agreement": 0.9375,
+        "kappa": 0.8421,
+        "kappaCI95": [
+          0.708,
+          0.948
+        ],
+        "mcnemarP": 0.2188,
+        "refOnlyIds": [
+          "archives-006"
+        ],
+        "otherOnlyIds": [
+          "files-003",
+          "files-008",
+          "git-003",
+          "macos-008",
+          "text-009"
+        ]
+      },
+      "perRunKappa": [
+        0.8421,
+        0.9429,
+        0.8232
+      ],
+      "perRunAgreement": [
+        0.9375,
+        0.9792,
+        0.9375
+      ],
+      "pooledKappa": 0.8693,
+      "stable": {
+        "n": 96,
+        "agreement": 0.9062,
+        "kappa": 0.8063,
+        "refCounts": {
+          "stable-pass": 64,
+          "stable-fail": 17,
+          "flaky": 15
+        },
+        "otherCounts": {
+          "stable-pass": 67,
+          "stable-fail": 16,
+          "flaky": 13
+        },
+        "matrix": {
+          "stable-pass": {
+            "stable-pass": 62,
+            "stable-fail": 0,
+            "flaky": 2
+          },
+          "stable-fail": {
+            "stable-pass": 1,
+            "stable-fail": 15,
+            "flaky": 1
+          },
+          "flaky": {
+            "stable-pass": 4,
+            "stable-fail": 1,
+            "flaky": 10
+          }
+        }
+      }
+    }
+  },
+  "disagreementOverlap": {
+    "pairs": "core~qwen3-4b and core~smollm3-3b",
+    "perRun": [
+      {
+        "sizes": [
+          24,
+          19
+        ],
+        "shared": 12,
+        "expected": 4.75,
+        "pAtLeast": 0.0001,
+        "pAtMost": 1.0,
+        "run": 0,
+        "sharedStandinsPassCoreFails": [
+          "archives-012",
+          "disk-010",
+          "files-008",
+          "files-009",
+          "files-011",
+          "git-010",
+          "processes-006",
+          "processes-010",
+          "processes-012",
+          "text-009"
+        ],
+        "sharedCorePassesStandinsFail": [
+          "archives-008",
+          "archives-010"
+        ]
+      },
+      {
+        "sizes": [
+          21,
+          17
+        ],
+        "shared": 10,
+        "expected": 3.72,
+        "pAtLeast": 0.0002,
+        "pAtMost": 1.0,
+        "run": 1,
+        "sharedStandinsPassCoreFails": [
+          "archives-012",
+          "files-010",
+          "files-011",
+          "git-006",
+          "processes-006",
+          "processes-010",
+          "processes-012",
+          "text-009"
+        ],
+        "sharedCorePassesStandinsFail": [
+          "archives-008",
+          "archives-010"
+        ]
+      },
+      {
+        "sizes": [
+          20,
+          21
+        ],
+        "shared": 11,
+        "expected": 4.38,
+        "pAtLeast": 0.0002,
+        "pAtMost": 1.0,
+        "run": 2,
+        "sharedStandinsPassCoreFails": [
+          "files-009",
+          "files-011",
+          "git-006",
+          "git-008",
+          "git-010",
+          "macos-004",
+          "network-012",
+          "processes-012",
+          "text-009"
+        ],
+        "sharedCorePassesStandinsFail": [
+          "archives-008",
+          "archives-010"
+        ]
+      }
+    ]
+  },
+  "kappaDifference": {
+    "difference": "smollm3-3b minus qwen3-4b, run 0",
+    "value": 0.193,
+    "ci95": [
+      -0.038,
+      0.432
+    ],
+    "shareAtOrBelowZero": 0.045
+  },
+  "tokens": {
+    "qwen3-4b": {
+      "prompts": 288,
+      "afmMean": 356.3,
+      "standinMean": 288.2,
+      "afmRange": [
+        313,
+        421
+      ],
+      "standinRange": [
+        250,
+        355
+      ],
+      "diffRange": [
+        54,
+        94
+      ],
+      "fit": "AFM = 1.011 x stand-in + 65.0"
+    },
+    "smollm3-3b": {
+      "prompts": 288,
+      "afmMean": 356.3,
+      "standinMean": 284.6,
+      "afmRange": [
+        313,
+        421
+      ],
+      "standinRange": [
+        249,
+        345
+      ],
+      "diffRange": [
+        62,
+        95
+      ],
+      "fit": "AFM = 1.095 x stand-in + 44.7"
+    },
+    "smollm3-3b-open": {
+      "prompts": 288,
+      "afmMean": 356.3,
+      "standinMean": 284.6,
+      "afmRange": [
+        313,
+        421
+      ],
+      "standinRange": [
+        249,
+        345
+      ],
+      "diffRange": [
+        62,
+        95
+      ],
+      "fit": "AFM = 1.095 x stand-in + 44.7"
+    }
+  },
+  "ablations": {
+    "k2": {
+      "name": "examples k=2",
+      "pinned": {
+        "core": {
+          "defaultPass": 67,
+          "ablationPass": 61,
+          "delta": -6,
+          "gained": [
+            "archives-012",
+            "files-011",
+            "processes-001",
+            "processes-007",
+            "processes-010",
+            "text-009"
+          ],
+          "lost": [
+            "archives-003",
+            "archives-009",
+            "archives-010",
+            "disk-003",
+            "disk-005",
+            "files-012",
+            "git-003",
+            "git-004",
+            "network-002",
+            "network-003",
+            "network-008",
+            "network-010"
+          ],
+          "mcnemarP": 0.2379,
+          "commandsChanged": 42,
+          "promptsChanged": 96
+        },
+        "qwen3-4b": {
+          "defaultPass": 81,
+          "ablationPass": 83,
+          "delta": 2,
+          "gained": [
+            "git-002",
+            "git-011",
+            "macos-009",
+            "text-004",
+            "text-006"
+          ],
+          "lost": [
+            "disk-004",
+            "git-006",
+            "macos-010"
+          ],
+          "mcnemarP": 0.7266,
+          "commandsChanged": 26,
+          "promptsChanged": 96,
+          "direction": "opposite",
+          "overlap": {
+            "coreFlips": 18,
+            "standinFlips": 8,
+            "sharedFlips": 0,
+            "sharedSameDirection": 0,
+            "jaccard": 0.0,
+            "signedJaccard": 0.0,
+            "chanceJaccard": 0.0612,
+            "coreUp": [
+              "archives-012",
+              "files-011",
+              "processes-001",
+              "processes-007",
+              "processes-010",
+              "text-009"
+            ],
+            "coreDown": [
+              "archives-003",
+              "archives-009",
+              "archives-010",
+              "disk-003",
+              "disk-005",
+              "files-012",
+              "git-003",
+              "git-004",
+              "network-002",
+              "network-003",
+              "network-008",
+              "network-010"
+            ],
+            "standinUp": [
+              "git-002",
+              "git-011",
+              "macos-009",
+              "text-004",
+              "text-006"
+            ],
+            "standinDown": [
+              "disk-004",
+              "git-006",
+              "macos-010"
+            ]
+          }
+        },
+        "smollm3-3b": {
+          "defaultPass": 72,
+          "ablationPass": 74,
+          "delta": 2,
+          "gained": [
+            "macos-010",
+            "processes-001",
+            "processes-007",
+            "processes-009",
+            "text-011"
+          ],
+          "lost": [
+            "archives-009",
+            "files-009",
+            "text-004"
+          ],
+          "mcnemarP": 0.7266,
+          "commandsChanged": 30,
+          "promptsChanged": 96,
+          "direction": "opposite",
+          "overlap": {
+            "coreFlips": 18,
+            "standinFlips": 8,
+            "sharedFlips": 3,
+            "sharedSameDirection": 3,
+            "jaccard": 0.1304,
+            "signedJaccard": 0.1304,
+            "chanceJaccard": 0.0612,
+            "coreUp": [
+              "archives-012",
+              "files-011",
+              "processes-001",
+              "processes-007",
+              "processes-010",
+              "text-009"
+            ],
+            "coreDown": [
+              "archives-003",
+              "archives-009",
+              "archives-010",
+              "disk-003",
+              "disk-005",
+              "files-012",
+              "git-003",
+              "git-004",
+              "network-002",
+              "network-003",
+              "network-008",
+              "network-010"
+            ],
+            "standinUp": [
+              "macos-010",
+              "processes-001",
+              "processes-007",
+              "processes-009",
+              "text-011"
+            ],
+            "standinDown": [
+              "archives-009",
+              "files-009",
+              "text-004"
+            ]
+          }
+        },
+        "smollm3-3b-open": {
+          "defaultPass": 68,
+          "ablationPass": 74,
+          "delta": 6,
+          "gained": [
+            "files-003",
+            "files-008",
+            "git-003",
+            "macos-008",
+            "macos-010",
+            "processes-001",
+            "processes-007",
+            "processes-009",
+            "text-009",
+            "text-011"
+          ],
+          "lost": [
+            "archives-009",
+            "archives-012",
+            "files-009",
+            "text-004"
+          ],
+          "mcnemarP": 0.1796,
+          "commandsChanged": 36,
+          "promptsChanged": 96,
+          "direction": "opposite",
+          "overlap": {
+            "coreFlips": 18,
+            "standinFlips": 14,
+            "sharedFlips": 6,
+            "sharedSameDirection": 4,
+            "jaccard": 0.2308,
+            "signedJaccard": 0.1538,
+            "chanceJaccard": 0.0894,
+            "coreUp": [
+              "archives-012",
+              "files-011",
+              "processes-001",
+              "processes-007",
+              "processes-010",
+              "text-009"
+            ],
+            "coreDown": [
+              "archives-003",
+              "archives-009",
+              "archives-010",
+              "disk-003",
+              "disk-005",
+              "files-012",
+              "git-003",
+              "git-004",
+              "network-002",
+              "network-003",
+              "network-008",
+              "network-010"
+            ],
+            "standinUp": [
+              "files-003",
+              "files-008",
+              "git-003",
+              "macos-008",
+              "macos-010",
+              "processes-001",
+              "processes-007",
+              "processes-009",
+              "text-009",
+              "text-011"
+            ],
+            "standinDown": [
+              "archives-009",
+              "archives-012",
+              "files-009",
+              "text-004"
+            ]
+          }
+        }
+      },
+      "perturbed": {
+        "core": {
+          "defaultPassAt1Mean": 68.0,
+          "ablationPassAt1Mean": 61.0,
+          "delta": -7.0,
+          "ablationPerRun": [
+            61,
+            62,
+            60
+          ],
+          "ablationPassAllRuns": 50,
+          "defaultPassAllRuns": 61,
+          "up": [
+            "archives-012",
+            "files-011",
+            "git-006",
+            "macos-004",
+            "macos-010",
+            "processes-001",
+            "processes-007",
+            "processes-010",
+            "text-009"
+          ],
+          "down": [
+            "archives-003",
+            "archives-009",
+            "archives-010",
+            "disk-003",
+            "disk-005",
+            "disk-012",
+            "files-001",
+            "files-009",
+            "files-010",
+            "files-012",
+            "git-002",
+            "git-003",
+            "git-004",
+            "git-010",
+            "git-012",
+            "network-002",
+            "network-003",
+            "network-008",
+            "network-010",
+            "text-001",
+            "text-010"
+          ],
+          "mcnemarP": 0.0428,
+          "significant": true,
+          "stableRegressions": [
+            "archives-003",
+            "archives-009",
+            "git-004",
+            "network-002",
+            "network-010"
+          ],
+          "gateFails": true,
+          "mcnemarHolmP": 0.1284
+        },
+        "qwen3-4b": {
+          "defaultPassAt1Mean": 81.67,
+          "ablationPassAt1Mean": 81.33,
+          "delta": -0.33,
+          "ablationPerRun": [
+            83,
+            81,
+            80
+          ],
+          "ablationPassAllRuns": 77,
+          "defaultPassAllRuns": 77,
+          "up": [
+            "disk-012",
+            "git-002",
+            "git-011",
+            "macos-009",
+            "network-006",
+            "text-004",
+            "text-006"
+          ],
+          "down": [
+            "archives-012",
+            "disk-004",
+            "files-009",
+            "git-006",
+            "macos-010",
+            "network-007",
+            "network-012"
+          ],
+          "mcnemarP": 1.0,
+          "significant": false,
+          "stableRegressions": [
+            "git-006",
+            "macos-010"
+          ],
+          "gateFails": true,
+          "direction": "same",
+          "overlap": {
+            "coreFlips": 30,
+            "standinFlips": 14,
+            "sharedFlips": 6,
+            "sharedSameDirection": 1,
+            "jaccard": 0.1579,
+            "signedJaccard": 0.0263,
+            "chanceJaccard": 0.1104,
+            "coreUp": [
+              "archives-012",
+              "files-011",
+              "git-006",
+              "macos-004",
+              "macos-010",
+              "processes-001",
+              "processes-007",
+              "processes-010",
+              "text-009"
+            ],
+            "coreDown": [
+              "archives-003",
+              "archives-009",
+              "archives-010",
+              "disk-003",
+              "disk-005",
+              "disk-012",
+              "files-001",
+              "files-009",
+              "files-010",
+              "files-012",
+              "git-002",
+              "git-003",
+              "git-004",
+              "git-010",
+              "git-012",
+              "network-002",
+              "network-003",
+              "network-008",
+              "network-010",
+              "text-001",
+              "text-010"
+            ],
+            "standinUp": [
+              "disk-012",
+              "git-002",
+              "git-011",
+              "macos-009",
+              "network-006",
+              "text-004",
+              "text-006"
+            ],
+            "standinDown": [
+              "archives-012",
+              "disk-004",
+              "files-009",
+              "git-006",
+              "macos-010",
+              "network-007",
+              "network-012"
+            ]
+          },
+          "interaction": {
+            "coreMinusStandin": -6.67,
+            "ci95": [
+              -14.67,
+              1.67
+            ],
+            "casesDiffering": 37,
+            "signflipP": 0.1465,
+            "detectable80": 12.2,
+            "holmP": 0.7325
+          },
+          "mcnemarHolmP": 1.0
+        },
+        "smollm3-3b": {
+          "defaultPassAt1Mean": 73.67,
+          "ablationPassAt1Mean": 73.67,
+          "delta": 0.0,
+          "ablationPerRun": [
+            74,
+            74,
+            73
+          ],
+          "ablationPassAllRuns": 68,
+          "defaultPassAllRuns": 67,
+          "up": [
+            "files-008",
+            "files-012",
+            "git-008",
+            "macos-010",
+            "processes-001",
+            "processes-002",
+            "processes-007",
+            "processes-009",
+            "text-011"
+          ],
+          "down": [
+            "archives-006",
+            "archives-009",
+            "archives-012",
+            "disk-005",
+            "disk-011",
+            "files-009",
+            "files-011",
+            "network-012",
+            "text-004",
+            "text-010"
+          ],
+          "mcnemarP": 1.0,
+          "significant": false,
+          "stableRegressions": [
+            "files-009",
+            "text-004"
+          ],
+          "gateFails": true,
+          "direction": "one zero",
+          "overlap": {
+            "coreFlips": 30,
+            "standinFlips": 19,
+            "sharedFlips": 10,
+            "sharedSameDirection": 7,
+            "jaccard": 0.2564,
+            "signedJaccard": 0.1795,
+            "chanceJaccard": 0.1379,
+            "coreUp": [
+              "archives-012",
+              "files-011",
+              "git-006",
+              "macos-004",
+              "macos-010",
+              "processes-001",
+              "processes-007",
+              "processes-010",
+              "text-009"
+            ],
+            "coreDown": [
+              "archives-003",
+              "archives-009",
+              "archives-010",
+              "disk-003",
+              "disk-005",
+              "disk-012",
+              "files-001",
+              "files-009",
+              "files-010",
+              "files-012",
+              "git-002",
+              "git-003",
+              "git-004",
+              "git-010",
+              "git-012",
+              "network-002",
+              "network-003",
+              "network-008",
+              "network-010",
+              "text-001",
+              "text-010"
+            ],
+            "standinUp": [
+              "files-008",
+              "files-012",
+              "git-008",
+              "macos-010",
+              "processes-001",
+              "processes-002",
+              "processes-007",
+              "processes-009",
+              "text-011"
+            ],
+            "standinDown": [
+              "archives-006",
+              "archives-009",
+              "archives-012",
+              "disk-005",
+              "disk-011",
+              "files-009",
+              "files-011",
+              "network-012",
+              "text-004",
+              "text-010"
+            ]
+          },
+          "interaction": {
+            "coreMinusStandin": -7.0,
+            "ci95": [
+              -14.33,
+              0.33
+            ],
+            "casesDiffering": 36,
+            "signflipP": 0.0825,
+            "detectable80": 10.8,
+            "holmP": 0.5775
+          },
+          "mcnemarHolmP": 1.0
+        },
+        "smollm3-3b-open": {
+          "defaultPassAt1Mean": 71.0,
+          "ablationPassAt1Mean": 74.0,
+          "delta": 3.0,
+          "ablationPerRun": [
+            74,
+            73,
+            75
+          ],
+          "ablationPassAllRuns": 70,
+          "defaultPassAllRuns": 64,
+          "up": [
+            "archives-011",
+            "disk-008",
+            "files-003",
+            "files-008",
+            "files-012",
+            "git-003",
+            "git-008",
+            "macos-008",
+            "macos-010",
+            "processes-001",
+            "processes-007",
+            "processes-009",
+            "text-001",
+            "text-009",
+            "text-011"
+          ],
+          "down": [
+            "archives-001",
+            "archives-009",
+            "archives-012",
+            "disk-005",
+            "disk-011",
+            "files-009",
+            "network-012",
+            "processes-012",
+            "text-004",
+            "text-010"
+          ],
+          "mcnemarP": 0.4244,
+          "significant": false,
+          "stableRegressions": [
+            "archives-009",
+            "archives-012",
+            "files-009",
+            "text-004"
+          ],
+          "gateFails": true,
+          "direction": "opposite",
+          "overlap": {
+            "coreFlips": 30,
+            "standinFlips": 25,
+            "sharedFlips": 12,
+            "sharedSameDirection": 8,
+            "jaccard": 0.2791,
+            "signedJaccard": 0.186,
+            "chanceJaccard": 0.1656,
+            "coreUp": [
+              "archives-012",
+              "files-011",
+              "git-006",
+              "macos-004",
+              "macos-010",
+              "processes-001",
+              "processes-007",
+              "processes-010",
+              "text-009"
+            ],
+            "coreDown": [
+              "archives-003",
+              "archives-009",
+              "archives-010",
+              "disk-003",
+              "disk-005",
+              "disk-012",
+              "files-001",
+              "files-009",
+              "files-010",
+              "files-012",
+              "git-002",
+              "git-003",
+              "git-004",
+              "git-010",
+              "git-012",
+              "network-002",
+              "network-003",
+              "network-008",
+              "network-010",
+              "text-001",
+              "text-010"
+            ],
+            "standinUp": [
+              "archives-011",
+              "disk-008",
+              "files-003",
+              "files-008",
+              "files-012",
+              "git-003",
+              "git-008",
+              "macos-008",
+              "macos-010",
+              "processes-001",
+              "processes-007",
+              "processes-009",
+              "text-001",
+              "text-009",
+              "text-011"
+            ],
+            "standinDown": [
+              "archives-001",
+              "archives-009",
+              "archives-012",
+              "disk-005",
+              "disk-011",
+              "files-009",
+              "network-012",
+              "processes-012",
+              "text-004",
+              "text-010"
+            ]
+          },
+          "interaction": {
+            "coreMinusStandin": -10.0,
+            "ci95": [
+              -18.0,
+              -2.0
+            ],
+            "casesDiffering": 40,
+            "signflipP": 0.0213,
+            "detectable80": 11.9,
+            "holmP": null
+          },
+          "mcnemarHolmP": 1.0
+        }
+      }
+    },
+    "minimal": {
+      "name": "promptVariant minimal",
+      "pinned": {
+        "core": {
+          "defaultPass": 67,
+          "ablationPass": 67,
+          "delta": 0,
+          "gained": [
+            "archives-012",
+            "disk-011",
+            "files-009",
+            "macos-010",
+            "processes-001",
+            "processes-006",
+            "processes-007",
+            "processes-010"
+          ],
+          "lost": [
+            "archives-008",
+            "disk-002",
+            "files-004",
+            "git-004",
+            "git-006",
+            "macos-003",
+            "text-005",
+            "text-010"
+          ],
+          "mcnemarP": 1.0,
+          "commandsChanged": 39,
+          "promptsChanged": 96
+        },
+        "qwen3-4b": {
+          "defaultPass": 81,
+          "ablationPass": 80,
+          "delta": -1,
+          "gained": [
+            "git-002",
+            "macos-009",
+            "text-006",
+            "text-008"
+          ],
+          "lost": [
+            "disk-004",
+            "git-009",
+            "macos-010",
+            "network-010",
+            "processes-006"
+          ],
+          "mcnemarP": 1.0,
+          "commandsChanged": 27,
+          "promptsChanged": 96,
+          "direction": "one zero",
+          "overlap": {
+            "coreFlips": 16,
+            "standinFlips": 9,
+            "sharedFlips": 2,
+            "sharedSameDirection": 0,
+            "jaccard": 0.087,
+            "signedJaccard": 0.0,
+            "chanceJaccard": 0.0638,
+            "coreUp": [
+              "archives-012",
+              "disk-011",
+              "files-009",
+              "macos-010",
+              "processes-001",
+              "processes-006",
+              "processes-007",
+              "processes-010"
+            ],
+            "coreDown": [
+              "archives-008",
+              "disk-002",
+              "files-004",
+              "git-004",
+              "git-006",
+              "macos-003",
+              "text-005",
+              "text-010"
+            ],
+            "standinUp": [
+              "git-002",
+              "macos-009",
+              "text-006",
+              "text-008"
+            ],
+            "standinDown": [
+              "disk-004",
+              "git-009",
+              "macos-010",
+              "network-010",
+              "processes-006"
+            ]
+          }
+        },
+        "smollm3-3b": {
+          "defaultPass": 72,
+          "ablationPass": 71,
+          "delta": -1,
+          "gained": [
+            "disk-011",
+            "git-007",
+            "macos-010",
+            "network-006",
+            "processes-009",
+            "text-002",
+            "text-011"
+          ],
+          "lost": [
+            "archives-002",
+            "files-003",
+            "git-003",
+            "macos-002",
+            "macos-008",
+            "processes-002",
+            "text-009",
+            "text-010"
+          ],
+          "mcnemarP": 1.0,
+          "commandsChanged": 44,
+          "promptsChanged": 96,
+          "direction": "one zero",
+          "overlap": {
+            "coreFlips": 16,
+            "standinFlips": 15,
+            "sharedFlips": 3,
+            "sharedSameDirection": 3,
+            "jaccard": 0.1071,
+            "signedJaccard": 0.1071,
+            "chanceJaccard": 0.0877,
+            "coreUp": [
+              "archives-012",
+              "disk-011",
+              "files-009",
+              "macos-010",
+              "processes-001",
+              "processes-006",
+              "processes-007",
+              "processes-010"
+            ],
+            "coreDown": [
+              "archives-008",
+              "disk-002",
+              "files-004",
+              "git-004",
+              "git-006",
+              "macos-003",
+              "text-005",
+              "text-010"
+            ],
+            "standinUp": [
+              "disk-011",
+              "git-007",
+              "macos-010",
+              "network-006",
+              "processes-009",
+              "text-002",
+              "text-011"
+            ],
+            "standinDown": [
+              "archives-002",
+              "files-003",
+              "git-003",
+              "macos-002",
+              "macos-008",
+              "processes-002",
+              "text-009",
+              "text-010"
+            ]
+          }
+        },
+        "smollm3-3b-open": {
+          "defaultPass": 68,
+          "ablationPass": 72,
+          "delta": 4,
+          "gained": [
+            "disk-011",
+            "files-008",
+            "git-007",
+            "macos-010",
+            "network-006",
+            "processes-009",
+            "text-002",
+            "text-011"
+          ],
+          "lost": [
+            "archives-002",
+            "archives-006",
+            "processes-002",
+            "text-001"
+          ],
+          "mcnemarP": 0.3877,
+          "commandsChanged": 40,
+          "promptsChanged": 96,
+          "direction": "one zero",
+          "overlap": {
+            "coreFlips": 16,
+            "standinFlips": 12,
+            "sharedFlips": 2,
+            "sharedSameDirection": 2,
+            "jaccard": 0.0769,
+            "signedJaccard": 0.0769,
+            "chanceJaccard": 0.0769,
+            "coreUp": [
+              "archives-012",
+              "disk-011",
+              "files-009",
+              "macos-010",
+              "processes-001",
+              "processes-006",
+              "processes-007",
+              "processes-010"
+            ],
+            "coreDown": [
+              "archives-008",
+              "disk-002",
+              "files-004",
+              "git-004",
+              "git-006",
+              "macos-003",
+              "text-005",
+              "text-010"
+            ],
+            "standinUp": [
+              "disk-011",
+              "files-008",
+              "git-007",
+              "macos-010",
+              "network-006",
+              "processes-009",
+              "text-002",
+              "text-011"
+            ],
+            "standinDown": [
+              "archives-002",
+              "archives-006",
+              "processes-002",
+              "text-001"
+            ]
+          }
+        }
+      },
+      "perturbed": {
+        "core": {
+          "defaultPassAt1Mean": 68.0,
+          "ablationPassAt1Mean": 68.0,
+          "delta": 0.0,
+          "ablationPerRun": [
+            67,
+            70,
+            67
+          ],
+          "ablationPassAllRuns": 59,
+          "defaultPassAllRuns": 61,
+          "up": [
+            "archives-012",
+            "disk-004",
+            "disk-011",
+            "files-009",
+            "git-008",
+            "macos-010",
+            "network-012",
+            "processes-001",
+            "processes-002",
+            "processes-006",
+            "processes-007"
+          ],
+          "down": [
+            "archives-003",
+            "archives-008",
+            "disk-002",
+            "files-004",
+            "git-004",
+            "git-006",
+            "macos-003",
+            "text-005",
+            "text-010"
+          ],
+          "mcnemarP": 0.8238,
+          "significant": false,
+          "stableRegressions": [
+            "macos-003"
+          ],
+          "gateFails": true,
+          "mcnemarHolmP": 1.0
+        },
+        "qwen3-4b": {
+          "defaultPassAt1Mean": 81.67,
+          "ablationPassAt1Mean": 80.33,
+          "delta": -1.33,
+          "ablationPerRun": [
+            80,
+            80,
+            81
+          ],
+          "ablationPassAllRuns": 76,
+          "defaultPassAllRuns": 77,
+          "up": [
+            "archives-011",
+            "disk-012",
+            "git-002",
+            "macos-009",
+            "network-006",
+            "text-006",
+            "text-008"
+          ],
+          "down": [
+            "disk-004",
+            "files-001",
+            "git-009",
+            "macos-010",
+            "network-010",
+            "processes-006",
+            "text-005"
+          ],
+          "mcnemarP": 1.0,
+          "significant": false,
+          "stableRegressions": [
+            "macos-010",
+            "processes-006"
+          ],
+          "gateFails": true,
+          "direction": "one zero",
+          "overlap": {
+            "coreFlips": 20,
+            "standinFlips": 14,
+            "sharedFlips": 4,
+            "sharedSameDirection": 1,
+            "jaccard": 0.1333,
+            "signedJaccard": 0.0333,
+            "chanceJaccard": 0.0938,
+            "coreUp": [
+              "archives-012",
+              "disk-004",
+              "disk-011",
+              "files-009",
+              "git-008",
+              "macos-010",
+              "network-012",
+              "processes-001",
+              "processes-002",
+              "processes-006",
+              "processes-007"
+            ],
+            "coreDown": [
+              "archives-003",
+              "archives-008",
+              "disk-002",
+              "files-004",
+              "git-004",
+              "git-006",
+              "macos-003",
+              "text-005",
+              "text-010"
+            ],
+            "standinUp": [
+              "archives-011",
+              "disk-012",
+              "git-002",
+              "macos-009",
+              "network-006",
+              "text-006",
+              "text-008"
+            ],
+            "standinDown": [
+              "disk-004",
+              "files-001",
+              "git-009",
+              "macos-010",
+              "network-010",
+              "processes-006",
+              "text-005"
+            ]
+          },
+          "interaction": {
+            "coreMinusStandin": 1.33,
+            "ci95": [
+              -5.67,
+              8.33
+            ],
+            "casesDiffering": 30,
+            "signflipP": 0.7767,
+            "detectable80": 9.6,
+            "holmP": 1.0
+          },
+          "mcnemarHolmP": 1.0
+        },
+        "smollm3-3b": {
+          "defaultPassAt1Mean": 73.67,
+          "ablationPassAt1Mean": 72.33,
+          "delta": -1.33,
+          "ablationPerRun": [
+            71,
+            70,
+            76
+          ],
+          "ablationPassAllRuns": 66,
+          "defaultPassAllRuns": 67,
+          "up": [
+            "archives-001",
+            "disk-011",
+            "files-008",
+            "files-012",
+            "git-007",
+            "macos-010",
+            "network-006",
+            "processes-009",
+            "text-002",
+            "text-011"
+          ],
+          "down": [
+            "archives-002",
+            "archives-006",
+            "files-003",
+            "git-003",
+            "git-008",
+            "macos-002",
+            "macos-008",
+            "processes-001",
+            "processes-002",
+            "processes-006",
+            "processes-007",
+            "text-001",
+            "text-009",
+            "text-010"
+          ],
+          "mcnemarP": 0.5413,
+          "significant": false,
+          "stableRegressions": [
+            "files-003",
+            "macos-008",
+            "text-009"
+          ],
+          "gateFails": true,
+          "direction": "one zero",
+          "overlap": {
+            "coreFlips": 20,
+            "standinFlips": 24,
+            "sharedFlips": 8,
+            "sharedSameDirection": 3,
+            "jaccard": 0.2222,
+            "signedJaccard": 0.0833,
+            "chanceJaccard": 0.1282,
+            "coreUp": [
+              "archives-012",
+              "disk-004",
+              "disk-011",
+              "files-009",
+              "git-008",
+              "macos-010",
+              "network-012",
+              "processes-001",
+              "processes-002",
+              "processes-006",
+              "processes-007"
+            ],
+            "coreDown": [
+              "archives-003",
+              "archives-008",
+              "disk-002",
+              "files-004",
+              "git-004",
+              "git-006",
+              "macos-003",
+              "text-005",
+              "text-010"
+            ],
+            "standinUp": [
+              "archives-001",
+              "disk-011",
+              "files-008",
+              "files-012",
+              "git-007",
+              "macos-010",
+              "network-006",
+              "processes-009",
+              "text-002",
+              "text-011"
+            ],
+            "standinDown": [
+              "archives-002",
+              "archives-006",
+              "files-003",
+              "git-003",
+              "git-008",
+              "macos-002",
+              "macos-008",
+              "processes-001",
+              "processes-002",
+              "processes-006",
+              "processes-007",
+              "text-001",
+              "text-009",
+              "text-010"
+            ]
+          },
+          "interaction": {
+            "coreMinusStandin": 1.33,
+            "ci95": [
+              -6.0,
+              9.0
+            ],
+            "casesDiffering": 35,
+            "signflipP": 0.7962,
+            "detectable80": 10.7,
+            "holmP": 1.0
+          },
+          "mcnemarHolmP": 1.0
+        },
+        "smollm3-3b-open": {
+          "defaultPassAt1Mean": 71.0,
+          "ablationPassAt1Mean": 72.33,
+          "delta": 1.33,
+          "ablationPerRun": [
+            72,
+            71,
+            74
+          ],
+          "ablationPassAllRuns": 69,
+          "defaultPassAllRuns": 64,
+          "up": [
+            "disk-008",
+            "disk-011",
+            "files-008",
+            "files-012",
+            "git-007",
+            "macos-010",
+            "network-006",
+            "processes-009",
+            "text-002",
+            "text-011"
+          ],
+          "down": [
+            "archives-001",
+            "archives-002",
+            "archives-006",
+            "files-003",
+            "git-003",
+            "network-012",
+            "processes-001",
+            "processes-002",
+            "processes-006",
+            "processes-007",
+            "text-001",
+            "text-009",
+            "text-010"
+          ],
+          "mcnemarP": 0.6776,
+          "significant": false,
+          "stableRegressions": [
+            "archives-006"
+          ],
+          "gateFails": true,
+          "direction": "one zero",
+          "overlap": {
+            "coreFlips": 20,
+            "standinFlips": 23,
+            "sharedFlips": 8,
+            "sharedSameDirection": 3,
+            "jaccard": 0.2286,
+            "signedJaccard": 0.0857,
+            "chanceJaccard": 0.1254,
+            "coreUp": [
+              "archives-012",
+              "disk-004",
+              "disk-011",
+              "files-009",
+              "git-008",
+              "macos-010",
+              "network-012",
+              "processes-001",
+              "processes-002",
+              "processes-006",
+              "processes-007"
+            ],
+            "coreDown": [
+              "archives-003",
+              "archives-008",
+              "disk-002",
+              "files-004",
+              "git-004",
+              "git-006",
+              "macos-003",
+              "text-005",
+              "text-010"
+            ],
+            "standinUp": [
+              "disk-008",
+              "disk-011",
+              "files-008",
+              "files-012",
+              "git-007",
+              "macos-010",
+              "network-006",
+              "processes-009",
+              "text-002",
+              "text-011"
+            ],
+            "standinDown": [
+              "archives-001",
+              "archives-002",
+              "archives-006",
+              "files-003",
+              "git-003",
+              "network-012",
+              "processes-001",
+              "processes-002",
+              "processes-006",
+              "processes-007",
+              "text-001",
+              "text-009",
+              "text-010"
+            ]
+          },
+          "interaction": {
+            "coreMinusStandin": -1.33,
+            "ci95": [
+              -8.67,
+              6.0
+            ],
+            "casesDiffering": 35,
+            "signflipP": 0.7962,
+            "detectable80": 10.7,
+            "holmP": null
+          },
+          "mcnemarHolmP": 1.0
+        }
+      }
+    },
+    "nosyn": {
+      "name": "synonyms off",
+      "pinned": {
+        "core": {
+          "defaultPass": 67,
+          "ablationPass": 69,
+          "delta": 2,
+          "gained": [
+            "archives-012",
+            "macos-010",
+            "processes-007",
+            "processes-009",
+            "processes-010"
+          ],
+          "lost": [
+            "disk-003",
+            "git-004",
+            "git-012"
+          ],
+          "mcnemarP": 0.7266,
+          "commandsChanged": 32,
+          "promptsChanged": 82
+        },
+        "qwen3-4b": {
+          "defaultPass": 81,
+          "ablationPass": 80,
+          "delta": -1,
+          "gained": [
+            "archives-008",
+            "git-011",
+            "processes-009"
+          ],
+          "lost": [
+            "git-006",
+            "git-008",
+            "git-010",
+            "network-001"
+          ],
+          "mcnemarP": 1.0,
+          "commandsChanged": 29,
+          "promptsChanged": 82,
+          "direction": "opposite",
+          "overlap": {
+            "coreFlips": 8,
+            "standinFlips": 7,
+            "sharedFlips": 1,
+            "sharedSameDirection": 1,
+            "jaccard": 0.0714,
+            "signedJaccard": 0.0714,
+            "chanceJaccard": 0.0405,
+            "coreUp": [
+              "archives-012",
+              "macos-010",
+              "processes-007",
+              "processes-009",
+              "processes-010"
+            ],
+            "coreDown": [
+              "disk-003",
+              "git-004",
+              "git-012"
+            ],
+            "standinUp": [
+              "archives-008",
+              "git-011",
+              "processes-009"
+            ],
+            "standinDown": [
+              "git-006",
+              "git-008",
+              "git-010",
+              "network-001"
+            ]
+          }
+        },
+        "smollm3-3b": {
+          "defaultPass": 72,
+          "ablationPass": 72,
+          "delta": 0,
+          "gained": [
+            "archives-006",
+            "macos-005",
+            "processes-009"
+          ],
+          "lost": [
+            "files-003",
+            "files-008",
+            "text-001"
+          ],
+          "mcnemarP": 1.0,
+          "commandsChanged": 27,
+          "promptsChanged": 82,
+          "direction": "one zero",
+          "overlap": {
+            "coreFlips": 8,
+            "standinFlips": 6,
+            "sharedFlips": 1,
+            "sharedSameDirection": 1,
+            "jaccard": 0.0769,
+            "signedJaccard": 0.0769,
+            "chanceJaccard": 0.037,
+            "coreUp": [
+              "archives-012",
+              "macos-010",
+              "processes-007",
+              "processes-009",
+              "processes-010"
+            ],
+            "coreDown": [
+              "disk-003",
+              "git-004",
+              "git-012"
+            ],
+            "standinUp": [
+              "archives-006",
+              "macos-005",
+              "processes-009"
+            ],
+            "standinDown": [
+              "files-003",
+              "files-008",
+              "text-001"
+            ]
+          }
+        },
+        "smollm3-3b-open": {
+          "defaultPass": 68,
+          "ablationPass": 71,
+          "delta": 3,
+          "gained": [
+            "git-003",
+            "macos-005",
+            "macos-008",
+            "processes-009"
+          ],
+          "lost": [
+            "text-001"
+          ],
+          "mcnemarP": 0.375,
+          "commandsChanged": 26,
+          "promptsChanged": 82,
+          "direction": "same",
+          "overlap": {
+            "coreFlips": 8,
+            "standinFlips": 5,
+            "sharedFlips": 1,
+            "sharedSameDirection": 1,
+            "jaccard": 0.0833,
+            "signedJaccard": 0.0833,
+            "chanceJaccard": 0.0331,
+            "coreUp": [
+              "archives-012",
+              "macos-010",
+              "processes-007",
+              "processes-009",
+              "processes-010"
+            ],
+            "coreDown": [
+              "disk-003",
+              "git-004",
+              "git-012"
+            ],
+            "standinUp": [
+              "git-003",
+              "macos-005",
+              "macos-008",
+              "processes-009"
+            ],
+            "standinDown": [
+              "text-001"
+            ]
+          }
+        }
+      },
+      "perturbed": {
+        "core": {
+          "defaultPassAt1Mean": 68.0,
+          "ablationPassAt1Mean": 67.0,
+          "delta": -1.0,
+          "ablationPerRun": [
+            69,
+            68,
+            64
+          ],
+          "ablationPassAllRuns": 57,
+          "defaultPassAllRuns": 61,
+          "up": [
+            "archives-012",
+            "git-006",
+            "macos-010",
+            "network-012",
+            "processes-007",
+            "processes-009",
+            "processes-010",
+            "text-009"
+          ],
+          "down": [
+            "archives-003",
+            "disk-003",
+            "disk-010",
+            "files-009",
+            "git-002",
+            "git-004",
+            "git-008",
+            "git-012",
+            "network-007",
+            "processes-006"
+          ],
+          "mcnemarP": 0.8145,
+          "significant": false,
+          "stableRegressions": [],
+          "gateFails": false,
+          "mcnemarHolmP": 1.0
+        },
+        "qwen3-4b": {
+          "defaultPassAt1Mean": 81.67,
+          "ablationPassAt1Mean": 83.0,
+          "delta": 1.33,
+          "ablationPerRun": [
+            80,
+            85,
+            84
+          ],
+          "ablationPassAllRuns": 75,
+          "defaultPassAllRuns": 77,
+          "up": [
+            "archives-008",
+            "archives-011",
+            "git-011",
+            "network-006",
+            "processes-009",
+            "text-004"
+          ],
+          "down": [
+            "git-006",
+            "git-008",
+            "git-010",
+            "network-001"
+          ],
+          "mcnemarP": 0.7539,
+          "significant": false,
+          "stableRegressions": [],
+          "gateFails": false,
+          "direction": "opposite",
+          "overlap": {
+            "coreFlips": 18,
+            "standinFlips": 10,
+            "sharedFlips": 3,
+            "sharedSameDirection": 2,
+            "jaccard": 0.12,
+            "signedJaccard": 0.08,
+            "chanceJaccard": 0.0718,
+            "coreUp": [
+              "archives-012",
+              "git-006",
+              "macos-010",
+              "network-012",
+              "processes-007",
+              "processes-009",
+              "processes-010",
+              "text-009"
+            ],
+            "coreDown": [
+              "archives-003",
+              "disk-003",
+              "disk-010",
+              "files-009",
+              "git-002",
+              "git-004",
+              "git-008",
+              "git-012",
+              "network-007",
+              "processes-006"
+            ],
+            "standinUp": [
+              "archives-008",
+              "archives-011",
+              "git-011",
+              "network-006",
+              "processes-009",
+              "text-004"
+            ],
+            "standinDown": [
+              "git-006",
+              "git-008",
+              "git-010",
+              "network-001"
+            ]
+          },
+          "interaction": {
+            "coreMinusStandin": -2.33,
+            "ci95": [
+              -6.33,
+              1.67
+            ],
+            "casesDiffering": 24,
+            "signflipP": 0.3404,
+            "detectable80": 5.8,
+            "holmP": 1.0
+          },
+          "mcnemarHolmP": 1.0
+        },
+        "smollm3-3b": {
+          "defaultPassAt1Mean": 73.67,
+          "ablationPassAt1Mean": 75.67,
+          "delta": 2.0,
+          "ablationPerRun": [
+            72,
+            77,
+            78
+          ],
+          "ablationPassAllRuns": 69,
+          "defaultPassAllRuns": 67,
+          "up": [
+            "archives-001",
+            "archives-006",
+            "disk-004",
+            "files-012",
+            "macos-005",
+            "macos-010",
+            "network-006",
+            "processes-002",
+            "processes-008",
+            "processes-009",
+            "text-011"
+          ],
+          "down": [
+            "disk-011",
+            "files-003",
+            "git-010",
+            "processes-006",
+            "processes-007"
+          ],
+          "mcnemarP": 0.2101,
+          "significant": false,
+          "stableRegressions": [],
+          "gateFails": false,
+          "direction": "opposite",
+          "overlap": {
+            "coreFlips": 18,
+            "standinFlips": 16,
+            "sharedFlips": 4,
+            "sharedSameDirection": 3,
+            "jaccard": 0.1333,
+            "signedJaccard": 0.1,
+            "chanceJaccard": 0.0968,
+            "coreUp": [
+              "archives-012",
+              "git-006",
+              "macos-010",
+              "network-012",
+              "processes-007",
+              "processes-009",
+              "processes-010",
+              "text-009"
+            ],
+            "coreDown": [
+              "archives-003",
+              "disk-003",
+              "disk-010",
+              "files-009",
+              "git-002",
+              "git-004",
+              "git-008",
+              "git-012",
+              "network-007",
+              "processes-006"
+            ],
+            "standinUp": [
+              "archives-001",
+              "archives-006",
+              "disk-004",
+              "files-012",
+              "macos-005",
+              "macos-010",
+              "network-006",
+              "processes-002",
+              "processes-008",
+              "processes-009",
+              "text-011"
+            ],
+            "standinDown": [
+              "disk-011",
+              "files-003",
+              "git-010",
+              "processes-006",
+              "processes-007"
+            ]
+          },
+          "interaction": {
+            "coreMinusStandin": -3.0,
+            "ci95": [
+              -8.0,
+              1.67
+            ],
+            "casesDiffering": 29,
+            "signflipP": 0.2942,
+            "detectable80": 7.0,
+            "holmP": 1.0
+          },
+          "mcnemarHolmP": 0.6303
+        },
+        "smollm3-3b-open": {
+          "defaultPassAt1Mean": 71.0,
+          "ablationPassAt1Mean": 73.67,
+          "delta": 2.67,
+          "ablationPerRun": [
+            71,
+            75,
+            75
+          ],
+          "ablationPassAllRuns": 65,
+          "defaultPassAllRuns": 64,
+          "up": [
+            "archives-011",
+            "disk-004",
+            "files-012",
+            "git-003",
+            "git-008",
+            "macos-005",
+            "macos-008",
+            "macos-010",
+            "processes-008",
+            "processes-009",
+            "text-001",
+            "text-011"
+          ],
+          "down": [
+            "disk-011",
+            "files-003",
+            "git-010",
+            "macos-011",
+            "processes-002",
+            "processes-006",
+            "processes-007"
+          ],
+          "mcnemarP": 0.3593,
+          "significant": false,
+          "stableRegressions": [],
+          "gateFails": false,
+          "direction": "opposite",
+          "overlap": {
+            "coreFlips": 18,
+            "standinFlips": 19,
+            "sharedFlips": 5,
+            "sharedSameDirection": 3,
+            "jaccard": 0.1562,
+            "signedJaccard": 0.0938,
+            "chanceJaccard": 0.1065,
+            "coreUp": [
+              "archives-012",
+              "git-006",
+              "macos-010",
+              "network-012",
+              "processes-007",
+              "processes-009",
+              "processes-010",
+              "text-009"
+            ],
+            "coreDown": [
+              "archives-003",
+              "disk-003",
+              "disk-010",
+              "files-009",
+              "git-002",
+              "git-004",
+              "git-008",
+              "git-012",
+              "network-007",
+              "processes-006"
+            ],
+            "standinUp": [
+              "archives-011",
+              "disk-004",
+              "files-012",
+              "git-003",
+              "git-008",
+              "macos-005",
+              "macos-008",
+              "macos-010",
+              "processes-008",
+              "processes-009",
+              "text-001",
+              "text-011"
+            ],
+            "standinDown": [
+              "disk-011",
+              "files-003",
+              "git-010",
+              "macos-011",
+              "processes-002",
+              "processes-006",
+              "processes-007"
+            ]
+          },
+          "interaction": {
+            "coreMinusStandin": -3.67,
+            "ci95": [
+              -8.67,
+              1.67
+            ],
+            "casesDiffering": 31,
+            "signflipP": 0.2253,
+            "detectable80": 7.6,
+            "holmP": null
+          },
+          "mcnemarHolmP": 1.0
+        }
+      }
+    },
+    "k6": {
+      "name": "examples k=6",
+      "pinned": {
+        "core": {
+          "defaultPass": 67,
+          "ablationPass": 59,
+          "delta": -8,
+          "gained": [
+            "processes-009"
+          ],
+          "lost": [
+            "archives-008",
+            "disk-003",
+            "files-001",
+            "git-008",
+            "git-012",
+            "macos-008",
+            "macos-011",
+            "network-003",
+            "processes-004"
+          ],
+          "mcnemarP": 0.0215,
+          "commandsChanged": 38,
+          "promptsChanged": 96
+        },
+        "qwen3-4b": {
+          "defaultPass": 81,
+          "ablationPass": 81,
+          "delta": 0,
+          "gained": [
+            "processes-009"
+          ],
+          "lost": [
+            "macos-010"
+          ],
+          "mcnemarP": 1.0,
+          "commandsChanged": 20,
+          "promptsChanged": 96,
+          "direction": "one zero",
+          "overlap": {
+            "coreFlips": 10,
+            "standinFlips": 2,
+            "sharedFlips": 1,
+            "sharedSameDirection": 1,
+            "jaccard": 0.0909,
+            "signedJaccard": 0.0909,
+            "chanceJaccard": 0.0177,
+            "coreUp": [
+              "processes-009"
+            ],
+            "coreDown": [
+              "archives-008",
+              "disk-003",
+              "files-001",
+              "git-008",
+              "git-012",
+              "macos-008",
+              "macos-011",
+              "network-003",
+              "processes-004"
+            ],
+            "standinUp": [
+              "processes-009"
+            ],
+            "standinDown": [
+              "macos-010"
+            ]
+          }
+        },
+        "smollm3-3b": {
+          "defaultPass": 72,
+          "ablationPass": 77,
+          "delta": 5,
+          "gained": [
+            "archives-006",
+            "archives-008",
+            "macos-005",
+            "processes-009",
+            "text-011"
+          ],
+          "lost": [],
+          "mcnemarP": 0.0625,
+          "commandsChanged": 25,
+          "promptsChanged": 96,
+          "direction": "opposite",
+          "overlap": {
+            "coreFlips": 10,
+            "standinFlips": 5,
+            "sharedFlips": 2,
+            "sharedSameDirection": 1,
+            "jaccard": 0.1538,
+            "signedJaccard": 0.0769,
+            "chanceJaccard": 0.036,
+            "coreUp": [
+              "processes-009"
+            ],
+            "coreDown": [
+              "archives-008",
+              "disk-003",
+              "files-001",
+              "git-008",
+              "git-012",
+              "macos-008",
+              "macos-011",
+              "network-003",
+              "processes-004"
+            ],
+            "standinUp": [
+              "archives-006",
+              "archives-008",
+              "macos-005",
+              "processes-009",
+              "text-011"
+            ],
+            "standinDown": []
+          }
+        },
+        "smollm3-3b-open": {
+          "defaultPass": 68,
+          "ablationPass": 74,
+          "delta": 6,
+          "gained": [
+            "archives-008",
+            "files-003",
+            "git-003",
+            "macos-005",
+            "macos-008",
+            "processes-009",
+            "text-009",
+            "text-011"
+          ],
+          "lost": [
+            "processes-006",
+            "text-005"
+          ],
+          "mcnemarP": 0.1094,
+          "commandsChanged": 27,
+          "promptsChanged": 96,
+          "direction": "opposite",
+          "overlap": {
+            "coreFlips": 10,
+            "standinFlips": 10,
+            "sharedFlips": 3,
+            "sharedSameDirection": 1,
+            "jaccard": 0.1765,
+            "signedJaccard": 0.0588,
+            "chanceJaccard": 0.0549,
+            "coreUp": [
+              "processes-009"
+            ],
+            "coreDown": [
+              "archives-008",
+              "disk-003",
+              "files-001",
+              "git-008",
+              "git-012",
+              "macos-008",
+              "macos-011",
+              "network-003",
+              "processes-004"
+            ],
+            "standinUp": [
+              "archives-008",
+              "files-003",
+              "git-003",
+              "macos-005",
+              "macos-008",
+              "processes-009",
+              "text-009",
+              "text-011"
+            ],
+            "standinDown": [
+              "processes-006",
+              "text-005"
+            ]
+          }
+        }
+      },
+      "perturbed": {
+        "core": {
+          "defaultPassAt1Mean": 68.0,
+          "ablationPassAt1Mean": 64.33,
+          "delta": -3.67,
+          "ablationPerRun": [
+            59,
+            64,
+            70
+          ],
+          "ablationPassAllRuns": 53,
+          "defaultPassAllRuns": 61,
+          "up": [
+            "files-010",
+            "git-006",
+            "macos-004",
+            "network-012",
+            "processes-002",
+            "processes-007",
+            "processes-009"
+          ],
+          "down": [
+            "archives-003",
+            "archives-008",
+            "archives-009",
+            "disk-003",
+            "disk-010",
+            "files-001",
+            "files-003",
+            "git-008",
+            "git-010",
+            "git-012",
+            "macos-008",
+            "macos-011",
+            "network-003",
+            "processes-001",
+            "processes-004",
+            "processes-006",
+            "processes-010",
+            "text-001",
+            "text-005"
+          ],
+          "mcnemarP": 0.029,
+          "significant": true,
+          "stableRegressions": [],
+          "gateFails": true,
+          "mcnemarHolmP": 0.116
+        },
+        "qwen3-4b": {
+          "defaultPassAt1Mean": 81.67,
+          "ablationPassAt1Mean": 82.33,
+          "delta": 0.67,
+          "ablationPerRun": [
+            81,
+            83,
+            83
+          ],
+          "ablationPassAllRuns": 79,
+          "defaultPassAllRuns": 77,
+          "up": [
+            "archives-008",
+            "archives-011",
+            "disk-012",
+            "network-006",
+            "processes-009"
+          ],
+          "down": [
+            "disk-004",
+            "git-002",
+            "git-007",
+            "macos-010"
+          ],
+          "mcnemarP": 1.0,
+          "significant": false,
+          "stableRegressions": [
+            "macos-010"
+          ],
+          "gateFails": true,
+          "direction": "opposite",
+          "overlap": {
+            "coreFlips": 26,
+            "standinFlips": 9,
+            "sharedFlips": 2,
+            "sharedSameDirection": 1,
+            "jaccard": 0.0606,
+            "signedJaccard": 0.0303,
+            "chanceJaccard": 0.0749,
+            "coreUp": [
+              "files-010",
+              "git-006",
+              "macos-004",
+              "network-012",
+              "processes-002",
+              "processes-007",
+              "processes-009"
+            ],
+            "coreDown": [
+              "archives-003",
+              "archives-008",
+              "archives-009",
+              "disk-003",
+              "disk-010",
+              "files-001",
+              "files-003",
+              "git-008",
+              "git-010",
+              "git-012",
+              "macos-008",
+              "macos-011",
+              "network-003",
+              "processes-001",
+              "processes-004",
+              "processes-006",
+              "processes-010",
+              "text-001",
+              "text-005"
+            ],
+            "standinUp": [
+              "archives-008",
+              "archives-011",
+              "disk-012",
+              "network-006",
+              "processes-009"
+            ],
+            "standinDown": [
+              "disk-004",
+              "git-002",
+              "git-007",
+              "macos-010"
+            ]
+          },
+          "interaction": {
+            "coreMinusStandin": -4.33,
+            "ci95": [
+              -9.33,
+              0.33
+            ],
+            "casesDiffering": 33,
+            "signflipP": 0.1053,
+            "detectable80": 6.9,
+            "holmP": 0.6318
+          },
+          "mcnemarHolmP": 1.0
+        },
+        "smollm3-3b": {
+          "defaultPassAt1Mean": 73.67,
+          "ablationPassAt1Mean": 77.0,
+          "delta": 3.33,
+          "ablationPerRun": [
+            77,
+            78,
+            76
+          ],
+          "ablationPassAllRuns": 67,
+          "defaultPassAllRuns": 67,
+          "up": [
+            "archives-008",
+            "files-008",
+            "files-012",
+            "git-007",
+            "macos-005",
+            "macos-010",
+            "network-012",
+            "processes-001",
+            "processes-008",
+            "processes-009",
+            "text-006",
+            "text-011"
+          ],
+          "down": [
+            "disk-011",
+            "macos-008",
+            "macos-009",
+            "text-010"
+          ],
+          "mcnemarP": 0.0768,
+          "significant": false,
+          "stableRegressions": [],
+          "gateFails": false,
+          "direction": "opposite",
+          "overlap": {
+            "coreFlips": 26,
+            "standinFlips": 16,
+            "sharedFlips": 5,
+            "sharedSameDirection": 3,
+            "jaccard": 0.1351,
+            "signedJaccard": 0.0811,
+            "chanceJaccard": 0.115,
+            "coreUp": [
+              "files-010",
+              "git-006",
+              "macos-004",
+              "network-012",
+              "processes-002",
+              "processes-007",
+              "processes-009"
+            ],
+            "coreDown": [
+              "archives-003",
+              "archives-008",
+              "archives-009",
+              "disk-003",
+              "disk-010",
+              "files-001",
+              "files-003",
+              "git-008",
+              "git-010",
+              "git-012",
+              "macos-008",
+              "macos-011",
+              "network-003",
+              "processes-001",
+              "processes-004",
+              "processes-006",
+              "processes-010",
+              "text-001",
+              "text-005"
+            ],
+            "standinUp": [
+              "archives-008",
+              "files-008",
+              "files-012",
+              "git-007",
+              "macos-005",
+              "macos-010",
+              "network-012",
+              "processes-001",
+              "processes-008",
+              "processes-009",
+              "text-006",
+              "text-011"
+            ],
+            "standinDown": [
+              "disk-011",
+              "macos-008",
+              "macos-009",
+              "text-010"
+            ]
+          },
+          "interaction": {
+            "coreMinusStandin": -7.0,
+            "ci95": [
+              -11.67,
+              -2.0
+            ],
+            "casesDiffering": 34,
+            "signflipP": 0.0066,
+            "detectable80": 7.0,
+            "holmP": 0.0528
+          },
+          "mcnemarHolmP": 0.3072
+        },
+        "smollm3-3b-open": {
+          "defaultPassAt1Mean": 71.0,
+          "ablationPassAt1Mean": 77.33,
+          "delta": 6.33,
+          "ablationPerRun": [
+            74,
+            80,
+            78
+          ],
+          "ablationPassAllRuns": 66,
+          "defaultPassAllRuns": 64,
+          "up": [
+            "archives-001",
+            "archives-008",
+            "archives-011",
+            "disk-008",
+            "files-003",
+            "files-008",
+            "files-012",
+            "git-003",
+            "git-007",
+            "git-008",
+            "macos-005",
+            "macos-008",
+            "macos-010",
+            "network-012",
+            "processes-001",
+            "processes-008",
+            "processes-009",
+            "text-001",
+            "text-006",
+            "text-009",
+            "text-011"
+          ],
+          "down": [
+            "archives-012",
+            "disk-011",
+            "files-011",
+            "processes-006",
+            "text-004",
+            "text-005"
+          ],
+          "mcnemarP": 0.0059,
+          "significant": true,
+          "stableRegressions": [],
+          "gateFails": false,
+          "direction": "opposite",
+          "overlap": {
+            "coreFlips": 26,
+            "standinFlips": 27,
+            "sharedFlips": 10,
+            "sharedSameDirection": 4,
+            "jaccard": 0.2326,
+            "signedJaccard": 0.093,
+            "chanceJaccard": 0.1601,
+            "coreUp": [
+              "files-010",
+              "git-006",
+              "macos-004",
+              "network-012",
+              "processes-002",
+              "processes-007",
+              "processes-009"
+            ],
+            "coreDown": [
+              "archives-003",
+              "archives-008",
+              "archives-009",
+              "disk-003",
+              "disk-010",
+              "files-001",
+              "files-003",
+              "git-008",
+              "git-010",
+              "git-012",
+              "macos-008",
+              "macos-011",
+              "network-003",
+              "processes-001",
+              "processes-004",
+              "processes-006",
+              "processes-010",
+              "text-001",
+              "text-005"
+            ],
+            "standinUp": [
+              "archives-001",
+              "archives-008",
+              "archives-011",
+              "disk-008",
+              "files-003",
+              "files-008",
+              "files-012",
+              "git-003",
+              "git-007",
+              "git-008",
+              "macos-005",
+              "macos-008",
+              "macos-010",
+              "network-012",
+              "processes-001",
+              "processes-008",
+              "processes-009",
+              "text-001",
+              "text-006",
+              "text-009",
+              "text-011"
+            ],
+            "standinDown": [
+              "archives-012",
+              "disk-011",
+              "files-011",
+              "processes-006",
+              "text-004",
+              "text-005"
+            ]
+          },
+          "interaction": {
+            "coreMinusStandin": -10.0,
+            "ci95": [
+              -15.67,
+              -4.33
+            ],
+            "casesDiffering": 40,
+            "signflipP": 0.0012,
+            "detectable80": 8.7,
+            "holmP": null
+          },
+          "mcnemarHolmP": 0.0236
+        }
+      }
+    }
+  },
+  "corrections": {
+    "mcnemarHolm": {
+      "core": {
+        "k6": 0.116,
+        "k2": 0.1284,
+        "nosyn": 1.0,
+        "minimal": 1.0
+      },
+      "qwen3-4b": {
+        "nosyn": 1.0,
+        "k2": 1.0,
+        "minimal": 1.0,
+        "k6": 1.0
+      },
+      "smollm3-3b": {
+        "k6": 0.3072,
+        "nosyn": 0.6303,
+        "minimal": 1.0,
+        "k2": 1.0
+      },
+      "smollm3-3b-open": {
+        "k6": 0.0236,
+        "nosyn": 1.0,
+        "k2": 1.0,
+        "minimal": 1.0
+      }
+    },
+    "interactionHolm": {
+      "smollm3-3b/k6": 0.0528,
+      "smollm3-3b/k2": 0.5775,
+      "qwen3-4b/k6": 0.6318,
+      "qwen3-4b/k2": 0.7325,
+      "smollm3-3b/nosyn": 1.0,
+      "qwen3-4b/nosyn": 1.0,
+      "qwen3-4b/minimal": 1.0,
+      "smollm3-3b/minimal": 1.0
+    }
+  },
+  "gateAgreement": {
+    "core": {
+      "sameVerdict": 4,
+      "of": 4,
+      "fails": [
+        "k2",
+        "minimal",
+        "k6"
+      ]
+    },
+    "qwen3-4b": {
+      "sameVerdict": 4,
+      "of": 4,
+      "fails": [
+        "k2",
+        "minimal",
+        "k6"
+      ]
+    },
+    "smollm3-3b": {
+      "sameVerdict": 3,
+      "of": 4,
+      "fails": [
+        "k2",
+        "minimal"
+      ]
+    },
+    "smollm3-3b-open": {
+      "sameVerdict": 3,
+      "of": 4,
+      "fails": [
+        "k2",
+        "minimal"
+      ]
+    }
+  },
+  "ablationDirection": {
+    "qwen3-4b": {
+      "rows": [
+        {
+          "ablation": "examples k=2",
+          "coreDelta": -7.0,
+          "coreP": 0.0428,
+          "standinDelta": -0.33,
+          "standinP": 1.0,
+          "direction": "same",
+          "flipJaccard": 0.1579,
+          "chanceJaccard": 0.1104,
+          "interaction": {
+            "coreMinusStandin": -6.67,
+            "ci95": [
+              -14.67,
+              1.67
+            ],
+            "casesDiffering": 37,
+            "signflipP": 0.1465,
+            "detectable80": 12.2,
+            "holmP": 0.7325
+          }
+        },
+        {
+          "ablation": "promptVariant minimal",
+          "coreDelta": 0.0,
+          "coreP": 0.8238,
+          "standinDelta": -1.33,
+          "standinP": 1.0,
+          "direction": "one zero",
+          "flipJaccard": 0.1333,
+          "chanceJaccard": 0.0938,
+          "interaction": {
+            "coreMinusStandin": 1.33,
+            "ci95": [
+              -5.67,
+              8.33
+            ],
+            "casesDiffering": 30,
+            "signflipP": 0.7767,
+            "detectable80": 9.6,
+            "holmP": 1.0
+          }
+        },
+        {
+          "ablation": "synonyms off",
+          "coreDelta": -1.0,
+          "coreP": 0.8145,
+          "standinDelta": 1.33,
+          "standinP": 0.7539,
+          "direction": "opposite",
+          "flipJaccard": 0.12,
+          "chanceJaccard": 0.0718,
+          "interaction": {
+            "coreMinusStandin": -2.33,
+            "ci95": [
+              -6.33,
+              1.67
+            ],
+            "casesDiffering": 24,
+            "signflipP": 0.3404,
+            "detectable80": 5.8,
+            "holmP": 1.0
+          }
+        },
+        {
+          "ablation": "examples k=6",
+          "coreDelta": -3.67,
+          "coreP": 0.029,
+          "standinDelta": 0.67,
+          "standinP": 1.0,
+          "direction": "opposite",
+          "flipJaccard": 0.0606,
+          "chanceJaccard": 0.0749,
+          "interaction": {
+            "coreMinusStandin": -4.33,
+            "ci95": [
+              -9.33,
+              0.33
+            ],
+            "casesDiffering": 33,
+            "signflipP": 0.1053,
+            "detectable80": 6.9,
+            "holmP": 0.6318
+          }
+        }
+      ],
+      "coreSignificantEffects": 2,
+      "detectedSameDirectionAndSignificant": 0
+    },
+    "smollm3-3b": {
+      "rows": [
+        {
+          "ablation": "examples k=2",
+          "coreDelta": -7.0,
+          "coreP": 0.0428,
+          "standinDelta": 0.0,
+          "standinP": 1.0,
+          "direction": "one zero",
+          "flipJaccard": 0.2564,
+          "chanceJaccard": 0.1379,
+          "interaction": {
+            "coreMinusStandin": -7.0,
+            "ci95": [
+              -14.33,
+              0.33
+            ],
+            "casesDiffering": 36,
+            "signflipP": 0.0825,
+            "detectable80": 10.8,
+            "holmP": 0.5775
+          }
+        },
+        {
+          "ablation": "promptVariant minimal",
+          "coreDelta": 0.0,
+          "coreP": 0.8238,
+          "standinDelta": -1.33,
+          "standinP": 0.5413,
+          "direction": "one zero",
+          "flipJaccard": 0.2222,
+          "chanceJaccard": 0.1282,
+          "interaction": {
+            "coreMinusStandin": 1.33,
+            "ci95": [
+              -6.0,
+              9.0
+            ],
+            "casesDiffering": 35,
+            "signflipP": 0.7962,
+            "detectable80": 10.7,
+            "holmP": 1.0
+          }
+        },
+        {
+          "ablation": "synonyms off",
+          "coreDelta": -1.0,
+          "coreP": 0.8145,
+          "standinDelta": 2.0,
+          "standinP": 0.2101,
+          "direction": "opposite",
+          "flipJaccard": 0.1333,
+          "chanceJaccard": 0.0968,
+          "interaction": {
+            "coreMinusStandin": -3.0,
+            "ci95": [
+              -8.0,
+              1.67
+            ],
+            "casesDiffering": 29,
+            "signflipP": 0.2942,
+            "detectable80": 7.0,
+            "holmP": 1.0
+          }
+        },
+        {
+          "ablation": "examples k=6",
+          "coreDelta": -3.67,
+          "coreP": 0.029,
+          "standinDelta": 3.33,
+          "standinP": 0.0768,
+          "direction": "opposite",
+          "flipJaccard": 0.1351,
+          "chanceJaccard": 0.115,
+          "interaction": {
+            "coreMinusStandin": -7.0,
+            "ci95": [
+              -11.67,
+              -2.0
+            ],
+            "casesDiffering": 34,
+            "signflipP": 0.0066,
+            "detectable80": 7.0,
+            "holmP": 0.0528
+          }
+        }
+      ],
+      "coreSignificantEffects": 2,
+      "detectedSameDirectionAndSignificant": 0
+    },
+    "smollm3-3b-open": {
+      "rows": [
+        {
+          "ablation": "examples k=2",
+          "coreDelta": -7.0,
+          "coreP": 0.0428,
+          "standinDelta": 3.0,
+          "standinP": 0.4244,
+          "direction": "opposite",
+          "flipJaccard": 0.2791,
+          "chanceJaccard": 0.1656,
+          "interaction": {
+            "coreMinusStandin": -10.0,
+            "ci95": [
+              -18.0,
+              -2.0
+            ],
+            "casesDiffering": 40,
+            "signflipP": 0.0213,
+            "detectable80": 11.9,
+            "holmP": null
+          }
+        },
+        {
+          "ablation": "promptVariant minimal",
+          "coreDelta": 0.0,
+          "coreP": 0.8238,
+          "standinDelta": 1.33,
+          "standinP": 0.6776,
+          "direction": "one zero",
+          "flipJaccard": 0.2286,
+          "chanceJaccard": 0.1254,
+          "interaction": {
+            "coreMinusStandin": -1.33,
+            "ci95": [
+              -8.67,
+              6.0
+            ],
+            "casesDiffering": 35,
+            "signflipP": 0.7962,
+            "detectable80": 10.7,
+            "holmP": null
+          }
+        },
+        {
+          "ablation": "synonyms off",
+          "coreDelta": -1.0,
+          "coreP": 0.8145,
+          "standinDelta": 2.67,
+          "standinP": 0.3593,
+          "direction": "opposite",
+          "flipJaccard": 0.1562,
+          "chanceJaccard": 0.1065,
+          "interaction": {
+            "coreMinusStandin": -3.67,
+            "ci95": [
+              -8.67,
+              1.67
+            ],
+            "casesDiffering": 31,
+            "signflipP": 0.2253,
+            "detectable80": 7.6,
+            "holmP": null
+          }
+        },
+        {
+          "ablation": "examples k=6",
+          "coreDelta": -3.67,
+          "coreP": 0.029,
+          "standinDelta": 6.33,
+          "standinP": 0.0059,
+          "direction": "opposite",
+          "flipJaccard": 0.2326,
+          "chanceJaccard": 0.1601,
+          "interaction": {
+            "coreMinusStandin": -10.0,
+            "ci95": [
+              -15.67,
+              -4.33
+            ],
+            "casesDiffering": 40,
+            "signflipP": 0.0012,
+            "detectable80": 8.7,
+            "holmP": null
+          }
+        }
+      ],
+      "coreSignificantEffects": 2,
+      "detectedSameDirectionAndSignificant": 0
+    }
+  }
+}

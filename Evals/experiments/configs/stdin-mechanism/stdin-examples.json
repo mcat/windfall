@@ -1,0 +1,23 @@
+{
+  "features": {
+    "untrustedInPrompt": false,
+    "redactSecrets": true,
+    "exactMatchShortcut": false,
+    "rankOneFallback": false,
+    "splitSynonymGroups": false,
+    "fileFolderRanking": false,
+    "broadRetry": false,
+    "mechanicalFixes": false,
+    "exampleRuleV2": false,
+    "dropListingForPaths": false,
+    "flagTable": false,
+    "requestRules": false,
+    "slotCoverage": false,
+    "tldrLibrary": false,
+    "stdinInstruction": false,
+    "stdinNoListing": false,
+    "stdinLint": false,
+    "stdinRepair": false,
+    "stdinExamples": true
+  }
+}

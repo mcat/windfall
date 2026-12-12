@@ -1,0 +1,13 @@
+.build*/
+.swiftpm/
+*.xcodeproj
+.DS_Store
+Evals/runs/
+Evals/.cache/
+.worktrees/
+.lab-bin/
+__pycache__/
+.idea/
+DerivedData/
+xcuserdata/
+*.xcuserstate

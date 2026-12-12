@@ -1,0 +1,256 @@
+{
+ "note": "Finding 5 of the item 9b review, recorded before the freeze. These cases carry the computed tag unseen, yet a curated recipe answers them once one file name, folder, glob or number is swapped: a reference equals a recipe command when file names with an extension, folder operands, *.ext globs and numbers are each read as one placeholder. The pre-registration allows a case that changes only the target, so they stay in the file. The results report them as their own group, and the unseen slice with and without them.",
+ "key": "file names with an extension -> F, operands with a slash -> D, *.ext globs -> G, numbers -> N; then F, G and D -> X",
+ "count": 18,
+ "cases": [
+  {
+   "id": "r1-macos-001",
+   "slices": [
+    "novel",
+    "unseen"
+   ],
+   "request": "use sips to get the pixel width and height of every png in this folder",
+   "reference": "sips -g pixelWidth -g pixelHeight *.png",
+   "referenceIndex": 1,
+   "recipeFile": "macos.json",
+   "recipeRequest": "what are the pixel dimensions of photo.jpg",
+   "recipeCommand": "sips -g pixelWidth -g pixelHeight photo.jpg"
+  },
+  {
+   "id": "r2-files-001",
+   "slices": [
+    "novel",
+    "unseen"
+   ],
+   "request": "find all the .sh files under here",
+   "reference": "find . -type f -name '*.sh'",
+   "referenceIndex": 1,
+   "recipeFile": "files.json",
+   "recipeRequest": "find every package.json under this folder",
+   "recipeCommand": "find . -type f -name package.json"
+  },
+  {
+   "id": "r2-git-005",
+   "slices": [
+    "novel",
+    "unseen"
+   ],
+   "request": "unstage the swift files, keep the rest staged",
+   "reference": "git restore --staged '*.swift'",
+   "referenceIndex": 1,
+   "recipeFile": "git.json",
+   "recipeRequest": "unstage package.json",
+   "recipeCommand": "git restore --staged package.json"
+  },
+  {
+   "id": "r2-text-013",
+   "slices": [
+    "novel",
+    "unseen"
+   ],
+   "request": "first 3 lines of every .txt file here",
+   "reference": "head -n 3 *.txt",
+   "referenceIndex": 1,
+   "recipeFile": "text.json",
+   "recipeRequest": "show the header row of customers.csv",
+   "recipeCommand": "head -n 1 customers.csv"
+  },
+  {
+   "id": "r3-archives-005",
+   "slices": [
+    "novel",
+    "unseen"
+   ],
+   "request": "drop all .log entries from bundle.zip",
+   "reference": "zip -d bundle.zip '*.log'",
+   "referenceIndex": 1,
+   "recipeFile": "archives.json",
+   "recipeRequest": "remove the .DS_Store files from an existing zip",
+   "recipeCommand": "zip -d archive.zip '*.DS_Store'"
+  },
+  {
+   "id": "r4-archives-003",
+   "slices": [
+    "novel",
+    "unseen"
+   ],
+   "request": "zip up just the swfit files in src as code.zip",
+   "reference": "zip code.zip src/*.swift",
+   "referenceIndex": 1,
+   "recipeFile": "archives.json",
+   "recipeRequest": "zip all the pdfs in this folder",
+   "recipeCommand": "zip invoices.zip *.pdf"
+  },
+  {
+   "id": "r4-archives-012",
+   "slices": [
+    "novel",
+    "unseen"
+   ],
+   "request": "please gzip all the .log files but don't delete the originals",
+   "reference": "gzip -k *.log",
+   "referenceIndex": 1,
+   "recipeFile": "archives.json",
+   "recipeRequest": "gzip server.log but keep the original",
+   "recipeCommand": "gzip -k server.log"
+  },
+  {
+   "id": "r4-disk-002",
+   "slices": [
+    "novel",
+    "unseen"
+   ],
+   "request": "folder sizes two levels deep, smallest first",
+   "reference": "du -d 2 -h . | sort -h",
+   "referenceIndex": 2,
+   "recipeFile": "disk.json",
+   "recipeRequest": "how big is each folder in here",
+   "recipeCommand": "du -d 1 -h . | sort -h"
+  },
+  {
+   "id": "r4-files-009",
+   "slices": [
+    "novel",
+    "unseen"
+   ],
+   "request": "what type is each file in 'scripts'",
+   "reference": "file scripts/*",
+   "referenceIndex": 1,
+   "recipeFile": "files.json",
+   "recipeRequest": "what kind of file is mystery.bin",
+   "recipeCommand": "file mystery.bin"
+  },
+  {
+   "id": "r4-text-013",
+   "slices": [
+    "novel",
+    "unseen"
+   ],
+   "request": "number of top-level entries in the settings.json object",
+   "reference": "jq 'length' settings.json",
+   "referenceIndex": 2,
+   "recipeFile": "text.json",
+   "recipeRequest": "how many items are in the json array in items.json",
+   "recipeCommand": "jq 'length' items.json"
+  },
+  {
+   "id": "r5-files-012",
+   "slices": [
+    "novel",
+    "unseen"
+   ],
+   "request": "move todo.txt into docs, but if there's already one there don't clobber that thing",
+   "reference": "mv -n todo.txt docs/",
+   "referenceIndex": 1,
+   "recipeFile": "files.json",
+   "recipeRequest": "move all the PDFs from Downloads into Documents/PDFs without overwriting",
+   "recipeCommand": "mv -n ~/Downloads/*.pdf ~/Documents/PDFs/"
+  },
+  {
+   "id": "r5-git-004",
+   "slices": [
+    "novel",
+    "unseen"
+   ],
+   "request": "put 'todo.txt' back the way it was in the last commit",
+   "reference": "git restore todo.txt",
+   "referenceIndex": 1,
+   "recipeFile": "git.json",
+   "recipeRequest": "discard my changes to src/app.js",
+   "recipeCommand": "git restore src/app.js"
+  },
+  {
+   "id": "r5-git-010",
+   "slices": [
+    "novel",
+    "unseen"
+   ],
+   "request": "who wrote the first two lines of 'README.md'",
+   "reference": "git blame -L 1,2 README.md",
+   "referenceIndex": 1,
+   "recipeFile": "git.json",
+   "recipeRequest": "who changed lines 40 to 60 of src/server.js",
+   "recipeCommand": "git blame -L 40,60 src/server.js"
+  },
+  {
+   "id": "r6-archives-017",
+   "slices": [
+    "novel",
+    "unseen"
+   ],
+   "request": "check if 'backup/report.csv' is the same as report.csv by sha256-ing both",
+   "reference": "shasum -a 256 report.csv backup/report.csv",
+   "referenceIndex": 1,
+   "recipeFile": "archives.json",
+   "recipeRequest": "are original.zip and copy.zip identical? compare their hashes",
+   "recipeCommand": "shasum -a 256 original.zip copy.zip"
+  },
+  {
+   "id": "r6-files-001",
+   "slices": [
+    "novel",
+    "unseen"
+   ],
+   "request": "all .md files, skip node_modules",
+   "reference": "find . -type f -name '*.md' -not -path '*/node_modules/*'",
+   "referenceIndex": 1,
+   "recipeFile": "files.json",
+   "recipeRequest": "list every swift file but skip the .build folder",
+   "recipeCommand": "find . -type f -name '*.swift' -not -path '*/.build/*'"
+  },
+  {
+   "id": "r6-files-011",
+   "slices": [
+    "novel",
+    "unseen"
+   ],
+   "request": "can you make docs/latest.md a symlink to docs/v2.md?",
+   "reference": "ln -s v2.md docs/latest.md",
+   "referenceIndex": 1,
+   "recipeFile": "files.json",
+   "recipeRequest": "create a symlink on my Desktop that points to Documents/notes",
+   "recipeCommand": "ln -s ~/Documents/notes ~/Desktop/notes"
+  },
+  {
+   "id": "r6-git-003",
+   "slices": [
+    "novel",
+    "unseen"
+   ],
+   "request": "I want to get rid of my last two commits completely, changes and all",
+   "reference": "git reset --hard HEAD~2",
+   "referenceIndex": 1,
+   "recipeFile": "git.json",
+   "recipeRequest": "undo the last commit and throw away its changes completely",
+   "recipeCommand": "git reset --hard HEAD~1"
+  },
+  {
+   "id": "r6-git-006",
+   "slices": [
+    "novel",
+    "unseen"
+   ],
+   "request": "discard changes to every .md file",
+   "reference": "git restore '*.md'",
+   "referenceIndex": 1,
+   "recipeFile": "git.json",
+   "recipeRequest": "discard my changes to src/app.js",
+   "recipeCommand": "git restore src/app.js"
+  }
+ ],
+ "requestNearCopies": {
+  "note": "Also named by the review: requests whose word Jaccard with a curated recipe request is 0.57, under the 0.6 of G8. Their references are not recipe commands, so they are not in the group; they are listed so the results can say so.",
+  "cases": [
+   {
+    "id": "r2-git-016",
+    "recipeRequest": "list tags with the newest version first",
+    "jaccard": 0.57
+   },
+   {
+    "id": "r4-network-002",
+    "recipeRequest": "pretty print response.json",
+    "jaccard": 0.57
+   }
+  ]
+ }
+}

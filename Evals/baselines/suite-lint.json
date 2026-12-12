@@ -1,0 +1,294 @@
+{
+  "errors" : [
+
+  ],
+  "gate" : {
+    "failing" : [
+
+    ],
+    "knownFailures" : [
+
+    ],
+    "name" : "recipes-lint-clean",
+    "newFailures" : [
+
+    ],
+    "passed" : true,
+    "rule" : "no recipe command gets a lint error other than a tool missing on this machine",
+    "staleKnownFailures" : [
+
+    ]
+  },
+  "missingTools" : {
+
+  },
+  "notes" : [
+
+  ],
+  "pathCheck" : true,
+  "referenceGate" : {
+    "failing" : [
+
+    ],
+    "knownFailures" : [
+
+    ],
+    "name" : "references-lint-clean",
+    "newFailures" : [
+
+    ],
+    "passed" : true,
+    "rule" : "no dev or test reference gets a lint error other than a tool missing on this machine",
+    "staleKnownFailures" : [
+
+    ]
+  },
+  "run" : {
+    "date" : "2026-11-21T12:08:59Z",
+    "inputs" : [
+      {
+        "count" : 8,
+        "path" : "Sources/WindfallRecall/Recipes",
+        "sha256" : "0415e4cc42717dc141c589226dbcfe7cbd723ce8be63813e0c00ab38ee261297"
+      },
+      {
+        "count" : 96,
+        "path" : "Evals/dev.jsonl",
+        "sha256" : "a5498b4a874ed6e8d6b27791121064614d396af84efff01d0c1fa4560ba9c125"
+      },
+      {
+        "count" : 189,
+        "path" : "Evals/test.jsonl",
+        "sha256" : "a6b538e456f50a8a7fa9497476d0f36504def75217eb9877c31bd68ee0f40e4b"
+      },
+      {
+        "count" : 5,
+        "path" : "Evals/suites/lint-known-failures.txt",
+        "sha256" : "9e053583d20cb6b58799d7d074f2a5a5016e98fee9cd0dc24bf04d2d82d72e0b"
+      }
+    ],
+    "suite" : "lint"
+  },
+  "sources" : [
+    {
+      "commands" : 422,
+      "errorRules" : {
+
+      },
+      "source" : "recipe",
+      "withErrors" : 0,
+      "withWarnings" : 11
+    },
+    {
+      "commands" : 96,
+      "errorRules" : {
+
+      },
+      "source" : "dev",
+      "withErrors" : 0,
+      "withWarnings" : 3
+    },
+    {
+      "commands" : 189,
+      "errorRules" : {
+
+      },
+      "source" : "test",
+      "withErrors" : 0,
+      "withWarnings" : 5
+    }
+  ],
+  "strictPath" : false,
+  "warnings" : [
+    {
+      "command" : "caffeinate -i ./backup.sh",
+      "fixHint" : "check the path, or run it with sh ./backup.sh",
+      "id" : "macos-3b27fc4b",
+      "label" : "don't let the mac sleep while backup.sh runs",
+      "message" : "./backup.sh does not exist or is not executable",
+      "rule" : "missing-path",
+      "severity" : "warning",
+      "source" : "recipe"
+    },
+    {
+      "command" : "dig @8.8.8.8 +short example.com",
+      "fixHint" : "replace example.com with a real value",
+      "id" : "network-58f216f9",
+      "label" : "check what Google's resolver 8.8.8.8 returns for example.com",
+      "message" : "example.com looks like a placeholder",
+      "rule" : "placeholder",
+      "severity" : "warning",
+      "source" : "recipe"
+    },
+    {
+      "command" : "nc -vz -G 5 example.com 443",
+      "fixHint" : "replace example.com with a real value",
+      "id" : "network-c8815dec",
+      "label" : "test if I can reach example.com on port 443, give up after 5 seconds",
+      "message" : "example.com looks like a placeholder",
+      "rule" : "placeholder",
+      "severity" : "warning",
+      "source" : "recipe"
+    },
+    {
+      "command" : "curl -I https://example.com",
+      "fixHint" : "replace example.com with a real value",
+      "id" : "network-27218963",
+      "label" : "show only the response headers for https://example.com",
+      "message" : "example.com looks like a placeholder",
+      "rule" : "placeholder",
+      "severity" : "warning",
+      "source" : "recipe"
+    },
+    {
+      "command" : "curl -s -o /dev/null -w '%{http_code}\\n' https://example.com",
+      "fixHint" : "replace example.com with a real value",
+      "id" : "network-0f5d2576",
+      "label" : "get just the HTTP status code for a URL",
+      "message" : "example.com looks like a placeholder",
+      "rule" : "placeholder",
+      "severity" : "warning",
+      "source" : "recipe"
+    },
+    {
+      "command" : "curl -s -o /dev/null -w 'dns %{time_namelookup}s connect %{time_connect}s tls %{time_appconnect}s first byte %{time_starttransfer}s total %{time_total}s\\n' https://example.com",
+      "fixHint" : "replace example.com with a real value",
+      "id" : "network-fb7015f2",
+      "label" : "how long does https://example.com take to respond",
+      "message" : "example.com looks like a placeholder",
+      "rule" : "placeholder",
+      "severity" : "warning",
+      "source" : "recipe"
+    },
+    {
+      "command" : "curl -H \"Authorization: Bearer $API_TOKEN\" https://api.example.com/v1/me",
+      "fixHint" : "replace example.com with a real value",
+      "id" : "network-a0b04dc5",
+      "label" : "call an API with a bearer token",
+      "message" : "example.com looks like a placeholder",
+      "rule" : "placeholder",
+      "severity" : "warning",
+      "source" : "recipe"
+    },
+    {
+      "command" : "curl -X POST -H 'Content-Type: application/json' -d '{\"name\": \"widget\", \"qty\": 3}' https://api.example.com/v1/items",
+      "fixHint" : "replace example.com with a real value",
+      "id" : "network-e9b21d48",
+      "label" : "POST some JSON to an API endpoint",
+      "message" : "example.com looks like a placeholder",
+      "rule" : "placeholder",
+      "severity" : "warning",
+      "source" : "recipe"
+    },
+    {
+      "command" : "curl -LO https://www.example.com/index.html",
+      "fixHint" : "replace example.com with a real value",
+      "id" : "network-dc5b89ba",
+      "label" : "download a file and keep its name",
+      "message" : "example.com looks like a placeholder",
+      "rule" : "placeholder",
+      "severity" : "warning",
+      "source" : "recipe"
+    },
+    {
+      "command" : "openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | openssl x509 -noout -dates",
+      "fixHint" : "replace example.com with a real value",
+      "id" : "network-ac28ed3f",
+      "label" : "check when the TLS certificate for example.com expires",
+      "message" : "example.com looks like a placeholder",
+      "rule" : "placeholder",
+      "severity" : "warning",
+      "source" : "recipe"
+    },
+    {
+      "command" : "scp -r deploy@web1.example.com:/var/log/nginx ./nginx-logs",
+      "fixHint" : "replace example.com with a real value",
+      "id" : "network-7fccd0ee",
+      "label" : "download the nginx logs folder from the server",
+      "message" : "example.com looks like a placeholder",
+      "rule" : "placeholder",
+      "severity" : "warning",
+      "source" : "recipe"
+    },
+    {
+      "command" : "dig +short api.example.com",
+      "fixHint" : "replace example.com with a real value",
+      "id" : "dev:network-005",
+      "label" : "check if api.example.com resolves",
+      "message" : "example.com looks like a placeholder",
+      "rule" : "placeholder",
+      "severity" : "warning",
+      "source" : "dev"
+    },
+    {
+      "command" : "curl -LO https://example.com/data.csv",
+      "fixHint" : "replace example.com with a real value",
+      "id" : "dev:network-007",
+      "label" : "download https://example.com/data.csv",
+      "message" : "example.com looks like a placeholder",
+      "rule" : "placeholder",
+      "severity" : "warning",
+      "source" : "dev"
+    },
+    {
+      "command" : "nc -z -G 5 example.com 443",
+      "fixHint" : "replace example.com with a real value",
+      "id" : "dev:network-008",
+      "label" : "test if port 443 is open on example.com",
+      "message" : "example.com looks like a placeholder",
+      "rule" : "placeholder",
+      "severity" : "warning",
+      "source" : "dev"
+    },
+    {
+      "command" : "curl -C - -O https://example.com/big.iso",
+      "fixHint" : "replace example.com with a real value",
+      "id" : "test:t-network-005",
+      "label" : "resume the broken download of https://example.com/big.iso",
+      "message" : "example.com looks like a placeholder",
+      "rule" : "placeholder",
+      "severity" : "warning",
+      "source" : "test"
+    },
+    {
+      "command" : "openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | openssl x509 -noout -enddate",
+      "fixHint" : "replace example.com with a real value",
+      "id" : "test:t-network-010",
+      "label" : "when does the ssl cert for example.com expire",
+      "message" : "example.com looks like a placeholder",
+      "rule" : "placeholder",
+      "severity" : "warning",
+      "source" : "test"
+    },
+    {
+      "command" : "ssh -N -L 5433:db.internal:5432 bastion.example.com",
+      "fixHint" : "replace example.com with a real value",
+      "id" : "test:t-network-013",
+      "label" : "tunnel local port 5433 to the postgres on db.internal:5432 through bastion.example.com",
+      "message" : "example.com looks like a placeholder",
+      "rule" : "placeholder",
+      "severity" : "warning",
+      "source" : "test"
+    },
+    {
+      "command" : "curl -s https://api.example.com/users | jq .",
+      "fixHint" : "replace example.com with a real value",
+      "id" : "test:t-network-017",
+      "label" : "fetch https://api.example.com/users and pretty print it",
+      "message" : "example.com looks like a placeholder",
+      "rule" : "placeholder",
+      "severity" : "warning",
+      "source" : "test"
+    },
+    {
+      "command" : "git config user.email me@example.com",
+      "fixHint" : "replace example.com with a real value",
+      "id" : "test:t-git-021",
+      "label" : "set my email to me@example.com just for this repo",
+      "message" : "example.com looks like a placeholder",
+      "rule" : "placeholder",
+      "severity" : "warning",
+      "source" : "test"
+    }
+  ]
+}

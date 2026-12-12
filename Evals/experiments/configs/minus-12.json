@@ -1,0 +1,14 @@
+{
+  "features": {
+    "untrustedInPrompt": true,
+    "redactSecrets": true,
+    "exactMatchShortcut": false,
+    "rankOneFallback": false,
+    "splitSynonymGroups": true,
+    "fileFolderRanking": true,
+    "broadRetry": true,
+    "mechanicalFixes": true,
+    "exampleRuleV2": true,
+    "dropListingForPaths": true
+  }
+}

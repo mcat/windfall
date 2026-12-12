@@ -1,0 +1,15 @@
+# Dependabot for the Swift packages. Only windfall-lab uses them (THIRD_PARTY_NOTICES.md).
+# Version updates cannot bump coreai-models: Package.swift pins it by revision, the one the
+# stand-in models were exported with. Its dependencies (swift-transformers, swift-jinja,
+# xgrammar and the rest) are pinned only in Package.resolved, so they change only through
+# Dependabot security updates. Such a bump also needs CoreAIStandIn.runtimePins
+# (Sources/WindfallCoreAI/CoreAIStandIn.swift) updated, or RuntimePinTests fails.
+# There is no github-actions entry: the repository has no workflows yet, and Dependabot
+# reports an error for that ecosystem when it finds none. Add the entry with the first workflow.
+version: 2
+updates:
+  - package-ecosystem: "swift"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5

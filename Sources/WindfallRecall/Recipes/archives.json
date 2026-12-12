@@ -1,0 +1,618 @@
+[
+  {
+    "request": "zip up the project folder",
+    "command": "zip -r project.zip project",
+    "tags": [
+      "compress",
+      "archive",
+      "recursive",
+      "bundle"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "compress my-app into a zip file so I can email it",
+    "command": "zip -r my-app.zip my-app",
+    "tags": [
+      "archive",
+      "attachment",
+      "send",
+      "recursive"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "zip the project but leave out the .DS_Store junk",
+    "command": "zip -r project.zip project -x '*.DS_Store'",
+    "tags": [
+      "exclude",
+      "finder",
+      "hidden",
+      "clean",
+      "macos"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "zip the project without node_modules or the .git folder",
+    "command": "zip -r project.zip project -x 'project/node_modules/*' 'project/.git/*'",
+    "tags": [
+      "exclude",
+      "skip",
+      "ignore",
+      "dependencies"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "compress a folder the same way Finder's Compress menu does",
+    "command": "ditto -c -k --keepParent project project.zip",
+    "tags": [
+      "ditto",
+      "zip",
+      "archive",
+      "macos",
+      "metadata"
+    ],
+    "risk": "caution",
+    "notes": "Keeps Mac metadata and resource forks the way Finder does."
+  },
+  {
+    "request": "zip My App.app so it still launches after someone unzips it",
+    "command": "ditto -c -k --sequesterRsrc --keepParent 'My App.app' 'My App.zip'",
+    "tags": [
+      "ditto",
+      "bundle",
+      "application",
+      "codesign",
+      "notarize"
+    ],
+    "risk": "caution",
+    "notes": "ditto keeps symlinks and extended attributes inside app bundles. Plain zip -r can break code signatures."
+  },
+  {
+    "request": "make a password protected zip of the secrets folder",
+    "command": "zip -er secrets.zip secrets",
+    "tags": [
+      "encrypt",
+      "encrypted",
+      "lock",
+      "secure"
+    ],
+    "risk": "caution",
+    "notes": "Prompts for the password twice. Zip encryption is weak; use an encrypted disk image for anything sensitive."
+  },
+  {
+    "request": "put taxes-2025.pdf in a zip that needs a password to open",
+    "command": "zip -e taxes-2025.zip taxes-2025.pdf",
+    "tags": [
+      "encrypt",
+      "lock",
+      "secure",
+      "single file"
+    ],
+    "risk": "caution",
+    "notes": "Prompts for the password twice. Zip encryption is weak; use an encrypted disk image for anything sensitive."
+  },
+  {
+    "request": "zip these three files together: report.pdf, summary.xlsx and data.csv",
+    "command": "zip report.zip report.pdf summary.xlsx data.csv",
+    "tags": [
+      "archive",
+      "bundle",
+      "multiple",
+      "combine"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "zip all the pdfs in this folder",
+    "command": "zip invoices.zip *.pdf",
+    "tags": [
+      "archive",
+      "glob",
+      "documents",
+      "wildcard"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "add notes.txt to the existing archive.zip",
+    "command": "zip archive.zip notes.txt",
+    "tags": [
+      "append",
+      "update",
+      "insert"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "zip the logs folder with maximum compression",
+    "command": "zip -r -9 logs.zip logs",
+    "tags": [
+      "smallest",
+      "best",
+      "level",
+      "shrink"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "zip what's inside dist without the dist folder itself at the top",
+    "command": "(cd dist && zip -r ../site.zip .)",
+    "tags": [
+      "contents",
+      "flatten",
+      "top level",
+      "deploy"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "zip each subfolder into its own separate zip file",
+    "command": "for d in */; do zip -rq \"${d%/}.zip\" \"$d\"; done",
+    "tags": [
+      "loop",
+      "batch",
+      "every",
+      "directories"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "remove the .DS_Store files from an existing zip",
+    "command": "zip -d archive.zip '*.DS_Store'",
+    "tags": [
+      "delete",
+      "strip",
+      "clean",
+      "finder"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "split the photos zip into 100 MB pieces",
+    "command": "zip -r -s 100m photos.zip photos",
+    "tags": [
+      "multivolume",
+      "parts",
+      "volumes",
+      "multipart",
+      "chunks"
+    ],
+    "risk": "caution",
+    "notes": "Creates photos.z01, photos.z02 and photos.zip. Keep all parts together to unzip."
+  },
+  {
+    "request": "unzip archive.zip here",
+    "command": "unzip archive.zip",
+    "tags": [
+      "extract",
+      "decompress",
+      "open",
+      "expand"
+    ],
+    "risk": "caution",
+    "notes": "Asks before overwriting files that already exist."
+  },
+  {
+    "request": "extract archive.zip into a folder called archive",
+    "command": "unzip archive.zip -d archive",
+    "tags": [
+      "unpack",
+      "destination",
+      "directory",
+      "decompress"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "unzip fonts.zip to ~/Downloads/fonts",
+    "command": "unzip fonts.zip -d ~/Downloads/fonts",
+    "tags": [
+      "extract",
+      "destination",
+      "directory",
+      "decompress"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "show me what's in archive.zip without extracting it",
+    "command": "unzip -l archive.zip",
+    "tags": [
+      "list",
+      "contents",
+      "peek",
+      "inspect"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "list a zip's contents with permissions, sizes and dates",
+    "command": "zipinfo archive.zip",
+    "tags": [
+      "zipinfo",
+      "detailed",
+      "verbose",
+      "inspect"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "check whether download.zip is corrupted",
+    "command": "unzip -t download.zip",
+    "tags": [
+      "test",
+      "verify",
+      "integrity",
+      "damaged",
+      "broken"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "unzip update.zip into app and overwrite everything without asking",
+    "command": "unzip -o update.zip -d app",
+    "tags": [
+      "force",
+      "replace",
+      "extract"
+    ],
+    "risk": "destructive",
+    "notes": "Replaces existing files with no prompt."
+  },
+  {
+    "request": "pull just README.md out of archive.zip",
+    "command": "unzip archive.zip '*README.md'",
+    "tags": [
+      "extract",
+      "single",
+      "one file",
+      "specific"
+    ],
+    "risk": "caution",
+    "notes": "The pattern matches README.md at any depth in the archive."
+  },
+  {
+    "request": "unzip Archive.zip the way Finder does when you double click it",
+    "command": "ditto -x -k Archive.zip .",
+    "tags": [
+      "ditto",
+      "extract",
+      "metadata",
+      "macos"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "open a password protected zip",
+    "command": "unzip secrets.zip",
+    "tags": [
+      "decrypt",
+      "encrypted",
+      "extract",
+      "passphrase"
+    ],
+    "risk": "caution",
+    "notes": "Prompts for the password. Avoid -P, which leaves the password in shell history."
+  },
+  {
+    "request": "unzip every zip in this folder, each into its own folder",
+    "command": "for f in *.zip; do unzip -q \"$f\" -d \"${f%.zip}\"; done",
+    "tags": [
+      "loop",
+      "batch",
+      "extract",
+      "all"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "make a tar.gz of the project folder",
+    "command": "tar -czf project.tar.gz project",
+    "tags": [
+      "tarball",
+      "gzip",
+      "archive",
+      "compress"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "back up the project to a tar.gz with today's date in the name",
+    "command": "tar -czf \"project-$(date +%Y-%m-%d).tar.gz\" project",
+    "tags": [
+      "backup",
+      "timestamp",
+      "tarball",
+      "dated"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "tar up the project but skip node_modules and .git",
+    "command": "tar --exclude node_modules --exclude .git -czf project.tar.gz project",
+    "tags": [
+      "exclude",
+      "ignore",
+      "tarball",
+      "dependencies"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "make a tarball for a Linux server without those ._ Mac files",
+    "command": "tar --no-mac-metadata -czf project.tar.gz project",
+    "tags": [
+      "appledouble",
+      "portable",
+      "metadata",
+      "clean",
+      "copyfile"
+    ],
+    "risk": "caution",
+    "notes": "Without this, macOS tar adds ._ files that hold extended attributes."
+  },
+  {
+    "request": "extract backup.tar.gz",
+    "command": "tar -xzf backup.tar.gz",
+    "tags": [
+      "untar",
+      "unpack",
+      "decompress",
+      "tarball"
+    ],
+    "risk": "caution",
+    "notes": "Overwrites files with the same name without asking."
+  },
+  {
+    "request": "unpack backup.tar.gz into a folder called restore",
+    "command": "mkdir -p restore && tar -xzf backup.tar.gz -C restore",
+    "tags": [
+      "untar",
+      "destination",
+      "directory",
+      "extract"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "list the files inside backup.tar.gz",
+    "command": "tar -tzf backup.tar.gz",
+    "tags": [
+      "contents",
+      "untar",
+      "peek",
+      "inspect"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "extract a .tar.bz2 file",
+    "command": "tar -xjf data.tar.bz2",
+    "tags": [
+      "bzip2",
+      "untar",
+      "unpack",
+      "decompress"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "unpack this tar.xz, I'm not sure what compression the tarball uses",
+    "command": "tar -xf archive.tar.xz",
+    "tags": [
+      "auto",
+      "detect",
+      "untar",
+      "lzma",
+      "decompress"
+    ],
+    "risk": "caution",
+    "notes": "macOS tar detects gzip, bzip2, xz and zstd on its own."
+  },
+  {
+    "request": "extract the node tarball into ./node without its top-level folder",
+    "command": "mkdir -p node && tar -xzf node-v22.11.0-darwin-arm64.tar.gz -C node --strip-components 1",
+    "tags": [
+      "strip",
+      "flatten",
+      "untar",
+      "prefix"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "get just config.yml out of backup.tar.gz",
+    "command": "tar -xzf backup.tar.gz --include '*config.yml'",
+    "tags": [
+      "single",
+      "one file",
+      "untar",
+      "specific"
+    ],
+    "risk": "caution",
+    "notes": "The pattern matches config.yml at any depth in the archive."
+  },
+  {
+    "request": "make the smallest possible tarball of the project using xz",
+    "command": "tar -cJf project.tar.xz project",
+    "tags": [
+      "lzma",
+      "compress",
+      "best",
+      "archive"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "gzip server.log but keep the original",
+    "command": "gzip -k server.log",
+    "tags": [
+      "compress",
+      "gunzip",
+      "preserve",
+      "single file"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "compress access.log with gzip",
+    "command": "gzip access.log",
+    "tags": [
+      "gunzip",
+      "shrink",
+      "replace"
+    ],
+    "risk": "caution",
+    "notes": "Replaces access.log with access.log.gz. Run gunzip access.log.gz to undo."
+  },
+  {
+    "request": "decompress old.log.gz and keep the .gz file",
+    "command": "gunzip -k old.log.gz",
+    "tags": [
+      "ungzip",
+      "unpack",
+      "gunzip",
+      "extract"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "search a gzipped log for errors without unzipping it",
+    "command": "gzip -dc old.log.gz | grep ERROR",
+    "tags": [
+      "zcat",
+      "grep",
+      "read",
+      "gunzip"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "how much space did gzip save on old.log.gz",
+    "command": "gzip -l old.log.gz",
+    "tags": [
+      "ratio",
+      "compression",
+      "size",
+      "gunzip"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "split bigvideo.mov into 2 GB pieces",
+    "command": "split -b 2g bigvideo.mov bigvideo.mov.part-",
+    "tags": [
+      "chunks",
+      "parts",
+      "large",
+      "fat32",
+      "size"
+    ],
+    "risk": "caution",
+    "notes": "Rejoin with: cat bigvideo.mov.part-* > bigvideo.mov"
+  },
+  {
+    "request": "cut backup.tar.gz into 25MB chunks for upload",
+    "command": "split -b 25m backup.tar.gz backup.tar.gz.part-",
+    "tags": [
+      "split",
+      "parts",
+      "pieces",
+      "size"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "join the split backup.tar.gz parts back into one file",
+    "command": "cat backup.tar.gz.part-* > backup.tar.gz",
+    "tags": [
+      "merge",
+      "combine",
+      "reassemble",
+      "cat"
+    ],
+    "risk": "caution",
+    "notes": "Overwrites backup.tar.gz if it already exists."
+  },
+  {
+    "request": "get the sha256 checksum of macOS-installer.dmg",
+    "command": "shasum -a 256 macOS-installer.dmg",
+    "tags": [
+      "hash",
+      "digest",
+      "verify"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "check ubuntu.iso against the sha256 e27fb562c68419c9f3c83a74431726174e9fbd0a5e917deb4b260f6b4958698b from the website",
+    "command": "echo 'e27fb562c68419c9f3c83a74431726174e9fbd0a5e917deb4b260f6b4958698b  ubuntu.iso' | shasum -a 256 -c",
+    "tags": [
+      "verify",
+      "hash",
+      "compare",
+      "download",
+      "integrity"
+    ],
+    "risk": "safe",
+    "notes": "Paste the expected hash, two spaces, then the file name. Prints OK or FAILED."
+  },
+  {
+    "request": "verify all the files listed in SHA256SUMS",
+    "command": "shasum -a 256 -c SHA256SUMS",
+    "tags": [
+      "check",
+      "checksums",
+      "integrity",
+      "hash"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "save sha256 checksums of all the zips here to a file",
+    "command": "shasum -a 256 *.zip > SHA256SUMS",
+    "tags": [
+      "hash",
+      "manifest",
+      "record"
+    ],
+    "risk": "caution",
+    "notes": "Overwrites SHA256SUMS if it exists."
+  },
+  {
+    "request": "what's the md5 of photo.jpg",
+    "command": "md5 photo.jpg",
+    "tags": [
+      "hash",
+      "md5sum",
+      "checksum",
+      "digest"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "md5 hash of the text hello world",
+    "command": "md5 -s 'hello world'",
+    "tags": [
+      "string",
+      "md5sum",
+      "checksum",
+      "digest"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "are original.zip and copy.zip identical? compare their hashes",
+    "command": "shasum -a 256 original.zip copy.zip",
+    "tags": [
+      "same",
+      "duplicate",
+      "checksum",
+      "match"
+    ],
+    "risk": "safe"
+  }
+]

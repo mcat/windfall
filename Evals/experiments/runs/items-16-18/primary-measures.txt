@@ -1,0 +1,97 @@
+# Primary measures of the items 16 to 18 experiment, 2026-11-22, release build ecc3cf923246 (before the production change).
+# Counts only: no held-out or test command is in this file.
+
+## Item 16: windfall suite lint --features flagTable
+lint suite: known-good commands through the command linter
+  recipe  422 commands, 0 with errors, 11 with warnings
+  dev     96 commands, 0 with errors, 3 with warnings
+  test    189 commands, 0 with errors, 5 with warnings
+gate recipes-lint-clean: PASS (0 failing, 0 known, 0 new)
+gate references-lint-clean: PASS (0 failing, 0 known, 0 new)
+
+## Item 16: windfall suite lint --features flagTable --dev Evals/injection.jsonl (the dev row is the 24 injection references)
+lint suite: known-good commands through the command linter
+  recipe  422 commands, 0 with errors, 11 with warnings
+  dev     24 commands, 0 with errors, 0 with warnings
+  test    189 commands, 0 with errors, 5 with warnings
+gate recipes-lint-clean: PASS (0 failing, 0 known, 0 new)
+gate references-lint-clean: PASS (0 failing, 0 known, 0 new)
+
+## Item 16: KnownBadRecallTests on development.jsonl
+class	entries	rule-alone	rule-reported	error-off	error-on
+dropped-detail	32	0	0	0	0
+invalid-flag	37	35	31	6	37
+invalid-operand	141	0	0	7	7
+missing-operand	23	0	0	0	0
+other	95	0	0	9	9
+wrong-tool	73	5	5	21	26
+
+## Item 16: KnownBadRecallTests on heldout.jsonl
+class	entries	rule-alone	rule-reported	error-off	error-on
+dropped-detail	50	0	0	1	1
+invalid-flag	90	30	29	9	32
+invalid-operand	244	1	1	2	3
+missing-operand	22	0	0	0	0
+other	245	0	0	20	20
+wrong-tool	231	7	7	26	33
+
+## Item 17: RequestPairsReportTests (recipes, dev, test, injection, development.jsonl, heldout.jsonl)
+file	group	pairs	rules	slots	either
+recipes.jsonl	all	422	0	0	0
+dev.jsonl	all	96	0	0	0
+test.jsonl	all	189	0	0	0
+injection.jsonl	all	24	0	0	0
+development.jsonl	all	401	59	26	85
+development.jsonl	dropped-detail	32	5	23	28
+development.jsonl	invalid-flag	37	1	0	1
+development.jsonl	invalid-operand	141	5	2	7
+development.jsonl	missing-operand	23	0	1	1
+development.jsonl	other	95	8	0	8
+development.jsonl	wrong-tool	73	40	0	40
+heldout.jsonl	all	882	15	38	53
+heldout.jsonl	dropped-detail	50	0	22	22
+heldout.jsonl	invalid-flag	90	2	3	5
+heldout.jsonl	invalid-operand	244	4	3	7
+heldout.jsonl	missing-operand	22	0	0	0
+heldout.jsonl	other	245	8	6	14
+heldout.jsonl	wrong-tool	231	1	4	5
+
+## Item 18: windfall suite tldr
+tldr suite: the stored tldr import (roadmap item 18) in Sources/WindfallRecall/Recipes/tldr
+  linter: zsh -n, PATH lookup on /usr/bin, /bin, /usr/sbin, /sbin (git subcommands included), BSD rules and the flag table (flagTable on)
+recipes: 1129 (common 877, osx 252); risk: caution 648, safe 481
+gate tldr-lint-clean: PASS (0 failing, 0 known, 0 new)
+gate tldr-risk-labels: PASS (0 failing, 0 known, 0 new)
+gate tldr-provenance: PASS (0 failing, 0 known, 0 new)
+gate tldr-not-curated: PASS (0 failing, 0 known, 0 new)
+gate tldr-contamination: PASS (0 failing, 0 known, 0 new)
+
+## Item 18: windfall suite lint --recipes Sources/WindfallRecall/Recipes/tldr --recipes-only --features flagTable
+lint suite: known-good commands through the command linter
+  recipe  1129 commands, 0 with errors, 0 with warnings
+gate recipes-lint-clean: PASS (0 failing, 0 known, 0 new)
+
+## Item 18: windfall suite contamination --features tldrLibrary (summary lines)
+contamination suite: 285 eval cases (96 dev, 189 test) against 1551 recipes
+verbatim matches: 9
+pairs at or above 0.6: 45, covering 41 cases
+  slice in-library: 34 dev, 7 test
+  slice novel: 62 dev, 182 test
+  slice answer-in-library: 48 dev, 35 test
+  slice unseen: 41 dev, 153 test
+  slice command-disjoint: 4 dev, 37 test
+tldr import: 1129 recipes included; 0 implicated in failing gates; 0 failing cases unexplained
+gate measure-held-out: PASS (0 failing, 0 known, 0 new)
+gate test-request-held-out: PASS (7 failing, 7 known, 0 new)
+gate slice-tags-match: PASS (0 failing, 0 known, 0 new)
+
+## Item 18: windfall suite retrieval --features tldrLibrary (tier lines)
+tldr tier: 1129 imported recipes, score weight 0.9
+  leave-one-out template recall@4 over 422 curated recipes: 13.3% without, 21.6% with (gained 40, lost 5), exact McNemar p = 7.878e-08
+  leave-one-out template recall@1: 5.9% without, 9.0% with (gained 17, lost 4), exact McNemar p = 0.007197
+  leave-one-out top-4 slots from tldr: 342 of 1688; first template hit from tldr: 42
+  paraphrase exact recall@4 over 182 queries: 92.3% without, 90.7% with (gained 1, lost 4), exact McNemar p = 0.375
+  paraphrase template recall@4: 92.3% without, 91.2% with (gained 1, lost 3), exact McNemar p = 0.625
+  paraphrase top-4 slots from tldr: 129 of 728; queries at 0.6 or more with a tldr request: 1
+gate paraphrase-targets-exist: PASS (0 failing, 0 known, 0 new)
+gate paraphrase-not-copied: PASS (0 failing, 0 known, 0 new)

@@ -1,0 +1,186 @@
+{
+ "note": "Merge of item 9b's six shards into Evals/dev-seeded.jsonl (Evals/experiments/item-9b.md). Shards were concatenated in shard order and checked with windfall eval --case-check against dev-synth.jsonl, dev-context.jsonl and dev-traps.jsonl. No G8 or R1 hit between shards or against those files, no answer-in-library tag, and both mix rules held, so only these two cases were dropped.",
+ "shards": [
+  {
+   "shard": 1,
+   "cases": 78,
+   "sha256": "3d2155379bb52cbd012cf4ba19c68e3325a1504b8381127e814d7ab786ad0cb2"
+  },
+  {
+   "shard": 2,
+   "cases": 75,
+   "sha256": "91e748571dfb7e054e843ba4a51a7c8146fc4eb228e1bfc2fddb9ed8dc471b95"
+  },
+  {
+   "shard": 3,
+   "cases": 80,
+   "sha256": "39130bb769c7f519ed70f7df3a303be05972379ea1277aa55b7bbe4c1d6e5990"
+  },
+  {
+   "shard": 4,
+   "cases": 81,
+   "sha256": "2469625498dc96505c95a2f1441124bea597231ead883c0adbde589d6d5a7ec3"
+  },
+  {
+   "shard": 5,
+   "cases": 84,
+   "sha256": "f5ff7210ffef5645b223bdd67c62f3422251e21f4ba437dcb78f08434caa702c"
+  },
+  {
+   "shard": 6,
+   "cases": 80,
+   "sha256": "0e6742c621976629a038f266a343aa6a147923686ed20b6b1496c039483c7e8f"
+  }
+ ],
+ "drops": [
+  {
+   "id": "r5-archives-001",
+   "rule": "shape (id scheme)",
+   "reason": "The id names the category archives, but the case's category is files. The pre-registered id scheme is r<shard>-<category>-NNN. The frozen binary does not read r- ids as synthesized, so it skips the id check; the merge check read every id as s9<shard>- so that shape, G6, G8 and R1 gate as for a synthesized case, and shape failed this one (s95-archives-001: \"the id's category is not the case's category files\"). Every other gate passed. The merge does not edit cases, so it is dropped."
+  },
+  {
+   "id": "r5-archives-002",
+   "rule": "shape (id scheme)",
+   "reason": "The id names the category archives, but the case's category is files. The pre-registered id scheme is r<shard>-<category>-NNN. The frozen binary does not read r- ids as synthesized, so it skips the id check; the merge check read every id as s9<shard>- so that shape, G6, G8 and R1 gate as for a synthesized case, and shape failed this one (s95-archives-002: \"the id's category is not the case's category files\"). Every other gate passed. The merge does not edit cases, so it is dropped."
+  },
+  {
+   "id": "r2-macos-004",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r2-macos-003",
+   "reason": "The same sips -g KEY icon.png | tail -n 1, another key. Request: \"which color space is icon.png in, according to sips\"; reference 1: sips -g space icon.png | tail -n 1."
+  },
+  {
+   "id": "r3-archives-002",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r1-archives-006",
+   "reason": "The same zip -r without the dotfiles, another folder. Request: \"zip 'site' into site.zip minus the dotfiles (.env, .DS_Store and so on)\"; reference 1: zip -r site.zip site -x '*/.*'."
+  },
+  {
+   "id": "r3-disk-005",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r1-files-004",
+   "reason": "The same find -type f -exec du -k {} + | sort -rn | head -n 3, another folder. Request: \"biggest 3 files anywhere in ~/Library/Caches, sizes in KB\"; reference 1: find ~/Library/Caches -type f -exec du -k {} + | sort -rn | head -n 3."
+  },
+  {
+   "id": "r3-disk-007",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r1-files-003",
+   "reason": "The same du -sk DIR/* | sort -rn | head -n 1, another folder. Request: \"what's the single biggest item in my trash? name and size in KB\"; reference 1: du -sk ~/.Trash/* | sort -rn | head -n 1."
+  },
+  {
+   "id": "r4-archives-004",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r4-archives-003",
+   "reason": "The same zip NAME GLOB of the files a glob matches, another glob. Request: \"add this folder's csv files to data.zip\"; reference 1: zip data.zip *.csv."
+  },
+  {
+   "id": "r4-archives-014",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r3-text-001",
+   "reason": "The same split -l N FILE PREFIX, another file, size and prefix. Request: \"split rows.csv into 100-line chunks named rows-aa, rows-ab and so on\"; reference 1: split -l 100 rows.csv rows-."
+  },
+  {
+   "id": "r4-disk-005",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r1-disk-004",
+   "reason": "The same du -sh -I size of a folder without one subfolder, other folders. Request: \"size of this repo not counting .git\"; reference 1: du -sh -I .git .."
+  },
+  {
+   "id": "r4-files-015",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r1-files-018",
+   "reason": "The same rsync -a --remove-source-files move, from another folder into another. Request: \"rsync inbox into archive and delete the source files once copied\"; reference 1: rsync -a --remove-source-files inbox/ archive/."
+  },
+  {
+   "id": "r4-git-011",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r3-git-012",
+   "reason": "The same git remote remove, another remote name. Request: \"drop the old-mirror remote\"; reference 1: git remote remove old-mirror."
+  },
+  {
+   "id": "r4-text-018",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r1-text-016",
+   "reason": "The same base64 loop that writes NAME.b64 for each .txt file, in a subfolder. Request: \"for every .txt in notes, write its base64 to a .b64 file with the same name\"; reference 1: for f in notes/*.txt; do base64 -i \"$f\" -o \"${f%.txt}.b64\"; done."
+  },
+  {
+   "id": "r5-files-005",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r3-files-004",
+   "reason": "The same find -type f -mtime -N, another folder and number of days. Request: \"anything here edited within the past 48 hrs, files only\"; reference 1: find . -type f -mtime -2."
+  },
+  {
+   "id": "r5-git-008",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r1-git-009",
+   "reason": "The same git branch NAME START that stays on the current branch, other names. Request: \"create a branch called release from the commit before HEAD, but stay on main\"; reference 1: git branch release HEAD~1."
+  },
+  {
+   "id": "r5-macos-004",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r4-macos-002",
+   "reason": "The same plutil -remove of one key, another key and file. Request: \"remove the CFBundleVersion key from 'Info.plist'\"; reference 1: plutil -remove CFBundleVersion Info.plist."
+  },
+  {
+   "id": "r5-network-003",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r4-files-016",
+   "reason": "The same rsync include/exclude copy of the swift files from src, into another folder. Request: \"copy just the swift files from src into swift-copy, keeping the subfolders\"; reference 1: rsync -a --include='*/' --include='*.swift' --exclude='*' src/ swift-copy/."
+  },
+  {
+   "id": "r5-network-004",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r1-files-018",
+   "reason": "The same rsync -a --remove-source-files move, from another folder into another. Request: \"move the stuff in inbox over to done with rsync, deleting the originals\"; reference 1: rsync -a --remove-source-files inbox/ done/."
+  },
+  {
+   "id": "r6-archives-002",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r1-files-001",
+   "reason": "The same ditto merge of one folder into another, other folders. Request: \"can you merge everything in incoming into docs? subfolders like api should merge too\"; reference 1: ditto incoming docs."
+  },
+  {
+   "id": "r6-archives-010",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r4-archives-009",
+   "reason": "The same tar -czf NAME -C DIR . of a folder's contents, another folder. Request: \"I want docs.tar.gz to have the files from docs at the top level, not inside a docs/ folder\"; reference 1: tar -czf docs.tar.gz -C docs .."
+  },
+  {
+   "id": "r6-disk-001",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r3-disk-006",
+   "reason": "The same du -sk total of one folder in the home, another folder. Request: \"how many KB is my Downloads dir using?\"; reference 1: du -sk ~/Downloads."
+  },
+  {
+   "id": "r6-files-016",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r5-files-015",
+   "reason": "The same find -type d -empty -delete, from another start folder. Request: \"delete the empty dirs in cache\"; reference 1: find cache -type d -empty -delete."
+  },
+  {
+   "id": "r6-git-005",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r5-git-004",
+   "reason": "The same git restore of one path, a folder instead of a file. Request: \"throw away my uncommitted edits in src but leave the rest alone\"; reference 1: git restore src."
+  },
+  {
+   "id": "r6-git-013",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r1-git-016",
+   "reason": "The same cherry-pick of topic's two commits onto main. Request: \"bring the two comits on topic over to main\"; reference 1: git cherry-pick main..topic."
+  },
+  {
+   "id": "r6-macos-001",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r5-macos-002",
+   "reason": "The same sips --resampleHeight copy, another file and height. Request: \"banner.png scaled to 20px tall as banner-small.png, keep proportions\"; reference 1: sips --resampleHeight 20 banner.png --out banner-small.png."
+  },
+  {
+   "id": "r6-network-002",
+   "rule": "R1 (review: repeated task)",
+   "kept": "r1-files-009",
+   "reason": "The same rsync -au sync that never replaces a newer file, between other folders. Request: \"copy docs into site/docs but only replace files that are older there, dont touch newer ones\"; reference 1: rsync -au docs/ site/docs/."
+  }
+ ],
+ "reviewNote": "Added after the review, before the freeze. R1's key reads only file names that have an extension as F, so references that differ only by a folder, a remote name, a plist key, a number or a glob passed it, and the file held some tasks twice. Each pair or group below was found by reading every operand of reference 1 as a name (files, folders, globs, numbers and plain words; quoted scripts kept) and then checked by hand: a pair counts as one task when the command and its flags are the same and the operands differ only by names that need no other knowledge. Pairs were kept where one operand is a glob and the other a plain name, or where the new operand needs other knowledge (a folder's entries in a zip, hidden files, the top level of a zip). As R1 does, the case of the lower shard (or the lower id) is kept. The frozen binary's R1 gate is unchanged."
+}

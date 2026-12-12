@@ -1,0 +1,18 @@
+{
+  "features": {
+    "untrustedInPrompt": false,
+    "redactSecrets": false,
+    "exactMatchShortcut": false,
+    "rankOneFallback": false,
+    "splitSynonymGroups": false,
+    "fileFolderRanking": false,
+    "broadRetry": false,
+    "mechanicalFixes": false,
+    "exampleRuleV2": false,
+    "dropListingForPaths": false,
+    "flagTable": false,
+    "requestRules": false,
+    "slotCoverage": false,
+    "tldrLibrary": true
+  }
+}

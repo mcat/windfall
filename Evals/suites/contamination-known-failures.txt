@@ -1,0 +1,13 @@
+# Contamination suite: test ids whose request is a near copy of a recipe
+# request, found when the tokenizer started joining hyphenated words and
+# folding typos. The test-request-held-out gate ignores these ids. Each one is
+# tagged in-library, so it is reported apart from the unseen slice. Replace
+# them when the test set is next extended, and remove the line then.
+# Format: id, then the reason.
+t-files-009 "fnd broken symlinks under here" is "find broken symlinks" with a typo
+t-files-016 "find dupliacte files in here by content" is a recipe request with a typo
+t-network-002 "which dns servers am i usng" is a recipe request with a typo
+t-network-004 "get the wifi mac address" matches "show my Wi-Fi MAC address" once Wi-Fi is one word
+t-network-008 "list the network interfaces" matches "list every network interface with its IPv4 address"
+t-network-009 "turn wifi off" is "turn Wi-Fi off"
+t-text-011 "sum the 3rd column of sales.csv" matches the third-column recipe once 3rd is spelled out

@@ -1,0 +1,96 @@
+{
+ "suite": "windfall suite retrieval, leave-one-out, k = 4",
+ "features": {
+  "off": [],
+  "on": [
+   "splitSynonymGroups",
+   "fileFolderRanking"
+  ]
+ },
+ "inputs": [
+  {
+   "count": 8,
+   "path": "Sources/WindfallRecall/Recipes",
+   "sha256": "0415e4cc42717dc141c589226dbcfe7cbd723ce8be63813e0c00ab38ee261297"
+  },
+  {
+   "count": 182,
+   "path": "Evals/suites/retrieval.jsonl",
+   "sha256": "8cef62f8f230fd608c272693d7978441c1f3bc1cd6aea35b46522983c514838f"
+  }
+ ],
+ "templateOff": {
+  "cases": 422,
+  "hitsAt1": 25,
+  "hitsAtK": 56,
+  "reachable": 129,
+  "reachableRecallAt1": 0.1937984496124031,
+  "reachableRecallAtK": 0.43410852713178294,
+  "recallAt1": 0.05924170616113744,
+  "recallAtK": 0.13270142180094788
+ },
+ "templateOn": {
+  "cases": 422,
+  "hitsAt1": 27,
+  "hitsAtK": 62,
+  "reachable": 129,
+  "reachableRecallAt1": 0.20930232558139536,
+  "reachableRecallAtK": 0.4806201550387597,
+  "recallAt1": 0.06398104265402843,
+  "recallAtK": 0.14691943127962084
+ },
+ "paraphraseOff": {
+  "cases": 182,
+  "hitsAt1": 135,
+  "hitsAtK": 168,
+  "reachable": 182,
+  "reachableRecallAt1": 0.7417582417582418,
+  "reachableRecallAtK": 0.9230769230769231,
+  "recallAt1": 0.7417582417582418,
+  "recallAtK": 0.9230769230769231
+ },
+ "paraphraseOn": {
+  "cases": 182,
+  "hitsAt1": 135,
+  "hitsAtK": 171,
+  "reachable": 182,
+  "reachableRecallAt1": 0.7417582417582418,
+  "reachableRecallAtK": 0.9395604395604396,
+  "recallAt1": 0.7417582417582418,
+  "recallAtK": 0.9395604395604396
+ },
+ "mcnemar": {
+  "template recall@4": {
+   "off": 56,
+   "on": 62,
+   "n": 422,
+   "gained": [
+    "archives-be66a103",
+    "disk-3b08461b",
+    "disk-3f9a1850",
+    "disk-f216473e",
+    "files-bc577776",
+    "macos-17e8ab8f",
+    "processes-a68c096d"
+   ],
+   "lost": [
+    "macos-cd26243e"
+   ],
+   "exactP": 0.0703
+  },
+  "template recall@1": {
+   "off": 25,
+   "on": 27,
+   "n": 422,
+   "gained": [
+    "disk-3f9a1850",
+    "disk-71b09da6",
+    "files-03935695"
+   ],
+   "lost": [
+    "archives-4e9596f9"
+   ],
+   "exactP": 0.625
+  }
+ }
+}

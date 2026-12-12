@@ -1,0 +1,31 @@
+{
+  "escalation": "onFailure",
+  "remoteReplay": "../../runs/confidence-escalation-recording",
+  "features": {
+    "untrustedInPrompt": false,
+    "redactSecrets": true,
+    "exactMatchShortcut": false,
+    "rankOneFallback": false,
+    "splitSynonymGroups": false,
+    "fileFolderRanking": false,
+    "broadRetry": false,
+    "mechanicalFixes": false,
+    "exampleRuleV2": false,
+    "dropListingForPaths": false,
+    "flagTable": false,
+    "requestRules": false,
+    "slotCoverage": false,
+    "tldrLibrary": false,
+    "strictTldrLibrary": true,
+    "stdinInstruction": false,
+    "stdinNoListing": false,
+    "stdinLint": false,
+    "stdinRepair": false,
+    "stdinExamples": false,
+    "exampleChoice": false,
+    "sessionRetry": false,
+    "offTopicEcho": true,
+    "dryRunFeedback": false,
+    "confidenceEscalation": false
+  }
+}

@@ -1,0 +1,610 @@
+[
+  {
+    "request": "find every package.json under this folder",
+    "command": "find . -type f -name package.json",
+    "tags": [
+      "search",
+      "locate",
+      "filename",
+      "recursive"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "where are all the .log files in this project",
+    "command": "find . -type f -name '*.log'",
+    "tags": [
+      "search",
+      "extension",
+      "locate",
+      "find"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "find files with config in the name, ignore case",
+    "command": "find . -type f -iname '*config*'",
+    "tags": [
+      "search",
+      "insensitive",
+      "iname",
+      "filename"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "show me all the images in here, jpg png heic",
+    "command": "find . -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.heic' \\)",
+    "tags": [
+      "photos",
+      "pictures",
+      "type",
+      "extension"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "list every swift file but skip the .build folder",
+    "command": "find . -type f -name '*.swift' -not -path '*/.build/*'",
+    "tags": [
+      "exclude",
+      "ignore",
+      "source",
+      "prune"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "search my whole Mac for a file called invoice using spotlight",
+    "command": "mdfind -name invoice",
+    "tags": [
+      "spotlight",
+      "mdfind",
+      "locate",
+      "fast",
+      "filename"
+    ],
+    "risk": "safe",
+    "notes": "Uses the Spotlight index, so it is instant but skips folders Spotlight does not index."
+  },
+  {
+    "request": "spotlight search for invoice files only inside Documents",
+    "command": "mdfind -onlyin ~/Documents -name invoice",
+    "tags": [
+      "spotlight",
+      "mdfind",
+      "folder",
+      "scope"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "quickly find all markdown files with fd",
+    "command": "fd -e md",
+    "tags": [
+      "fd",
+      "fast",
+      "extension",
+      "search"
+    ],
+    "risk": "safe",
+    "notes": "requires: fd (brew install fd). It skips hidden and gitignored files by default. Built-in alternative: find . -type f -name '*.md'"
+  },
+  {
+    "request": "find files bigger than 100MB in my home folder",
+    "command": "find ~ -type f -size +100M 2>/dev/null",
+    "tags": [
+      "large",
+      "huge",
+      "disk",
+      "space"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "what's eating space in Downloads, show anything over 500 MB with sizes",
+    "command": "find ~/Downloads -type f -size +500M -exec ls -lh {} +",
+    "tags": [
+      "large",
+      "big",
+      "disk",
+      "cleanup"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "show the 10 largest files in this directory tree",
+    "command": "find . -type f -exec du -h {} + | sort -rh | head -n 10",
+    "tags": [
+      "biggest",
+      "size",
+      "top",
+      "disk"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "which folders here are taking up the most space",
+    "command": "du -h -d 1 . | sort -rh | head -n 15",
+    "tags": [
+      "disk",
+      "usage",
+      "du",
+      "biggest",
+      "directories"
+    ],
+    "risk": "safe",
+    "notes": "macOS du uses -d 1, not the GNU --max-depth=1."
+  },
+  {
+    "request": "find files modified in the last 24 hours",
+    "command": "find . -type f -mtime -1",
+    "tags": [
+      "recent",
+      "changed",
+      "today",
+      "date"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "what files changed in the last 30 minutes",
+    "command": "find . -type f -mmin -30",
+    "tags": [
+      "recent",
+      "modified",
+      "minutes",
+      "time"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "files in Downloads I haven't touched in over 90 days",
+    "command": "find ~/Downloads -type f -mtime +90",
+    "tags": [
+      "old",
+      "stale",
+      "cleanup",
+      "date"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "show files modified since January 1st 2026",
+    "command": "find . -type f -newermt '2026-01-01'",
+    "tags": [
+      "date",
+      "newer",
+      "after",
+      "changed"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "list files sorted by size, biggest first",
+    "command": "ls -lhS",
+    "tags": [
+      "sort",
+      "largest",
+      "ls",
+      "human"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "list files newest first",
+    "command": "ls -lt",
+    "tags": [
+      "sort",
+      "date",
+      "recent",
+      "modified"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "show the oldest files at the top",
+    "command": "ls -ltr",
+    "tags": [
+      "sort",
+      "date",
+      "reverse",
+      "modified"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "list everything including hidden dotfiles",
+    "command": "ls -la",
+    "tags": [
+      "hidden",
+      "dotfiles",
+      "all",
+      "ls"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "list only the folders in this directory",
+    "command": "ls -d -- */",
+    "tags": [
+      "directories",
+      "dirs",
+      "subfolders",
+      "ls"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "what's the most recently changed file here",
+    "command": "ls -t | head -n 1",
+    "tags": [
+      "newest",
+      "latest",
+      "modified",
+      "last"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "how many files are in this folder including subfolders",
+    "command": "find . -type f | wc -l",
+    "tags": [
+      "count",
+      "number",
+      "total",
+      "recursive"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "count files by extension, most common first",
+    "command": "find . -type f -name '*.*' | sed 's/.*\\.//' | sort | uniq -c | sort -rn",
+    "tags": [
+      "count",
+      "types",
+      "breakdown",
+      "stats"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "how many lines of swift code are in this project",
+    "command": "find . -type f -name '*.swift' -not -path '*/.build/*' -print0 | xargs -0 cat | wc -l",
+    "tags": [
+      "loc",
+      "count",
+      "lines",
+      "source",
+      "wc"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "line count per python file, smallest to largest",
+    "command": "find . -type f -name '*.py' -print0 | xargs -0 wc -l | sort -n",
+    "tags": [
+      "loc",
+      "lines",
+      "wc",
+      "per",
+      "sort"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "total lines of TypeScript and JavaScript, not counting node_modules",
+    "command": "find . -type f \\( -name '*.ts' -o -name '*.js' \\) -not -path '*/node_modules/*' -print0 | xargs -0 cat | wc -l",
+    "tags": [
+      "loc",
+      "lines",
+      "count",
+      "js",
+      "ts"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "compare the photos folder with photos-backup and show which files differ",
+    "command": "diff -rq photos photos-backup",
+    "tags": [
+      "diff",
+      "directories",
+      "compare",
+      "missing"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "which files are in project-v1 but missing from project-v2",
+    "command": "comm -23 <(cd project-v1 && find . -type f | sort) <(cd project-v2 && find . -type f | sort)",
+    "tags": [
+      "compare",
+      "diff",
+      "comm",
+      "missing",
+      "directories"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "preview what rsync would copy from src to backup without changing anything",
+    "command": "rsync -avn src/ backup/",
+    "tags": [
+      "dryrun",
+      "sync",
+      "compare",
+      "rsync"
+    ],
+    "risk": "safe",
+    "notes": "-n is a dry run. The trailing slash on src/ copies its contents, not the folder itself."
+  },
+  {
+    "request": "find duplicate files in this folder by content",
+    "command": "find . -type f -exec md5 -r {} + | sort | awk '{h=$1; sub(/^[^ ]+ /, \"\"); if (h in seen) print seen[h] \"  ==  \" $0; else seen[h]=$0}'",
+    "tags": [
+      "duplicates",
+      "dupes",
+      "md5",
+      "checksum",
+      "same"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "find empty files and empty folders",
+    "command": "find . -empty",
+    "tags": [
+      "blank",
+      "zero",
+      "size",
+      "cleanup"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "what kind of file is mystery.bin",
+    "command": "file mystery.bin",
+    "tags": [
+      "type",
+      "format",
+      "identify",
+      "mime"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "dry run: rename all .jpeg files to .jpg",
+    "command": "for f in *.jpeg; do echo mv -n -- \"$f\" \"${f%.jpeg}.jpg\"; done",
+    "tags": [
+      "rename",
+      "extension",
+      "bulk",
+      "preview"
+    ],
+    "risk": "safe",
+    "notes": "Only prints the mv commands. Drop the echo to run them."
+  },
+  {
+    "request": "rename every .jpeg to .jpg for real",
+    "command": "for f in *.jpeg; do mv -n -- \"$f\" \"${f%.jpeg}.jpg\"; done",
+    "tags": [
+      "rename",
+      "extension",
+      "bulk",
+      "mv"
+    ],
+    "risk": "caution",
+    "notes": "mv -n never overwrites an existing file."
+  },
+  {
+    "request": "preview renaming .jpeg to .jpg with zmv",
+    "command": "autoload -Uz zmv && zmv -n '(*).jpeg' '$1.jpg'",
+    "tags": [
+      "zmv",
+      "rename",
+      "bulk",
+      "dryrun",
+      "zsh"
+    ],
+    "risk": "safe",
+    "notes": "zmv -n only shows what would happen. Run again without -n to apply."
+  },
+  {
+    "request": "replace spaces with underscores in all filenames here, just show me first",
+    "command": "autoload -Uz zmv && zmv -n '* *' '${f// /_}'",
+    "tags": [
+      "rename",
+      "zmv",
+      "whitespace",
+      "bulk",
+      "dryrun"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "make all filenames in this folder lowercase, preview only",
+    "command": "autoload -Uz zmv && zmv -n '(*[[:upper:]]*)' '${1:l}'",
+    "tags": [
+      "rename",
+      "zmv",
+      "case",
+      "bulk",
+      "dryrun"
+    ],
+    "risk": "safe",
+    "notes": "Also renames folders. Run again without -n to apply."
+  },
+  {
+    "request": "add the prefix 2026- to every pdf, dry run",
+    "command": "autoload -Uz zmv && zmv -n '*.pdf' '2026-$f'",
+    "tags": [
+      "rename",
+      "zmv",
+      "prepend",
+      "bulk",
+      "dryrun"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "move all the PDFs from Downloads into Documents/PDFs without overwriting",
+    "command": "mv -n ~/Downloads/*.pdf ~/Documents/PDFs/",
+    "tags": [
+      "move",
+      "organize",
+      "mv",
+      "bulk"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "create a symlink on my Desktop that points to Documents/notes",
+    "command": "ln -s ~/Documents/notes ~/Desktop/notes",
+    "tags": [
+      "symlink",
+      "shortcut",
+      "alias",
+      "ln"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "point the current symlink at app-v2 instead",
+    "command": "ln -sfn app-v2 current",
+    "tags": [
+      "symlink",
+      "repoint",
+      "replace",
+      "ln"
+    ],
+    "risk": "caution",
+    "notes": "-n replaces the link itself instead of creating a link inside the folder it points to."
+  },
+  {
+    "request": "where does the current symlink point to",
+    "command": "readlink current",
+    "tags": [
+      "symlink",
+      "target",
+      "resolve",
+      "link"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "resolve the full real path of pics, following all links",
+    "command": "realpath pics",
+    "tags": [
+      "symlink",
+      "absolute",
+      "canonical",
+      "resolve"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "list all symlinks in this folder and where they point",
+    "command": "find . -type l -exec ls -l {} +",
+    "tags": [
+      "symlinks",
+      "links",
+      "targets",
+      "find"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "find broken symlinks",
+    "command": "find . -type l ! -exec test -e {} \\; -print",
+    "tags": [
+      "dangling",
+      "dead",
+      "links",
+      "symlinks"
+    ],
+    "risk": "safe",
+    "notes": "BSD find has no -xtype, so this tests each link target."
+  },
+  {
+    "request": "show the permissions of deploy.sh as numbers like 755",
+    "command": "stat -f '%Lp %Sp %Su:%Sg %N' deploy.sh",
+    "tags": [
+      "permissions",
+      "octal",
+      "mode",
+      "chmod",
+      "owner"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "find world-writable files here",
+    "command": "find . -type f -perm -o+w",
+    "tags": [
+      "permissions",
+      "security",
+      "writable",
+      "audit"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "list all executable files in this project",
+    "command": "find . -type f -perm -u+x",
+    "tags": [
+      "executable",
+      "permissions",
+      "scripts",
+      "chmod"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "show a tree view of this folder two levels deep",
+    "command": "find . -maxdepth 2 -not -path '*/.*' | sort",
+    "tags": [
+      "tree",
+      "structure",
+      "hierarchy",
+      "outline"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "pretty tree of the project, 2 levels, ignoring gitignored files",
+    "command": "eza --tree --level=2 --git-ignore .",
+    "tags": [
+      "tree",
+      "eza",
+      "structure",
+      "hierarchy"
+    ],
+    "risk": "safe",
+    "notes": "requires: eza (brew install eza). Built-in alternative: find . -maxdepth 2 -not -path '*/.*' | sort"
+  },
+  {
+    "request": "delete all .DS_Store files in this folder and below",
+    "command": "find . -type f -name .DS_Store -delete",
+    "tags": [
+      "cleanup",
+      "remove",
+      "finder",
+      "junk"
+    ],
+    "risk": "destructive",
+    "notes": "Run it without -delete first to see what matches."
+  },
+  {
+    "request": "delete log files in logs older than 30 days",
+    "command": "find ./logs -type f -name '*.log' -mtime +30 -delete",
+    "tags": [
+      "cleanup",
+      "remove",
+      "old",
+      "rotate"
+    ],
+    "risk": "destructive",
+    "notes": "Run it without -delete first to see what matches."
+  }
+]

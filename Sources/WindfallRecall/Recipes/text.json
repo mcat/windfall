@@ -1,0 +1,621 @@
+[
+  {
+    "request": "search for TODO in every file under this folder",
+    "command": "grep -rn 'TODO' .",
+    "tags": [
+      "grep",
+      "find text",
+      "recursive",
+      "line numbers"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "find where handleLogin is used and show 3 lines around each match",
+    "command": "grep -rn -C 3 'handleLogin' .",
+    "tags": [
+      "grep",
+      "context",
+      "surrounding",
+      "usages"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "case insensitive search for connection refused in the logs folder",
+    "command": "grep -rni 'connection refused' logs",
+    "tags": [
+      "grep",
+      "ignore case",
+      "recursive"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "which files mention API_KEY",
+    "command": "grep -rl 'API_KEY' .",
+    "tags": [
+      "grep",
+      "filenames",
+      "list",
+      "contains"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "search only the swift files for fatalError",
+    "command": "grep -rn --include='*.swift' 'fatalError' .",
+    "tags": [
+      "grep",
+      "include",
+      "extension",
+      "filter"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "look for console.log in the code but skip node_modules",
+    "command": "grep -rnF --exclude-dir=node_modules 'console.log' .",
+    "tags": [
+      "grep",
+      "exclude",
+      "ignore folder",
+      "literal"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "ripgrep the project for useEffect",
+    "command": "rg -n 'useEffect' .",
+    "tags": [
+      "rg",
+      "search",
+      "code",
+      "fast"
+    ],
+    "risk": "safe",
+    "notes": "requires: ripgrep (brew install ripgrep)"
+  },
+  {
+    "request": "search everything including hidden dotfiles for password with rg",
+    "command": "rg -n --hidden -g '!.git' 'password' .",
+    "tags": [
+      "ripgrep",
+      "dotfiles",
+      "secrets"
+    ],
+    "risk": "safe",
+    "notes": "requires: ripgrep (brew install ripgrep)"
+  },
+  {
+    "request": "show lines in app.log that do not contain DEBUG",
+    "command": "grep -v 'DEBUG' app.log",
+    "tags": [
+      "grep",
+      "invert",
+      "exclude",
+      "filter out"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "find the whole word error in server.log, not errors or terror",
+    "command": "grep -nw 'error' server.log",
+    "tags": [
+      "grep",
+      "word",
+      "exact match"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "replace foo with bar in config.yml",
+    "command": "sed -i '' 's/foo/bar/g' config.yml",
+    "tags": [
+      "sed",
+      "substitute",
+      "in place",
+      "edit"
+    ],
+    "risk": "caution",
+    "notes": "BSD sed needs the empty '' after -i. No backup is kept."
+  },
+  {
+    "request": "change every localhost:3000 to localhost:8080 in all the .js files",
+    "command": "find . -type f -name '*.js' -exec sed -i '' 's/localhost:3000/localhost:8080/g' {} +",
+    "tags": [
+      "sed",
+      "find",
+      "substitute",
+      "bulk",
+      "port"
+    ],
+    "risk": "caution",
+    "notes": "No backup is kept. Commit first."
+  },
+  {
+    "request": "rename oldName to newName across the whole project",
+    "command": "grep -rl --null --exclude-dir=.git 'oldName' . | xargs -0 sed -i '' 's/oldName/newName/g'",
+    "tags": [
+      "sed",
+      "refactor",
+      "replace all",
+      "xargs",
+      "files"
+    ],
+    "risk": "caution",
+    "notes": "Edits every matching file in place with no backup. Commit first."
+  },
+  {
+    "request": "replace draft with final in notes.txt but keep a backup copy",
+    "command": "sed -i '.bak' 's/draft/final/g' notes.txt",
+    "tags": [
+      "sed",
+      "backup",
+      "substitute",
+      "in place"
+    ],
+    "risk": "caution",
+    "notes": "Original is saved as notes.txt.bak."
+  },
+  {
+    "request": "preview what replacing foo with bar in config.yml would look like without changing it",
+    "command": "sed 's/foo/bar/g' config.yml",
+    "tags": [
+      "sed",
+      "dry run",
+      "substitute",
+      "test"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "delete every line containing DEBUG from app.log",
+    "command": "sed -i '' '/DEBUG/d' app.log",
+    "tags": [
+      "sed",
+      "remove lines",
+      "in place",
+      "filter"
+    ],
+    "risk": "caution",
+    "notes": "Removed lines are gone for good. Use -i '.bak' to keep a copy."
+  },
+  {
+    "request": "how many times does ERROR appear in app.log",
+    "command": "grep -o 'ERROR' app.log | wc -l",
+    "tags": [
+      "count",
+      "occurrences",
+      "grep",
+      "wc"
+    ],
+    "risk": "safe",
+    "notes": "Counts every match, even several on one line."
+  },
+  {
+    "request": "count the lines with a 404 in access.log",
+    "command": "grep -c ' 404 ' access.log",
+    "tags": [
+      "grep",
+      "count",
+      "status code",
+      "matches"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "how many lines are in main.swift",
+    "command": "wc -l main.swift",
+    "tags": [
+      "wc",
+      "count",
+      "length",
+      "line count"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "count total lines of code across all swift files",
+    "command": "find . -type f -name '*.swift' -exec cat {} + | wc -l",
+    "tags": [
+      "wc",
+      "loc",
+      "line count",
+      "find"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "show the most common lines in errors.txt with how many times each appears",
+    "command": "sort errors.txt | uniq -c | sort -rn | head",
+    "tags": [
+      "uniq",
+      "frequency",
+      "count",
+      "top"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "top 10 IP addresses in access.log",
+    "command": "awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -n 10",
+    "tags": [
+      "awk",
+      "uniq",
+      "frequency",
+      "visitors",
+      "count"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "remove duplicate lines from emails.txt but keep the original order",
+    "command": "awk '!seen[$0]++' emails.txt",
+    "tags": [
+      "dedupe",
+      "unique",
+      "awk",
+      "duplicates"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "sort names.txt alphabetically, drop duplicates and save it to unique.txt",
+    "command": "sort -u names.txt > unique.txt",
+    "tags": [
+      "sort",
+      "dedupe",
+      "unique"
+    ],
+    "risk": "caution",
+    "notes": "Overwrites unique.txt if it exists."
+  },
+  {
+    "request": "show only the lines that appear more than once in list.txt",
+    "command": "sort list.txt | uniq -d",
+    "tags": [
+      "duplicates",
+      "repeated",
+      "uniq",
+      "dupes"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "sort data.txt by the second column as numbers, biggest first",
+    "command": "sort -k2,2nr data.txt",
+    "tags": [
+      "sort",
+      "numeric",
+      "descending",
+      "field"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "lines that are in a.txt but not in b.txt",
+    "command": "comm -23 <(sort a.txt) <(sort b.txt)",
+    "tags": [
+      "comm",
+      "difference",
+      "compare",
+      "missing"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "print the second column of data.txt",
+    "command": "awk '{print $2}' data.txt",
+    "tags": [
+      "awk",
+      "field",
+      "extract"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "sum the numbers in the third column of sales.csv, skipping the header",
+    "command": "awk -F, 'NR > 1 {sum += $3} END {print sum}' sales.csv",
+    "tags": [
+      "awk",
+      "total",
+      "add up",
+      "csv"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "show the header row of customers.csv",
+    "command": "head -n 1 customers.csv",
+    "tags": [
+      "csv",
+      "columns",
+      "first line",
+      "head"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "view users.csv as a nicely aligned table",
+    "command": "column -t -s, users.csv",
+    "tags": [
+      "column",
+      "csv",
+      "pretty",
+      "format"
+    ],
+    "risk": "safe",
+    "notes": "Simple split on commas. Quoted fields with commas will break."
+  },
+  {
+    "request": "pull out columns 1 and 3 from orders.csv",
+    "command": "cut -d, -f1,3 orders.csv",
+    "tags": [
+      "cut",
+      "csv",
+      "fields",
+      "select"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "how many rows are in data.csv not counting the header",
+    "command": "tail -n +2 data.csv | wc -l",
+    "tags": [
+      "csv",
+      "count",
+      "records",
+      "wc"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "convert data.tsv from tabs to commas",
+    "command": "tr '\\t' ',' < data.tsv > data.csv",
+    "tags": [
+      "tr",
+      "tsv",
+      "csv",
+      "convert"
+    ],
+    "risk": "caution",
+    "notes": "Overwrites data.csv if it exists."
+  },
+  {
+    "request": "pretty print response.json",
+    "command": "jq . response.json",
+    "tags": [
+      "jq",
+      "json",
+      "format",
+      "indent"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "get the version field from package.json",
+    "command": "jq -r '.version' package.json",
+    "tags": [
+      "jq",
+      "json",
+      "read",
+      "key"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "list the name of every user in users.json",
+    "command": "jq -r '.[].name' users.json",
+    "tags": [
+      "jq",
+      "json",
+      "array",
+      "extract"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "show only the active users in users.json",
+    "command": "jq '.[] | select(.active == true)' users.json",
+    "tags": [
+      "jq",
+      "json",
+      "filter",
+      "where"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "how many items are in the json array in items.json",
+    "command": "jq 'length' items.json",
+    "tags": [
+      "jq",
+      "json",
+      "count",
+      "size"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "follow app.log as new lines come in",
+    "command": "tail -f app.log",
+    "tags": [
+      "tail",
+      "follow",
+      "live",
+      "stream",
+      "watch"
+    ],
+    "risk": "safe",
+    "notes": "Press Ctrl-C to stop."
+  },
+  {
+    "request": "watch logs/server.log live and only show errors",
+    "command": "tail -f logs/server.log | grep --line-buffered 'ERROR'",
+    "tags": [
+      "tail",
+      "follow",
+      "grep",
+      "filter",
+      "live"
+    ],
+    "risk": "safe",
+    "notes": "Press Ctrl-C to stop."
+  },
+  {
+    "request": "show the last 100 lines of error.log",
+    "command": "tail -n 100 error.log",
+    "tags": [
+      "tail",
+      "end",
+      "recent"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "first 20 lines of big.csv",
+    "command": "head -n 20 big.csv",
+    "tags": [
+      "head",
+      "top",
+      "preview",
+      "start"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "print lines 50 to 60 of server.log",
+    "command": "sed -n '50,60p' server.log",
+    "tags": [
+      "sed",
+      "range",
+      "slice",
+      "middle"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "show the differences between old.txt and new.txt",
+    "command": "diff -u old.txt new.txt",
+    "tags": [
+      "diff",
+      "compare",
+      "changes",
+      "unified"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "are config.old and config.new identical",
+    "command": "diff -q config.old config.new",
+    "tags": [
+      "diff",
+      "compare",
+      "same",
+      "brief"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "which files differ between the folders dirA and dirB",
+    "command": "diff -rq dirA dirB",
+    "tags": [
+      "diff",
+      "directories",
+      "recursive",
+      "compare"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "base64 encode logo.png",
+    "command": "base64 -i logo.png",
+    "tags": [
+      "base64",
+      "encode",
+      "binary",
+      "image"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "decode this base64 string aGVsbG8gd29ybGQ=",
+    "command": "echo 'aGVsbG8gd29ybGQ=' | base64 -d",
+    "tags": [
+      "base64",
+      "decode",
+      "string"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "decode encoded.txt from base64 back into a file called decoded.bin",
+    "command": "base64 -d -i encoded.txt -o decoded.bin",
+    "tags": [
+      "base64",
+      "decode",
+      "binary",
+      "restore"
+    ],
+    "risk": "caution",
+    "notes": "Overwrites decoded.bin if it exists."
+  },
+  {
+    "request": "base64 encode the text user:secret",
+    "command": "printf '%s' 'user:secret' | base64",
+    "tags": [
+      "base64",
+      "encode",
+      "string",
+      "basic auth"
+    ],
+    "risk": "safe",
+    "notes": "printf avoids a trailing newline in the encoded value."
+  },
+  {
+    "request": "convert script.sh from windows CRLF line endings to unix",
+    "command": "sed -i '' $'s/\\r$//' script.sh",
+    "tags": [
+      "dos2unix",
+      "crlf",
+      "newline",
+      "sed"
+    ],
+    "risk": "caution"
+  },
+  {
+    "request": "check whether notes.txt has windows line endings",
+    "command": "file notes.txt",
+    "tags": [
+      "crlf",
+      "dos",
+      "newline",
+      "detect"
+    ],
+    "risk": "safe",
+    "notes": "Prints 'with CRLF line terminators' when it does."
+  },
+  {
+    "request": "make everything in names.txt uppercase",
+    "command": "tr '[:lower:]' '[:upper:]' < names.txt",
+    "tags": [
+      "tr",
+      "capitalize",
+      "case",
+      "convert"
+    ],
+    "risk": "safe"
+  },
+  {
+    "request": "remove blank lines from notes.txt",
+    "command": "grep -v '^[[:space:]]*$' notes.txt",
+    "tags": [
+      "empty lines",
+      "whitespace",
+      "strip",
+      "grep"
+    ],
+    "risk": "safe"
+  }
+]

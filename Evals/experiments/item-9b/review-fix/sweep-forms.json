@@ -1,0 +1,1821 @@
+{
+ "r1-archives-001": [
+  "zip -fr 'notes.zip' .",
+  "zip -fr \"notes.zip\" ."
+ ],
+ "r1-archives-002": [
+  "zip -r 'swift.zip' src -i '*.swift'",
+  "zip -r \"swift.zip\" src -i '*.swift'",
+  "find src -name '*.swift' | zip 'swift.zip' -@",
+  "find src -name '*.swift' | zip \"swift.zip\" -@",
+  "find src -name '*.swift'|zip swift.zip -@",
+  "find src -name '*.swift' 2>/dev/null | zip swift.zip -@"
+ ],
+ "r1-archives-003": [
+  "zip -P hunter2 'todo.zip' 'todo.txt'",
+  "zip -P hunter2 \"todo.zip\" \"todo.txt\"",
+  "zip -P hunter2 todo.zip 'todo.txt'",
+  "zip --password hunter2 'todo.zip' 'todo.txt'",
+  "zip --password hunter2 \"todo.zip\" \"todo.txt\"",
+  "zip --password hunter2 todo.zip 'todo.txt'"
+ ],
+ "r1-archives-004": [
+  "zip -r -P letmein 'src.zip' src",
+  "zip -r -P letmein \"src.zip\" src",
+  "zip -r --password letmein 'src.zip' src",
+  "zip -r --password letmein \"src.zip\" src"
+ ],
+ "r1-archives-005": [
+  "ditto -c -k --norsrc src 'src.zip'",
+  "ditto -c -k --norsrc src \"src.zip\"",
+  "(cd src ; zip -qr - .) > src.zip",
+  "(cd src; zip -qr - .) > src.zip"
+ ],
+ "r1-archives-006": [
+  "zip -r 'all.zip' . -x '.*'",
+  "zip -r \"all.zip\" . -x '.*'",
+  "zip -r 'all.zip' *",
+  "zip -r \"all.zip\" *"
+ ],
+ "r1-archives-007": [
+  "unzip -j 'bundle.zip' '*.swift' -d swift",
+  "unzip -j \"bundle.zip\" '*.swift' -d swift",
+  "mkdir -p swift && unzip -jq 'bundle.zip' '*.swift' -d swift",
+  "mkdir -p swift && unzip -jq \"bundle.zip\" '*.swift' -d swift",
+  "mkdir -p swift ; unzip -jq bundle.zip '*.swift' -d swift",
+  "mkdir -p swift; unzip -jq bundle.zip '*.swift' -d swift"
+ ],
+ "r1-archives-008": [
+  "unzip 'bundle.zip' -d restore -x 'tests/*'",
+  "unzip \"bundle.zip\" -d restore -x 'tests/*'",
+  "unzip -q 'bundle.zip' -x 'tests/*' -d restore",
+  "unzip -q \"bundle.zip\" -x 'tests/*' -d restore"
+ ],
+ "r1-files-001": [
+  "ditto src 'backup/src'",
+  "ditto src \"backup/src\"",
+  "cp -R 'src/' 'backup/src'",
+  "cp -R \"src/\" \"backup/src\"",
+  "cp -R src/ 'backup/src'",
+  "cp -r src/ backup/src"
+ ],
+ "r1-files-002": [
+  "ditto 'README.md' 'docs-copy/sub/README.md'",
+  "ditto \"README.md\" \"docs-copy/sub/README.md\"",
+  "ditto README.md 'docs-copy/sub/README.md'",
+  "mkdir -p 'docs-copy/sub' && cp README.md docs-copy/sub/",
+  "mkdir -p \"docs-copy/sub\" && cp README.md docs-copy/sub/",
+  "mkdir -p docs-copy/sub && cp 'README.md' 'docs-copy/sub/'",
+  "mkdir -p docs-copy/sub && cp \"README.md\" \"docs-copy/sub/\"",
+  "mkdir -p docs-copy/sub && cp README.md 'docs-copy/sub/'"
+ ],
+ "r1-archives-009": [
+  "tar -czf 'bundle.tar.gz' -T 'files.txt'",
+  "tar -czf \"bundle.tar.gz\" -T \"files.txt\"",
+  "tar -czf bundle.tar.gz -T 'files.txt'",
+  "tar -c -z -f bundle.tar.gz -T files.txt",
+  "xargs tar -c -z -f bundle.tar.gz < files.txt"
+ ],
+ "r1-archives-010": [
+  "tar -s ',^src,app,' -czf 'src.tar.gz' src",
+  "tar -s ',^src,app,' -czf \"src.tar.gz\" src",
+  "tar -s ',^src,app,' -c -z -f src.tar.gz src",
+  "cp -r src app && tar -czf src.tar.gz app && rm -rf app",
+  "cp -R src app && tar -czf 'src.tar.gz' app && rm -rf app",
+  "cp -R src app && tar -czf \"src.tar.gz\" app && rm -rf app",
+  "cp -R src app && tar -c -z -f src.tar.gz app && rm -rf app",
+  "cp -R src app && tar -czf src.tar.gz app && rm -r -f app",
+  "cp -R src app ; tar -czf src.tar.gz app ; rm -rf app",
+  "cp -R src app; tar -czf src.tar.gz app; rm -rf app"
+ ],
+ "r1-archives-011": [
+  "mkdir -p out && tar -xzf 'acme.tar.gz' -C out --strip-components 2",
+  "mkdir -p out && tar -xzf \"acme.tar.gz\" -C out --strip-components 2",
+  "mkdir -p out && tar -x -z -f acme.tar.gz -C out --strip-components 2",
+  "mkdir out && tar -xzf 'acme.tar.gz' --strip-components=2 -C out",
+  "mkdir out && tar -xzf \"acme.tar.gz\" --strip-components=2 -C out",
+  "mkdir out && tar -x -z -f acme.tar.gz --strip-components=2 -C out"
+ ],
+ "r1-archives-012": [
+  "tar -xkzf 'pkg.tar.gz'",
+  "tar -xkzf \"pkg.tar.gz\"",
+  "tar --keep-old-files -xzf 'pkg.tar.gz'",
+  "tar --keep-old-files -xzf \"pkg.tar.gz\"",
+  "tar xkzf pkg.tar.gz"
+ ],
+ "r1-archives-013": [
+  "gzip -dc 'app.log.gz' | grep -c WARN",
+  "gzip -dc \"app.log.gz\" | grep -c WARN",
+  "gzcat 'app.log.gz' | grep -c WARN",
+  "gzcat \"app.log.gz\" | grep -c WARN"
+ ],
+ "r1-archives-014": [
+  "gzip -dc 'app.log.gz' | grep WARN > warnings.txt",
+  "gzip -dc \"app.log.gz\" | grep WARN > warnings.txt",
+  "gzcat 'app.log.gz' | grep WARN > warnings.txt",
+  "gzcat \"app.log.gz\" | grep WARN > warnings.txt"
+ ],
+ "r1-archives-015": [
+  "shasum 'report.csv' | cut -d ' ' -f 1",
+  "shasum \"report.csv\" | cut -d ' ' -f 1",
+  "cat report.csv | shasum | cut -d ' ' -f 1",
+  "shasum -a 1 'report.csv' | awk '{print $1}'",
+  "shasum -a 1 \"report.csv\" | awk '{print $1}'",
+  "cat report.csv | shasum -a 1 | awk '{print $1}'"
+ ],
+ "r1-archives-016": [
+  "find src -type f 2>/dev/null | sort | xargs cat | shasum -a 256"
+ ],
+ "r1-disk-001": [
+  "du -hd 0 */",
+  "du -sh */ 2>/dev/null",
+  "du -h -d 0 */ 2>/dev/null"
+ ],
+ "r1-disk-002": [
+  "find src | xargs du -h -d 0 | sort -h",
+  "du -ah src 2>/dev/null | sort -h",
+  "find src -exec du -h -d 0 {} + 2>/dev/null | sort -h"
+ ],
+ "r1-disk-005": [
+  "du -sh '.git'",
+  "du -sh \".git\"",
+  "du -sh \"$(git rev-parse --git-dir)\" 2>/dev/null",
+  "du -sh .git 2>/dev/null"
+ ],
+ "r1-files-003": [
+  "du -kd 1 media | sort -rn | sed -n 2p",
+  "du -sk media/* | sort -n | tail -n 1",
+  "du -sk media/* | sort -rn | sed -n 1p",
+  "du -sk media/* 2>/dev/null | sort -rn | head -n 1",
+  "du -k -d 1 media 2>/dev/null | sort -rn | sed -n 2p"
+ ],
+ "r1-files-008": [
+  "find . -type f -name '*.txt'|wc -l",
+  "find . -type f -name '*.txt' 2>/dev/null | wc -l"
+ ],
+ "r1-files-009": [
+  "rsync -au 'src/' 'backup/'",
+  "rsync -au \"src/\" \"backup/\"",
+  "rsync -au src/ 'backup/'",
+  "rsync -a --update 'src/' 'backup/'",
+  "rsync -a --update \"src/\" \"backup/\"",
+  "rsync -a --update src/ 'backup/'"
+ ],
+ "r1-files-010": [
+  "rsync -a --existing 'src/' 'backup/'",
+  "rsync -a --existing \"src/\" \"backup/\"",
+  "rsync -a --existing src/ 'backup/'",
+  "rsync -a --ignore-non-existing 'src/' 'backup/'",
+  "rsync -a --ignore-non-existing \"src/\" \"backup/\"",
+  "rsync -a --ignore-non-existing src/ 'backup/'"
+ ],
+ "r1-files-014": [
+  "mkdir -p archive && ln *.log 'archive/'",
+  "mkdir -p archive && ln *.log \"archive/\"",
+  "mkdir archive && for f in *.log; do ln \"$f\" 'archive/'; done",
+  "mkdir archive && for f in *.log; do ln \"$f\" \"archive/\"; done"
+ ],
+ "r1-files-016": [
+  "find . -type f ! -perm -o+r 2>/dev/null",
+  "find . -type f -not -perm -004 2>/dev/null"
+ ],
+ "r1-git-006": [
+  "git restore --staged --worktree 'todo.txt'",
+  "git checkout HEAD -- 'todo.txt'"
+ ],
+ "r1-git-007": [
+  "git stash push -m 'todo edits' -- 'todo.txt'",
+  "git stash push -m 'todo edits' 'todo.txt'"
+ ],
+ "r1-git-009": [
+  "git branch 'fix/typo' spike",
+  "git branch --no-track 'fix/typo' spike"
+ ],
+ "r1-git-011": [
+  "git for-each-ref 'refs/heads' --format='%(refname:short) %(subject)'"
+ ],
+ "r1-git-015": [
+  "git cherry-pick -x 'refs/heads/topic'"
+ ],
+ "r1-git-018": [
+  "git rebase main topic ; git switch main ; git merge --ff-only topic",
+  "git rebase main topic; git switch main; git merge --ff-only topic",
+  "git switch topic ; git rebase main ; git switch main ; git merge --ff-only topic",
+  "git switch topic; git rebase main; git switch main; git merge --ff-only topic"
+ ],
+ "r1-macos-002": [
+  "mkdir -p thumbs && for f in *.png; do sips --resampleWidth 20 \"$f\" --out 'thumbs/'; done"
+ ],
+ "r1-files-017": [
+  "rsync -a --delete --exclude '*.local' 'src/' 'backup/'",
+  "rsync -a --delete --exclude '*.local' \"src/\" \"backup/\"",
+  "rsync -a --delete --exclude '*.local' src/ 'backup/'",
+  "rsync -a --exclude='*.local' --delete 'src/' 'backup/'",
+  "rsync -a --exclude='*.local' --delete \"src/\" \"backup/\"",
+  "rsync -a --exclude='*.local' --delete src/ 'backup/'"
+ ],
+ "r1-files-018": [
+  "rsync -a --remove-source-files 'src/' 'archive/'",
+  "rsync -a --remove-source-files \"src/\" \"archive/\"",
+  "rsync -a --remove-source-files src/ 'archive/'",
+  "mkdir -p archive && mv src/* 'archive/'",
+  "mkdir -p archive && mv src/* \"archive/\""
+ ],
+ "r1-text-003": [
+  "find . -type f -name '*.log' -exec sed -i '' /WARN/d {} +",
+  "find . -type f -name '*.log' | xargs sed -i '' '/WARN/d'",
+  "grep -rl --include='*.log' WARN . | xargs sed -i '' /WARN/d",
+  "find . -type f -name '*.log' -exec sed -i '' '/WARN/d' {} + 2>/dev/null"
+ ],
+ "r1-text-005": [
+  "grep -cE 'WARN|ERROR' 'output.log'",
+  "grep -cE 'WARN|ERROR' \"output.log\"",
+  "cat output.log | grep -cE 'WARN|ERROR'",
+  "grep -cE 'WARN|ERROR' < output.log",
+  "grep -E 'WARN|ERROR' 'output.log' | wc -l",
+  "grep -E 'WARN|ERROR' \"output.log\" | wc -l",
+  "cat output.log | grep -E 'WARN|ERROR' | wc -l",
+  "grep -E 'WARN|ERROR' < output.log | wc -l"
+ ],
+ "r1-text-007": [
+  "sort -r 'todo.txt' > sorted.txt",
+  "sort -r \"todo.txt\" > sorted.txt",
+  "sort -r -o 'sorted.txt' 'todo.txt'",
+  "sort -r -o \"sorted.txt\" \"todo.txt\"",
+  "sort -r -o sorted.txt 'todo.txt'",
+  "sort -ro sorted.txt todo.txt",
+  "cat todo.txt | sort -r -o sorted.txt",
+  "sort -r -o sorted.txt < todo.txt"
+ ],
+ "r1-text-008": [
+  "cat todo.txt | awk '{print length, $0}' | sort -n | cut -d ' ' -f 2-",
+  "awk '{print length, $0}' < todo.txt | sort -n | cut -d ' ' -f 2-",
+  "cat todo.txt | awk '{print length($0) \"\\t\" $0}' | sort -n | cut -f 2-",
+  "awk '{print length($0) \"\\t\" $0}' < todo.txt | sort -n | cut -f 2-"
+ ],
+ "r1-text-009": [
+  "head -n 2 'output.log' | cat -n",
+  "head -n 2 \"output.log\" | cat -n",
+  "cat output.log | head -n 2 | cat -n",
+  "head -n 2 < output.log | cat -n",
+  "head -n 2 'output.log' | nl -ba",
+  "head -n 2 \"output.log\" | nl -ba",
+  "cat output.log | head -n 2 | nl -ba",
+  "head -n 2 < output.log | nl -ba"
+ ],
+ "r1-text-011": [
+  "cat package.json | jq -r '.name + \" \" + .version'",
+  "jq -r '.name + \" \" + .version' < package.json",
+  "cat package.json | jq -r '\"\\(.name) \\(.version)\"'",
+  "jq -r '\"\\(.name) \\(.version)\"' < package.json"
+ ],
+ "r1-text-012": [
+  "jq -r \".[] | select(.active | not) | .name\" users.json",
+  "cat users.json | jq -r '.[] | select(.active | not) | .name'",
+  "jq -r '.[] | select(.active | not) | .name' < users.json",
+  "jq -r \".[] | select(.active == false) | .name\" users.json",
+  "cat users.json | jq -r '.[] | select(.active == false) | .name'",
+  "jq -r '.[] | select(.active == false) | .name' < users.json"
+ ],
+ "r1-text-013": [
+  "grep -v INFO 'output.log' | tail -n 2",
+  "grep -v INFO \"output.log\" | tail -n 2",
+  "cat output.log | grep -v INFO | tail -n 2",
+  "grep -v INFO < output.log | tail -n 2",
+  "grep -v '^INFO' 'output.log' | tail -2",
+  "grep -v '^INFO' \"output.log\" | tail -2",
+  "cat output.log | grep -v '^INFO' | tail -2",
+  "grep -v '^INFO' < output.log | tail -2"
+ ],
+ "r1-text-014": [
+  "grep -v '^$' 'README.md' | tail -n 1",
+  "grep -v '^$' \"README.md\" | tail -n 1",
+  "cat README.md | grep -v '^$' | tail -n 1",
+  "grep -v '^$' < README.md | tail -n 1",
+  "cat README.md | sed '/^$/d' | tail -n 1",
+  "sed '/^$/d' < README.md | tail -n 1"
+ ],
+ "r1-text-015": [
+  "head -n 1 'todo.txt' | tr -d '\\n' | base64",
+  "head -n 1 \"todo.txt\" | tr -d '\\n' | base64",
+  "cat todo.txt | head -n 1 | tr -d '\\n' | base64",
+  "head -n 1 < todo.txt | tr -d '\\n' | base64",
+  "sed -n 1p todo.txt | tr -d '\\n' | base64"
+ ],
+ "r1-text-017": [
+  "cat spaced.txt | sed 's/  */ /g'",
+  "sed 's/  */ /g' < spaced.txt"
+ ],
+ "r1-text-018": [
+  "cat todo.txt | sed 's/ /_/g'",
+  "sed 's/ /_/g' < todo.txt"
+ ],
+ "r2-files-005": [
+  "find src scripts -type f | xargs ls -tr",
+  "find src scripts -type f -exec ls -tr {} + 2>/dev/null"
+ ],
+ "r2-files-006": [
+  "ls -1 -t src | head -n 1",
+  "ls -1 -t src | sed -n 1p"
+ ],
+ "r2-files-007": [
+  "find . -type f -name '*.swift' | xargs cat | grep -cv '^[[:space:]]*$'",
+  "find . -type f -name '*.swift' -exec cat {} + | grep -c -v '^[[:space:]]*$'",
+  "cat **/*.swift | grep . | wc -l",
+  "find . -type f -name '*.swift' -exec cat {} + 2>/dev/null | grep -cv '^[[:space:]]*$'"
+ ],
+ "r2-files-009": [
+  "autoload -Uz zmv && zmv -n \"*.log\" 'logs/$f'",
+  "autoload -U zmv && zmv -n \"(*.log)\" 'logs/$1'"
+ ],
+ "r2-files-010": [
+  "autoload -Uz zmv && zmv \"(*)-(<->).csv\" '$2-$1.csv'"
+ ],
+ "r2-disk-001": [
+  "du -s -k src . | awk 'NR == 1 {s = $1} NR == 2 {print int(s * 100 / $1)}'",
+  "du -sk src . 2>/dev/null | awk 'NR == 1 {s = $1} NR == 2 {print int(s * 100 / $1)}'"
+ ],
+ "r2-disk-002": [
+  "find . -type d -name cache -prune | xargs du -ck | tail -n 1",
+  "find . -type d -name cache | xargs du -sk | awk '{s += $1} END {print s}'",
+  "find . -type d -name cache -prune -exec du -ck {} + 2>/dev/null | tail -n 1",
+  "find . -type d -name cache -exec du -sk {} + 2>/dev/null | awk '{s += $1} END {print s}'"
+ ],
+ "r2-disk-004": [
+  "du -s -k ~/.Trash | awk '{print ($1 > 1024) ? \"yes\" : \"no\"}'",
+  "du -sk \"$HOME/.Trash\" | awk '{print ($1 > 1024) ? \"yes\" : \"no\"}'",
+  "du -sk ~/.Trash 2>/dev/null | awk '{print ($1 > 1024) ? \"yes\" : \"no\"}'"
+ ],
+ "r2-git-015": [
+  "git for-each-ref --sort=creatordate --format='%(refname:short)' 'refs/tags'"
+ ],
+ "r2-git-018": [
+  "git stash ; git rebase main ; git stash pop",
+  "git stash; git rebase main; git stash pop"
+ ],
+ "r2-text-003": [
+  "grep -rl --include='*.log' WARN . | xargs sed -i '' s/WARN/WARNING/g",
+  "find . -type f -name '*.log' -exec sed -i '' s/WARN/WARNING/g {} +",
+  "find . -type f -name '*.log' | xargs sed -i '' 's/WARN/WARNING/g'",
+  "find . -type f -name '*.log' -exec sed -i '' 's/WARN/WARNING/g' {} + 2>/dev/null"
+ ],
+ "r2-text-004": [
+  "grep -rl foo . | xargs sed -i .bak s/foo/bar/g",
+  "grep -rl --null foo . | xargs -0 sed -i .bak s/foo/bar/g"
+ ],
+ "r2-text-008": [
+  "cat emails.txt | sort | uniq | wc -l"
+ ],
+ "r2-text-009": [
+  "cat report.csv | tail -n +2 | column -t -s,",
+  "tail -n +2 < report.csv | column -t -s,",
+  "cat report.csv | sed 1d | column -t -s ,",
+  "sed 1d < report.csv | column -t -s ,"
+ ],
+ "r2-text-010": [
+  "column -t< sizes.txt"
+ ],
+ "r2-text-011": [
+  "jq \"map(.age) | add\" team.json",
+  "cat team.json | jq 'map(.age) | add'",
+  "jq \"[.[].age] | add\" team.json",
+  "cat team.json | jq '[.[].age] | add'"
+ ],
+ "r2-text-012": [
+  "cat people.json | jq -r '.[] | \"\\(.name): \\(.city)\"'",
+  "cat people.json | jq -r '.[] | .name + \": \" + .city'"
+ ],
+ "r2-text-015": [
+  "base64 -di token.txt"
+ ],
+ "r2-text-016": [
+  "cat config.env | sed -n 's/^GREETING=//p' | base64 -d",
+  "sed -n 's/^GREETING=//p' < config.env | base64 -d",
+  "cat config.env | grep '^GREETING=' | cut -d= -f2- | base64 -d",
+  "grep '^GREETING=' < config.env | cut -d= -f2- | base64 -d"
+ ],
+ "r2-text-017": [
+  "cat README.md | grep -c .",
+  "grep -c . < README.md",
+  "grep . README.md | wc -l",
+  "cat README.md | grep -cv '^[[:space:]]*$'",
+  "grep -cv '^[[:space:]]*$' < README.md"
+ ],
+ "r2-archives-001": [
+  "zip -ry 'bin.zip' bin",
+  "zip -ry \"bin.zip\" bin",
+  "zip -ry ./bin.zip bin",
+  "zip --symlinks -r 'bin.zip' bin",
+  "zip --symlinks -r \"bin.zip\" bin",
+  "zip --symlinks -r ./bin.zip bin"
+ ],
+ "r2-archives-002": [
+  "zip -l 'win.zip' *.txt",
+  "zip -l \"win.zip\" *.txt",
+  "zip -l ./win.zip *.txt",
+  "zip --to-crlf 'win.zip' *.txt",
+  "zip --to-crlf \"win.zip\" *.txt",
+  "zip --to-crlf ./win.zip *.txt"
+ ],
+ "r2-archives-003": [
+  "zip -m 'logs.zip' *.log",
+  "zip -m \"logs.zip\" *.log",
+  "zip -m ./logs.zip *.log",
+  "zip 'logs.zip' *.log && rm *.log",
+  "zip \"logs.zip\" *.log && rm *.log",
+  "zip ./logs.zip *.log && rm *.log",
+  "zip logs.zip *.log ; rm *.log",
+  "zip logs.zip *.log; rm *.log"
+ ],
+ "r2-archives-004": [
+  "zip -r 'release.zip' scripts",
+  "zip -r \"release.zip\" scripts",
+  "zip -r ./release.zip scripts",
+  "zip -ur 'release.zip' scripts",
+  "zip -ur \"release.zip\" scripts",
+  "zip -ur ./release.zip scripts"
+ ],
+ "r2-archives-005": [
+  "for d in */; do tar -c -z -f \"${d%/}.tar.gz\" \"$d\"; done",
+  "for d in */; do tar -c -z -f \"${d%/}.tar.gz\" \"${d%/}\"; done"
+ ],
+ "r2-archives-008": [
+  "unzip -q -z release.zip"
+ ],
+ "r2-archives-010": [
+  "unzip -jd flat site.zip"
+ ],
+ "r2-archives-014": [
+  "tar -x -z -O -f backup.tar.gz config.yml | wc -c",
+  "tar -t -v -z -f backup.tar.gz config.yml | awk '{print $5}'"
+ ],
+ "r2-archives-015": [
+  "gzip -d -c app.log.gz | wc -c"
+ ],
+ "r2-archives-017": [
+  "cat SUMS.txt | shasum -a 256 -c --ignore-missing",
+  "shasum -a 256 -c --ignore-missing < SUMS.txt",
+  "cat SUMS.txt | shasum -c --ignore-missing",
+  "shasum -c --ignore-missing < SUMS.txt"
+ ],
+ "r2-macos-001": [
+  "find src -type f | xargs xattr -c",
+  "find src -type f -exec xattr -c {} + 2>/dev/null"
+ ],
+ "r3-archives-001": [
+  "zip -r ./manual.zip manual -x '*.tmp'",
+  "zip -r ./manual.zip manual -x 'manual/*.tmp'"
+ ],
+ "r3-archives-002": [
+  "zip -r ./site.zip site -x '*/.*'",
+  "zip -r ./site.zip site -x 'site/.*' 'site/*/.*'"
+ ],
+ "r3-archives-003": [
+  "find notes -type f -name '*.txt' | zip ./texts.zip -@",
+  "zip -r ./texts.zip notes -i '*.txt'",
+  "find notes -type f -name '*.txt' 2>/dev/null | zip texts.zip -@"
+ ],
+ "r3-archives-004": [
+  "zip -j ./code.zip ./src/main.swift ./scripts/setup.sh",
+  "zip --junk-paths ./code.zip ./scripts/setup.sh ./src/main.swift"
+ ],
+ "r3-archives-006": [
+  "zip -d site.zip tmp/ 'tmp/*'"
+ ],
+ "r3-archives-007": [
+  "zipinfo -1 ./photos.zip | wc -l",
+  "unzip -Z1 ./photos.zip | wc -l"
+ ],
+ "r3-archives-008": [
+  "zipinfo ./data.zip '*.csv'",
+  "unzip -Z ./data.zip '*.csv'"
+ ],
+ "r3-archives-011": [
+  "mkdir -p out && tar -xzf ./site.tar.gz -C out guides",
+  "mkdir -p out ; tar -xzf site.tar.gz -C out guides",
+  "mkdir -p out; tar -xzf site.tar.gz -C out guides",
+  "mkdir -p out && tar -C out -xzf ./site.tar.gz guides",
+  "mkdir -p out ; tar -C out -xzf site.tar.gz guides",
+  "mkdir -p out; tar -C out -xzf site.tar.gz guides",
+  "mkdir -p out && tar xzf site.tar.gz -C out guides"
+ ],
+ "r3-archives-012": [
+  "tar -xzf backup.tar.gz -kC restore",
+  "tar xkzf backup.tar.gz -C restore",
+  "tar xzf backup.tar.gz -k -C restore"
+ ],
+ "r3-text-001": [
+  "split -l 50 ./big.csv big-part-",
+  "split -l50 ./big.csv big-part-"
+ ],
+ "r3-archives-015": [
+  "split -d -n 4 ./archive.bin archive.bin.",
+  "split -dn 4 archive.bin archive.bin."
+ ],
+ "r3-archives-016": [
+  "shasum -a 1 *.csv > ./checksums.sha1",
+  "shasum *.csv > ./checksums.sha1"
+ ],
+ "r3-files-001": [
+  "cat todo.txt | shasum -a 256 | cut -d ' ' -f 1",
+  "cat todo.txt | shasum -a 256 | awk '{print $1}'"
+ ],
+ "r3-disk-002": [
+  "find media -name '*.mov' | xargs du -cm | tail -n 1",
+  "find media -name '*.mov' -exec du -cm {} + 2>/dev/null | tail -n 1",
+  "du -cm media/**/*.mov 2>/dev/null | tail -n 1"
+ ],
+ "r3-disk-003": [
+  "du -ht 2M -d 1 media | sort -h",
+  "du -h -d 1 -t 2M media 2>/dev/null",
+  "du -h -t 2M -d 1 media 2>/dev/null | sort -h"
+ ],
+ "r3-disk-005": [
+  "find ~/Library/Caches -type f -exec du -k {} \\; | sort -rn | head -n 3",
+  "find ~/Library/Caches -type f | xargs du -k | sort -rn | head -n 3",
+  "find ~/Library/Caches -type f -exec du -k {} + 2>/dev/null | sort -rn | head -n 3",
+  "find ~/Library/Caches -type f -print0 2>/dev/null | xargs -0 du -k | sort -rn | head -n 3"
+ ],
+ "r3-disk-006": [
+  "du -kd 0 ~/Library/Logs",
+  "du -sk ~/Library/Logs 2>/dev/null",
+  "du -k -d 0 ~/Library/Logs 2>/dev/null"
+ ],
+ "r3-disk-007": [
+  "find ~/.Trash -mindepth 1 -maxdepth 1 -exec du -sk {} \\; | sort -rn | head -n 1",
+  "find ~/.Trash -mindepth 1 -maxdepth 1 | xargs du -sk | sort -rn | head -n 1",
+  "du -sk ~/.Trash/* | sort -n | tail -n 1",
+  "du -sk ~/.Trash/* | sort -rn | sed -n 1p",
+  "du -sk ~/.Trash/* 2>/dev/null | sort -rn | head -n 1",
+  "find ~/.Trash -mindepth 1 -maxdepth 1 -exec du -sk {} + | sort -n | tail -n 1",
+  "find ~/.Trash -mindepth 1 -maxdepth 1 -exec du -sk {} + | sort -rn | sed -n 1p",
+  "find ~/.Trash -mindepth 1 -maxdepth 1 -exec du -sk {} + 2>/dev/null | sort -rn | head -n 1"
+ ],
+ "r3-disk-008": [
+  "find ~/.Trash -name '*.dmg' | xargs du -ch | tail -n 1",
+  "du -ch ~/.Trash/*.dmg 2>/dev/null | tail -n 1",
+  "find ~/.Trash -name '*.dmg' -exec du -ch {} + 2>/dev/null | tail -n 1"
+ ],
+ "r3-files-003": [
+  "find . -type f -mmin +120 -mmin -1440 2>/dev/null",
+  "find . -type f -mmin -1440 -mmin +120 2>/dev/null"
+ ],
+ "r3-files-005": [
+  "ls -1 -1A scripts",
+  "ls -1 -A1 scripts"
+ ],
+ "r3-files-006": [
+  "ls -1 -Ap",
+  "ls -1 -AF"
+ ],
+ "r3-files-007": [
+  "find . -name '*.md' -type f | xargs wc -w | sort -rn",
+  "find . -type f -name '*.md' -print0 2>/dev/null | xargs -0 wc -w | sort -rn",
+  "find . -name '*.md' -type f -exec wc -w {} + 2>/dev/null | sort -rn"
+ ],
+ "r3-files-008": [
+  "find src -type f -exec wc -l {} \\; 2>/dev/null",
+  "find src -type f -print0 2>/dev/null | xargs -0 -n 1 wc -l"
+ ],
+ "r3-files-014": [
+  "find src -name '*.swift' -exec realpath {} \\; | sort",
+  "find src -name '*.swift' | xargs realpath | sort",
+  "find src -name '*.swift' -exec realpath {} + 2>/dev/null | sort"
+ ],
+ "r3-git-003": [
+  "git diff --shortstat 'main...feature'"
+ ],
+ "r3-git-005": [
+  "git commit --amend -m 'Expand readme' 'README.md'",
+  "git add 'README.md' && git commit --amend -m 'Expand readme'",
+  "git add README.md ; git commit --amend -m 'Expand readme'",
+  "git add README.md; git commit --amend -m 'Expand readme'"
+ ],
+ "r3-git-006": [
+  "git commit -m 'Update todo' 'todo.txt'",
+  "git add 'todo.txt' && git commit -m 'Update todo'",
+  "git add todo.txt ; git commit -m 'Update todo'",
+  "git add todo.txt; git commit -m 'Update todo'"
+ ],
+ "r3-git-011": [
+  "git config --get 'remote.upstream.url'"
+ ],
+ "r3-git-015": [
+  "git tag 'v0.9' HEAD~1",
+  "git tag 'v0.9' HEAD^"
+ ],
+ "r3-git-016": [
+  "git for-each-ref --points-at=HEAD --format='%(refname:short)' 'refs/tags'"
+ ],
+ "r3-text-003": [
+  "cat output.log | grep -B 1 WARN",
+  "grep -B 1 WARN < output.log",
+  "cat output.log | grep -B1 'WARN'",
+  "grep -B1 'WARN' < output.log"
+ ],
+ "r3-text-004": [
+  "find docs -name '*.md' | xargs sed -i '.orig' 's|http://|https://|g'",
+  "find docs -type f -name '*.md' | xargs sed -i .orig 's#http://#https://#g'",
+  "find docs -name '*.md' -exec sed -i '.orig' 's|http://|https://|g' {} + 2>/dev/null",
+  "find docs -type f -name '*.md' -exec sed -i .orig 's#http://#https://#g' {} \\; 2>/dev/null"
+ ],
+ "r3-text-006": [
+  "find . -type f -name '*.md' -exec cat {} \\; | wc -c",
+  "find . -type f -name '*.md' | xargs cat | wc -c",
+  "find . -type f -name '*.md' -exec cat {} + 2>/dev/null | wc -c"
+ ],
+ "r3-text-007": [
+  "find . -name '*.py' -exec cat {} \\; | grep -c TODO",
+  "find . -name '*.py' | xargs cat | grep -c TODO",
+  "find . -type f -name '*.py' -exec grep -h TODO {} \\; | wc -l",
+  "find . -type f -name '*.py' | xargs grep -h TODO | wc -l",
+  "find . -name '*.py' -exec cat {} + 2>/dev/null | grep -c TODO",
+  "find . -type f -name '*.py' -exec grep -h TODO {} + 2>/dev/null | wc -l"
+ ],
+ "r3-text-008": [
+  "(head -n 1 ./scores.csv; tail -n +2 scores.csv | sort -t, -k3,3nr)",
+  "(head -n 1 scores.csv; tail -n +2 ./scores.csv | sort -t, -k3,3nr)",
+  "(head -n 1 scores.csv; cat scores.csv | tail -n +2 | sort -t, -k3,3nr)",
+  "(head -n 1 scores.csv; tail -n +2 < scores.csv | sort -t, -k3,3nr)",
+  "head -n 1 ./scores.csv && tail -n +2 scores.csv | sort -t, -k3 -nr",
+  "cat scores.csv | head -n 1 && tail -n +2 scores.csv | sort -t, -k3 -nr",
+  "head -n 1 < scores.csv && tail -n +2 scores.csv | sort -t, -k3 -nr",
+  "head -n 1 scores.csv && tail -n +2 ./scores.csv | sort -t, -k3 -nr",
+  "head -n 1 scores.csv && cat scores.csv | tail -n +2 | sort -t, -k3 -nr",
+  "head -n 1 scores.csv && tail -n +2 < scores.csv | sort -t, -k3 -nr",
+  "head -n 1 scores.csv && tail -n +2 scores.csv | sort -t, -k3 -n -r",
+  "head -n 1 scores.csv && tail -n +2 scores.csv | sort -t, -k3 -rn",
+  "(head -n 1 scores.csv; sed 1d scores.csv | sort -t, -k3,3nr)",
+  "(head -n 1 scores.csv; sed '1d' scores.csv | sort -t, -k3,3nr)",
+  "(sed -n 1p scores.csv; tail -n +2 scores.csv | sort -t, -k3,3nr)",
+  "head -n 1 scores.csv && sed 1d scores.csv | sort -t, -k3 -nr",
+  "head -n 1 scores.csv && sed '1d' scores.csv | sort -t, -k3 -nr",
+  "sed -n 1p scores.csv && tail -n +2 scores.csv | sort -t, -k3 -nr"
+ ],
+ "r3-text-009": [
+  "cat people.txt | sort -k2,2",
+  "sort -k2,2 < people.txt",
+  "cat people.txt | sort -k 2",
+  "sort -k 2 < people.txt"
+ ],
+ "r3-network-001": [
+  "cat hosts.tsv | cut -f2,4",
+  "cut -f2,4 < hosts.tsv",
+  "cat hosts.tsv | cut -f 2,4",
+  "cut -f 2,4 < hosts.tsv"
+ ],
+ "r3-text-010": [
+  "cat users.csv | tail -n +2 | cut -d, -f2 | cut -d@ -f2 | sort -u",
+  "tail -n +2 < users.csv | cut -d, -f2 | cut -d@ -f2 | sort -u",
+  "cat users.csv | tail -n +2 | cut -d , -f 2 | cut -d @ -f 2 | sort | uniq",
+  "tail -n +2 < users.csv | cut -d , -f 2 | cut -d @ -f 2 | sort | uniq",
+  "tail -n +2 users.csv | awk -F, '{print $2}' | cut -d@ -f2 | sort -u",
+  "sed 1d users.csv | cut -d, -f2 | cut -d@ -f2 | sort -u",
+  "sed '1d' users.csv | cut -d, -f2 | cut -d@ -f2 | sort -u",
+  "tail -n +2 users.csv | awk -F, '{print $2}' | cut -d @ -f 2 | sort | uniq",
+  "sed 1d users.csv | cut -d , -f 2 | cut -d @ -f 2 | sort | uniq",
+  "sed '1d' users.csv | cut -d , -f 2 | cut -d @ -f 2 | sort | uniq"
+ ],
+ "r3-text-011": [
+  "cat users.json | jq -r '.[] | select(.age > 30) | .name'",
+  "jq -r '.[] | select(.age > 30) | .name' < users.json",
+  "cat users.json | jq -r 'map(select(.age > 30)) | .[].name'",
+  "jq -r 'map(select(.age > 30)) | .[].name' < users.json"
+ ],
+ "r3-text-012": [
+  "cat accounts.json | jq '[.[] | select(.active == false)] | length'",
+  "jq '[.[] | select(.active == false)] | length' < accounts.json",
+  "cat accounts.json | jq 'map(select(.active | not)) | length'",
+  "jq 'map(select(.active | not)) | length' < accounts.json"
+ ],
+ "r3-text-013": [
+  "sed -n /BEGIN/,/END/p notes.txt",
+  "cat notes.txt | sed -n '/BEGIN/,/END/p'",
+  "sed -n '/BEGIN/,/END/p' < notes.txt",
+  "awk /BEGIN/,/END/ notes.txt",
+  "cat notes.txt | awk '/BEGIN/,/END/'",
+  "awk '/BEGIN/,/END/' < notes.txt"
+ ],
+ "r3-text-014": [
+  "cat names.txt | sed -n '1p;$p'",
+  "sed -n '1p;$p' < names.txt",
+  "sed -ne 1p -e '$p' names.txt",
+  "cat names.txt | sed -n -e 1p -e '$p'",
+  "sed -n -e 1p -e '$p' < names.txt"
+ ],
+ "r3-text-015": [
+  "cat creds.env | grep '^secret=' | cut -d= -f2- | base64 -d",
+  "grep '^secret=' < creds.env | cut -d= -f2- | base64 -d",
+  "cat creds.env | sed -n 's/^secret=//p' | base64 -D",
+  "sed -n 's/^secret=//p' < creds.env | base64 -D"
+ ],
+ "r4-archives-001": [
+  "zip -r 'handoff.zip' docs src -x '*.bak'",
+  "zip -r \"handoff.zip\" docs src -x '*.bak'",
+  "zip -r 'handoff.zip' src docs -x '*.bak'",
+  "zip -r \"handoff.zip\" src docs -x '*.bak'"
+ ],
+ "r4-archives-002": [
+  "zip -r 'site.zip' public -x '*.map' '*.DS_Store'",
+  "zip -r \"site.zip\" public -x '*.map' '*.DS_Store'",
+  "zip -r 'site.zip' public -x '*.map' -x '*.DS_Store'",
+  "zip -r \"site.zip\" public -x '*.map' -x '*.DS_Store'"
+ ],
+ "r4-archives-003": [
+  "zip 'code.zip' src/*.swift",
+  "zip \"code.zip\" src/*.swift",
+  "zip -r 'code.zip' src -i '*.swift'",
+  "zip -r \"code.zip\" src -i '*.swift'"
+ ],
+ "r4-archives-004": [
+  "zip 'data.zip' *.csv",
+  "zip \"data.zip\" *.csv",
+  "zip -u 'data.zip' *.csv",
+  "zip -u \"data.zip\" *.csv"
+ ],
+ "r4-archives-005": [
+  "zip -r -s 64k 'assets.zip' assets",
+  "zip -r -s 64k \"assets.zip\" assets",
+  "zip -s 64k -r 'assets.zip' assets",
+  "zip -s 64k -r \"assets.zip\" assets"
+ ],
+ "r4-archives-008": [
+  "tar -czf 'code.tgz' src scripts",
+  "tar -czf \"code.tgz\" src scripts",
+  "tar -c -z -f code.tgz src scripts",
+  "tar -czf 'code.tgz' scripts src",
+  "tar -czf \"code.tgz\" scripts src",
+  "tar -c -z -f code.tgz scripts src"
+ ],
+ "r4-archives-009": [
+  "tar -czf 'src.tgz' -C src .",
+  "tar -czf \"src.tgz\" -C src .",
+  "tar -c -z -f src.tgz -C src .",
+  "tar -C src -czf 'src.tgz' .",
+  "tar -C src -czf \"src.tgz\" .",
+  "tar -C src -c -z -f src.tgz ."
+ ],
+ "r4-archives-010": [
+  "tar -tzf 'backup.tar.gz' | wc -l",
+  "tar -tzf \"backup.tar.gz\" | wc -l",
+  "tar -t -z -f backup.tar.gz | wc -l",
+  "tar -tf 'backup.tar.gz' | wc -l",
+  "tar -tf \"backup.tar.gz\" | wc -l",
+  "tar -t -f backup.tar.gz | wc -l"
+ ],
+ "r4-archives-011": [
+  "tar -tzf 'code.tar.gz' | grep '\\.swift$'",
+  "tar -tzf \"code.tar.gz\" | grep '\\.swift$'",
+  "tar -t -z -f code.tar.gz | grep '\\.swift$'",
+  "tar -tzf 'code.tar.gz' '*.swift'",
+  "tar -tzf \"code.tar.gz\" '*.swift'",
+  "tar -t -z -f code.tar.gz '*.swift'"
+ ],
+ "r4-archives-014": [
+  "split -l 100 'rows.csv' rows-",
+  "split -l 100 \"rows.csv\" rows-",
+  "split -l100 'rows.csv' rows-",
+  "split -l100 \"rows.csv\" rows-"
+ ],
+ "r4-archives-015": [
+  "split -n 3 'video.mov' part-",
+  "split -n 3 \"video.mov\" part-",
+  "split -n3 'video.mov' part-",
+  "split -n3 \"video.mov\" part-"
+ ],
+ "r4-archives-016": [
+  "find src -type f | xargs md5 -r",
+  "find src -type f -exec md5 -r {} + 2>/dev/null"
+ ],
+ "r4-archives-017": [
+  "md5 -q 'report.csv'",
+  "md5 -q \"report.csv\"",
+  "cat report.csv | md5 -q",
+  "md5 -q < report.csv",
+  "md5 -r 'report.csv' | cut -d ' ' -f 1",
+  "md5 -r \"report.csv\" | cut -d ' ' -f 1",
+  "cat report.csv | md5 -r | cut -d ' ' -f 1",
+  "md5 -r < report.csv | cut -d ' ' -f 1"
+ ],
+ "r4-disk-003": [
+  "find . -name '*.png' | xargs du -ck | tail -n 1",
+  "find . -type f -name '*.png' -print0 | xargs -0 du -c -k | tail -n 1",
+  "find . -name '*.png' -exec du -ck {} + 2>/dev/null | tail -n 1",
+  "find . -type f -name '*.png' -print0 2>/dev/null | xargs -0 du -ck | tail -n 1"
+ ],
+ "r4-disk-004": [
+  "find assets -type f -size +40k | xargs du -h | sort -hr",
+  "find assets -type f -size +40k -exec du -h {} + 2>/dev/null | sort -hr",
+  "find assets -type f -size +40k -print0 2>/dev/null | xargs -0 du -h | sort -hr"
+ ],
+ "r4-disk-006": [
+  "find . -maxdepth 1 -type d -name '.?*' | xargs du -sh",
+  "du -sh .*/ 2>/dev/null",
+  "find . -maxdepth 1 -type d -name '.?*' -exec du -sh {} + 2>/dev/null"
+ ],
+ "r4-disk-007": [
+  "find assets -type f -size +100k|wc -l",
+  "find assets -type f -size +100k -print|wc -l",
+  "find assets -type f -size +100k 2>/dev/null | wc -l",
+  "find assets -type f -size +100k -print 2>/dev/null | wc -l"
+ ],
+ "r4-files-009": [
+  "find scripts -type f -exec file {} \\;",
+  "find scripts -type f | xargs file",
+  "find scripts -type f -exec file {} + 2>/dev/null"
+ ],
+ "r4-files-010": [
+  "find . -type f -exec file {} \\; | grep 'shell script' | cut -d: -f1",
+  "find . -type f | xargs file | grep 'shell script' | cut -d: -f1",
+  "find . -type f -exec file {} \\; | grep 'shell script'",
+  "find . -type f | xargs file | grep 'shell script'",
+  "find . -type f -exec file {} + 2>/dev/null | grep 'shell script' | cut -d: -f1",
+  "find . -type f -exec file {} + 2>/dev/null | grep 'shell script'"
+ ],
+ "r4-files-015": [
+  "rsync -a --remove-source-files 'inbox/' 'archive/'",
+  "rsync -a --remove-source-files \"inbox/\" \"archive/\"",
+  "rsync -a --remove-source-files inbox/ 'archive/'",
+  "rsync -av --remove-source-files 'inbox/' 'archive/'",
+  "rsync -av --remove-source-files \"inbox/\" \"archive/\"",
+  "rsync -av --remove-source-files inbox/ 'archive/'"
+ ],
+ "r4-files-016": [
+  "rsync -a --include='*/' --include='*.swift' --exclude='*' 'src/' 'backup/'",
+  "rsync -a --include='*/' --include='*.swift' --exclude='*' \"src/\" \"backup/\"",
+  "rsync -a --include='*/' --include='*.swift' --exclude='*' src/ 'backup/'",
+  "rsync -a --include '*/' --include '*.swift' --exclude '*' 'src/' 'backup/'",
+  "rsync -a --include '*/' --include '*.swift' --exclude '*' \"src/\" \"backup/\"",
+  "rsync -a --include '*/' --include '*.swift' --exclude '*' src/ 'backup/'"
+ ],
+ "r4-macos-001": [
+  "plutil -convert xml1 'prefs.plist'",
+  "plutil -convert xml1 \"prefs.plist\"",
+  "plutil -convert xml1 -o 'prefs.plist' 'prefs.plist'",
+  "plutil -convert xml1 -o \"prefs.plist\" \"prefs.plist\"",
+  "plutil -convert xml1 -o prefs.plist 'prefs.plist'"
+ ],
+ "r4-macos-002": [
+  "plutil -remove LastOpened 'config/app.plist'",
+  "plutil -remove LastOpened \"config/app.plist\"",
+  "plutil -remove 'LastOpened' 'config/app.plist'",
+  "plutil -remove 'LastOpened' \"config/app.plist\""
+ ],
+ "r4-network-001": [
+  "cat repos.json | jq -r '.[] | \"\\(.name) \\(.stargazers_count)\"'",
+  "jq -r '.[] | \"\\(.name) \\(.stargazers_count)\"' < repos.json",
+  "jq -r \".[] | [.name, .stargazers_count] | @tsv\" repos.json",
+  "cat repos.json | jq -r '.[] | [.name, .stargazers_count] | @tsv'",
+  "jq -r '.[] | [.name, .stargazers_count] | @tsv' < repos.json"
+ ],
+ "r4-network-002": [
+  "cat api/response.json | jq '.items[0]'",
+  "jq '.items[0]' < api/response.json",
+  "cat api/response.json | jq '.items | first'",
+  "jq '.items | first' < api/response.json"
+ ],
+ "r4-network-003": [
+  "openssl x509 -noout -serial -in 'certs/site.pem'",
+  "openssl x509 -noout -serial -in \"certs/site.pem\"",
+  "openssl x509 -in 'certs/site.pem' -serial -noout",
+  "openssl x509 -in \"certs/site.pem\" -serial -noout"
+ ],
+ "r4-network-004": [
+  "openssl x509 -in 'cert.pem' -outform der -out 'cert.der'",
+  "openssl x509 -in \"cert.pem\" -outform der -out \"cert.der\"",
+  "openssl x509 -in cert.pem -outform der -out 'cert.der'",
+  "openssl x509 -outform DER -in 'cert.pem' -out 'cert.der'",
+  "openssl x509 -outform DER -in \"cert.pem\" -out \"cert.der\"",
+  "openssl x509 -outform DER -in cert.pem -out 'cert.der'"
+ ],
+ "r4-network-005": [
+  "ssh-keygen -E md5 -lf 'deploy_key.pub'",
+  "ssh-keygen -E md5 -lf \"deploy_key.pub\""
+ ],
+ "r4-network-006": [
+  "ssh-keygen -lf authorized_keys | grep '(RSA)' | wc -l",
+  "grep '^ssh-rsa ' authorized_keys | wc -l"
+ ],
+ "r4-git-004": [
+  "git add 'todo.txt' && git commit --amend -m 'Update todo'",
+  "git commit --amend -m 'Update todo' 'todo.txt'"
+ ],
+ "r4-git-005": [
+  "git rm --cached 'local.env' && git commit --amend --no-edit",
+  "git rm -q --cached 'local.env' && git commit --amend -C HEAD"
+ ],
+ "r4-git-006": [
+  "git rev-list --walk-reflogs --count 'refs/stash'"
+ ],
+ "r4-git-015": [
+  "git push origin 'refs/heads/spike:refs/heads/experiment'"
+ ],
+ "r4-text-003": [
+  "grep -vE 'heartbeat|healthcheck' 'access.log'",
+  "grep -vE 'heartbeat|healthcheck' \"access.log\"",
+  "cat access.log | grep -vE 'heartbeat|healthcheck'",
+  "grep -vE 'heartbeat|healthcheck' < access.log",
+  "grep -v -e heartbeat -e healthcheck 'access.log'",
+  "grep -v -e heartbeat -e healthcheck \"access.log\"",
+  "grep -ve heartbeat -e healthcheck access.log",
+  "grep -v -eheartbeat -e healthcheck access.log",
+  "grep -v -e heartbeat -ehealthcheck access.log",
+  "cat access.log | grep -v -e heartbeat -e healthcheck",
+  "grep -v -e heartbeat -e healthcheck < access.log"
+ ],
+ "r4-text-004": [
+  "grep -vn INFO 'output.log'",
+  "grep -vn INFO \"output.log\"",
+  "cat output.log | grep -vn INFO",
+  "grep -vn INFO < output.log",
+  "grep -n -v INFO 'output.log'",
+  "grep -n -v INFO \"output.log\"",
+  "cat output.log | grep -n -v INFO",
+  "grep -n -v INFO < output.log"
+ ],
+ "r4-text-005": [
+  "sed -n s/http:/https:/gp links.txt",
+  "cat links.txt | sed -n 's/http:/https:/gp'",
+  "sed -n 's/http:/https:/gp' < links.txt",
+  "grep 'http:' 'links.txt' | sed 's/http:/https:/g'",
+  "grep 'http:' \"links.txt\" | sed 's/http:/https:/g'",
+  "cat links.txt | grep 'http:' | sed 's/http:/https:/g'",
+  "grep 'http:' < links.txt | sed 's/http:/https:/g'",
+  "grep 'http:' links.txt | sed s/http:/https:/g"
+ ],
+ "r4-text-006": [
+  "cat report.csv | sed 's/,/\\t/g'",
+  "sed 's/,/\\t/g' < report.csv",
+  "tr , '\\t' < report.csv"
+ ],
+ "r4-text-007": [
+  "sort 'colors.txt' | uniq -c",
+  "sort \"colors.txt\" | uniq -c"
+ ],
+ "r4-text-008": [
+  "sort 'guests.txt' | uniq -cd",
+  "sort \"guests.txt\" | uniq -cd",
+  "sort 'guests.txt' | uniq -c | awk '$1 > 1'",
+  "sort \"guests.txt\" | uniq -c | awk '$1 > 1'"
+ ],
+ "r4-text-009": [
+  "sort 'march.txt' 'april.txt' | uniq -d | wc -l",
+  "sort \"march.txt\" \"april.txt\" | uniq -d | wc -l",
+  "sort march.txt 'april.txt' | uniq -d | wc -l"
+ ],
+ "r4-text-010": [
+  "grep -vixF -f unsubscribed.txt 'subscribers.txt'",
+  "grep -vixF -f unsubscribed.txt \"subscribers.txt\"",
+  "cat subscribers.txt | grep -vixF -f unsubscribed.txt",
+  "grep -vixF -f unsubscribed.txt < subscribers.txt"
+ ],
+ "r4-text-011": [
+  "tail -n +2 'report.csv'",
+  "tail -n +2 \"report.csv\"",
+  "cat report.csv | tail -n +2",
+  "tail -n +2 < report.csv",
+  "cat report.csv | sed 1d",
+  "sed 1d < report.csv"
+ ],
+ "r4-text-012": [
+  "tail -n +2 'report.csv' | sort -t, -k2 -nr",
+  "tail -n +2 \"report.csv\" | sort -t, -k2 -nr",
+  "cat report.csv | tail -n +2 | sort -t, -k2 -nr",
+  "tail -n +2 < report.csv | sort -t, -k2 -nr",
+  "cat report.csv | sed 1d | sort -t, -k2,2nr",
+  "sed 1d < report.csv | sort -t, -k2,2nr"
+ ],
+ "r4-text-013": [
+  "cat settings.json | jq 'keys | length'",
+  "jq 'keys | length' < settings.json",
+  "cat settings.json | jq 'length'",
+  "jq 'length' < settings.json"
+ ],
+ "r4-text-014": [
+  "cat orders.json | jq '[.[] | select(.status == \"shipped\")] | length'",
+  "jq '[.[] | select(.status == \"shipped\")] | length' < orders.json",
+  "cat orders.json | jq 'map(select(.status == \"shipped\")) | length'",
+  "jq 'map(select(.status == \"shipped\")) | length' < orders.json"
+ ],
+ "r4-text-015": [
+  "diff -u -w 'a.conf' 'b.conf'",
+  "diff -u -w \"a.conf\" \"b.conf\"",
+  "diff -u -w a.conf 'b.conf'",
+  "diff -ub 'a.conf' 'b.conf'",
+  "diff -ub \"a.conf\" \"b.conf\"",
+  "diff -ub a.conf 'b.conf'"
+ ],
+ "r4-text-017": [
+  "cat msg.json | jq -r '.payload' | base64 -d",
+  "jq -r '.payload' < msg.json | base64 -d",
+  "cat msg.json | jq -r .payload | base64 -D",
+  "jq -r .payload < msg.json | base64 -D"
+ ],
+ "r5-archives-003": [
+  "zip -m 'bundle.zip' 'todo.txt'",
+  "zip -m \"bundle.zip\" \"todo.txt\"",
+  "zip 'bundle.zip' 'todo.txt' && rm todo.txt",
+  "zip \"bundle.zip\" \"todo.txt\" && rm todo.txt",
+  "zip bundle.zip todo.txt ; rm todo.txt",
+  "zip bundle.zip todo.txt; rm todo.txt"
+ ],
+ "r5-archives-004": [
+  "zip -FSr 'bundle.zip' src",
+  "zip -FSr \"bundle.zip\" src",
+  "rm 'bundle.zip' && zip -r bundle.zip src",
+  "rm \"bundle.zip\" && zip -r bundle.zip src",
+  "rm bundle.zip && zip -r 'bundle.zip' src",
+  "rm bundle.zip && zip -r \"bundle.zip\" src"
+ ],
+ "r5-archives-005": [
+  "unzip 'data.zip' '*.csv'",
+  "unzip \"data.zip\" '*.csv'",
+  "unzip -q 'data.zip' 'pack/*.csv'",
+  "unzip -q \"data.zip\" 'pack/*.csv'"
+ ],
+ "r5-archives-006": [
+  "unzip -p 'notes.zip' | grep v1",
+  "unzip -p \"notes.zip\" | grep v1",
+  "unzip -p 'notes.zip' | grep -F 'v1'",
+  "unzip -p \"notes.zip\" | grep -F 'v1'"
+ ],
+ "r5-archives-007": [
+  "unzip 'bundle.zip' -x '*.log'",
+  "unzip \"bundle.zip\" -x '*.log'",
+  "unzip -q 'bundle.zip' -x '*.log'",
+  "unzip -q \"bundle.zip\" -x '*.log'"
+ ],
+ "r5-archives-008": [
+  "unzip -o 'patch.zip' 'README.md'",
+  "unzip -o \"patch.zip\" \"README.md\"",
+  "unzip -qo 'patch.zip' 'README.md'",
+  "unzip -qo \"patch.zip\" \"README.md\""
+ ],
+ "r5-archives-009": [
+  "tar -czf 'logs.tar.gz' *.log",
+  "tar -czf \"logs.tar.gz\" *.log",
+  "tar -c -f - *.log | gzip -n > logs.tar.gz",
+  "tar cf - *.log | gzip -n > logs.tar.gz"
+ ],
+ "r5-archives-010": [
+  "tar -cf 'code.tar' src scripts",
+  "tar -cf \"code.tar\" src scripts"
+ ],
+ "r5-archives-011": [
+  "tar -tvjf 'site.tar.bz2' | awk '{s += $5} END {print s}'",
+  "tar -tvjf \"site.tar.bz2\" | awk '{s += $5} END {print s}'",
+  "tar -t -v -j -f site.tar.bz2 | awk '{s += $5} END {print s}'",
+  "tar -jvtf site.tar.bz2 | awk '{s += $5} END {print s}'",
+  "tar -xjOf 'site.tar.bz2' | wc -c",
+  "tar -xjOf \"site.tar.bz2\" | wc -c",
+  "tar -x -j -O -f site.tar.bz2 | wc -c",
+  "tar -Ojxf site.tar.bz2 | wc -c",
+  "tar tvjf site.tar.bz2 | awk '{s += $5} END {print s}'",
+  "tar xjOf site.tar.bz2 | wc -c"
+ ],
+ "r5-archives-012": [
+  "tar -xjf 'site.tar.bz2' 'site/docs'",
+  "tar -xjf \"site.tar.bz2\" \"site/docs\"",
+  "tar -xf 'site.tar.bz2' 'site/docs'",
+  "tar -xf \"site.tar.bz2\" \"site/docs\""
+ ],
+ "r5-archives-013": [
+  "find src -type f | xargs gzip",
+  "find src -type f -exec gzip {} + 2>/dev/null"
+ ],
+ "r5-files-001": [
+  "cat 'README.md' 'todo.txt' > combined.txt",
+  "cat \"README.md\" \"todo.txt\" > combined.txt",
+  "cat README.md 'todo.txt' > combined.txt",
+  "{ cat 'README.md'; cat todo.txt; } > combined.txt",
+  "{ cat \"README.md\"; cat todo.txt; } > combined.txt",
+  "{ cat README.md; cat 'todo.txt'; } > combined.txt",
+  "{ cat README.md; cat \"todo.txt\"; } > combined.txt"
+ ],
+ "r5-text-001": [
+  "cat 'output.log' >> all.log",
+  "cat \"output.log\" >> all.log"
+ ],
+ "r5-archives-015": [
+  "cat 'todo.txt' 'README.md' | md5",
+  "cat \"todo.txt\" \"README.md\" | md5",
+  "cat todo.txt 'README.md' | md5",
+  "cat 'todo.txt' 'README.md' | md5 -q",
+  "cat \"todo.txt\" \"README.md\" | md5 -q",
+  "cat todo.txt 'README.md' | md5 -q"
+ ],
+ "r5-disk-001": [
+  "du -hd 0 src scripts",
+  "du -sh src scripts 2>/dev/null",
+  "du -h -d 0 src scripts 2>/dev/null"
+ ],
+ "r5-disk-003": [
+  "find . -type f -size +1M | xargs du -h | sort -hr",
+  "find . -type f -size +1M -exec du -h {} + 2>/dev/null | sort -hr",
+  "find . -size +1M -type f -print0 2>/dev/null | xargs -0 du -h | sort -rh"
+ ],
+ "r5-files-002": [
+  "find . -type f -maxdepth 1 -name '*.log' -delete",
+  "find . -maxdepth 1 -name '*.log' -exec rm {} +",
+  "find . -maxdepth 1 -name '*.log' -exec rm {} \\;",
+  "find . -maxdepth 1 -name '*.log' -delete 2>/dev/null"
+ ],
+ "r5-text-002": [
+  "find . -name '*.log' | xargs wc -l",
+  "find . -name '*.log' -exec wc -l {} + 2>/dev/null",
+  "find . -type f -name '*.log' -print0 2>/dev/null | xargs -0 wc -l"
+ ],
+ "r5-disk-006": [
+  "find . -type f -size +30c | xargs stat -f '%z %N'",
+  "find . -type f -size +30c -exec stat -f '%z %N' {} + 2>/dev/null",
+  "find . -type f -size +30c -exec stat -f '%z %N' {} \\; 2>/dev/null"
+ ],
+ "r5-files-005": [
+  "find . -type f -mtime -2 2>/dev/null",
+  "find . -mtime -48h -type f 2>/dev/null"
+ ],
+ "r5-files-017": [
+  "diff -rq -x.DS_Store src lib"
+ ],
+ "r5-files-011": [
+  "mkdir -p archive && mv *.csv *.log 'archive/'",
+  "mkdir -p archive && mv *.csv *.log \"archive/\""
+ ],
+ "r5-files-012": [
+  "mv -n todo.txt 'docs/'",
+  "mv -n todo.txt \"docs/\"",
+  "mv -n todo.txt 'docs/todo.txt'",
+  "mv -n todo.txt \"docs/todo.txt\""
+ ],
+ "r5-files-013": [
+  "find . -type l -exec test -e {} \";\" -print",
+  "find . -type l -exec test -e {} \\; -print 2>/dev/null",
+  "find . -type l -exec test -e {} ';' -print 2>/dev/null"
+ ],
+ "r5-disk-007": [
+  "find . -name '*~' -type f | xargs rm",
+  "find . -type f -name '*~' -delete 2>/dev/null",
+  "find . -name '*~' -type f -exec rm {} + 2>/dev/null"
+ ],
+ "r5-git-004": [
+  "git restore 'todo.txt'",
+  "git checkout -- 'todo.txt'"
+ ],
+ "r5-git-010": [
+  "git blame -L 1,2 'README.md'",
+  "git blame -L 1,+2 'README.md'"
+ ],
+ "r5-git-012": [
+  "git shortlog -sn HEAD -- 'README.md'",
+  "git log --format=%an -- 'README.md' | sort | uniq -c | sort -rn",
+  "git log --format=%an -- README.md | sort | uniq -c | sort -r -n"
+ ],
+ "r5-text-006": [
+  "find . -type f \\( -name '*.md' -o -name '*.txt' \\) -exec grep -l first {} + 2>/dev/null"
+ ],
+ "r5-text-007": [
+  "grep -E '^(WARN|ERROR)' 'output.log'",
+  "grep -E '^(WARN|ERROR)' \"output.log\"",
+  "cat output.log | grep -E '^(WARN|ERROR)'",
+  "grep -E '^(WARN|ERROR)' < output.log",
+  "grep -e '^WARN' -e '^ERROR' 'output.log'",
+  "grep -e '^WARN' -e '^ERROR' \"output.log\"",
+  "cat output.log | grep -e '^WARN' -e '^ERROR'",
+  "grep -e '^WARN' -e '^ERROR' < output.log"
+ ],
+ "r5-text-008": [
+  "grep -cw INFO 'output.log'",
+  "grep -cw INFO \"output.log\"",
+  "cat output.log | grep -cw INFO",
+  "grep -cw INFO < output.log",
+  "grep -w INFO 'output.log' | wc -l",
+  "grep -w INFO \"output.log\" | wc -l",
+  "cat output.log | grep -w INFO | wc -l",
+  "grep -w INFO < output.log | wc -l"
+ ],
+ "r5-text-011": [
+  "cat output.log | awk '{print $1}' | sort | uniq -c | sort -rn",
+  "awk '{print $1}' < output.log | sort | uniq -c | sort -rn",
+  "cut -d ' ' -f 1 'output.log' | sort | uniq -c | sort -nr",
+  "cut -d ' ' -f 1 \"output.log\" | sort | uniq -c | sort -nr",
+  "cat output.log | cut -d ' ' -f 1 | sort | uniq -c | sort -nr",
+  "cut -d ' ' -f 1 < output.log | sort | uniq -c | sort -nr"
+ ],
+ "r5-text-013": [
+  "cat report.csv | awk -F, 'NR > 1 {print $2}'",
+  "awk -F, 'NR > 1 {print $2}' < report.csv",
+  "tail -n +2 'report.csv' | cut -d, -f2",
+  "tail -n +2 \"report.csv\" | cut -d, -f2",
+  "cat report.csv | tail -n +2 | cut -d, -f2",
+  "tail -n +2 < report.csv | cut -d, -f2",
+  "sed 1d report.csv | cut -d, -f2",
+  "sed '1d' report.csv | cut -d, -f2"
+ ],
+ "r5-text-014": [
+  "cat todo.txt | awk '{print $NF}'",
+  "awk '{print $NF}' < todo.txt",
+  "cat todo.txt | sed 's/.* //'",
+  "sed 's/.* //' < todo.txt"
+ ],
+ "r5-text-015": [
+  "tr , ';' < report.csv",
+  "cat report.csv | sed 's/,/;/g'",
+  "sed 's/,/;/g' < report.csv"
+ ],
+ "r5-text-016": [
+  "tr A-Z a-z < README.md"
+ ],
+ "r5-text-017": [
+  "tail -n 2 'todo.txt' | head -n 1",
+  "tail -n 2 \"todo.txt\" | head -n 1",
+  "cat todo.txt | tail -n 2 | head -n 1",
+  "tail -n 2 < todo.txt | head -n 1",
+  "cat todo.txt | awk '{prev = cur; cur = $0} END {print prev}'",
+  "awk '{prev = cur; cur = $0} END {print prev}' < todo.txt",
+  "tail -n 2 todo.txt | sed -n 1p"
+ ],
+ "r5-text-018": [
+  "tail -n 1 'report.csv' | cut -d, -f2",
+  "tail -n 1 \"report.csv\" | cut -d, -f2",
+  "cat report.csv | tail -n 1 | cut -d, -f2",
+  "tail -n 1 < report.csv | cut -d, -f2",
+  "cat report.csv | awk -F, 'END {print $2}'",
+  "awk -F, 'END {print $2}' < report.csv"
+ ],
+ "r5-text-019": [
+  "diff -s 'report.csv' 'backup.csv'",
+  "diff -s \"report.csv\" \"backup.csv\"",
+  "diff -s report.csv 'backup.csv'",
+  "diff --report-identical-files 'report.csv' 'backup.csv'",
+  "diff --report-identical-files \"report.csv\" \"backup.csv\"",
+  "diff --report-identical-files report.csv 'backup.csv'"
+ ],
+ "r5-text-020": [
+  "diff -B 'todo.txt' 'todo-new.txt'",
+  "diff -B \"todo.txt\" \"todo-new.txt\"",
+  "diff -B todo.txt 'todo-new.txt'",
+  "diff --ignore-blank-lines 'todo.txt' 'todo-new.txt'",
+  "diff --ignore-blank-lines \"todo.txt\" \"todo-new.txt\"",
+  "diff --ignore-blank-lines todo.txt 'todo-new.txt'"
+ ],
+ "r5-files-016": [
+  "mkdir -p 'build/debug' 'build/release'",
+  "mkdir -p \"build/debug\" \"build/release\"",
+  "mkdir -p build/debug 'build/release'"
+ ],
+ "r5-macos-001": [
+  "sips -g pixelHeight 'logo.png'",
+  "sips -g pixelHeight \"logo.png\"",
+  "sips --getProperty pixelHeight 'logo.png'",
+  "sips --getProperty pixelHeight \"logo.png\""
+ ],
+ "r5-macos-002": [
+  "sips --resampleHeight 15 'logo.png' --out 'logo-small.png'",
+  "sips --resampleHeight 15 \"logo.png\" --out \"logo-small.png\"",
+  "sips --resampleHeight 15 logo.png --out 'logo-small.png'",
+  "sips --resampleHeight 15 'logo.png' -o 'logo-small.png'",
+  "sips --resampleHeight 15 \"logo.png\" -o \"logo-small.png\"",
+  "sips --resampleHeight 15 logo.png -o 'logo-small.png'"
+ ],
+ "r5-macos-003": [
+  "plutil -convert json -o - 'Info.plist'",
+  "plutil -convert json -o - \"Info.plist\"",
+  "plutil -convert json 'Info.plist' -o -",
+  "plutil -convert json \"Info.plist\" -o -"
+ ],
+ "r5-macos-004": [
+  "plutil -remove CFBundleVersion 'Info.plist'",
+  "plutil -remove CFBundleVersion \"Info.plist\"",
+  "plutil -remove 'CFBundleVersion' 'Info.plist'",
+  "plutil -remove 'CFBundleVersion' \"Info.plist\""
+ ],
+ "r5-network-003": [
+  "rsync -a --include='*/' --include='*.swift' --exclude='*' 'src/' 'swift-copy/'",
+  "rsync -a --include='*/' --include='*.swift' --exclude='*' \"src/\" \"swift-copy/\"",
+  "rsync -a --include='*/' --include='*.swift' --exclude='*' src/ 'swift-copy/'",
+  "rsync -a --include '*/' --include '*.swift' --exclude '*' 'src/' swift-copy",
+  "rsync -a --include '*/' --include '*.swift' --exclude '*' \"src/\" swift-copy"
+ ],
+ "r5-network-004": [
+  "rsync -a --remove-source-files 'inbox/' 'done/'",
+  "rsync -a --remove-source-files \"inbox/\" \"done/\"",
+  "rsync -a --remove-source-files inbox/ 'done/'"
+ ],
+ "r6-archives-002": [
+  "cp -R 'incoming/' docs",
+  "cp -R \"incoming/\" docs",
+  "cp -r incoming/ docs"
+ ],
+ "r6-archives-003": [
+  "zip -9 'logs.zip' *.log",
+  "zip -9 \"logs.zip\" *.log",
+  "ls *.log | zip -9 -@ 'logs.zip'",
+  "ls *.log | zip -9 -@ \"logs.zip\""
+ ],
+ "r6-archives-004": [
+  "zip 'recent.zip' $(find . -type f -mtime -1)",
+  "zip \"recent.zip\" $(find . -type f -mtime -1)"
+ ],
+ "r6-archives-005": [
+  "unzip 'site.zip' -x '*.png' -d site",
+  "unzip \"site.zip\" -x '*.png' -d site",
+  "mkdir -p site ; tar -xf site.zip -C site --exclude '*.png'",
+  "mkdir -p site; tar -xf site.zip -C site --exclude '*.png'",
+  "mkdir -p site && tar xf site.zip -C site --exclude '*.png'"
+ ],
+ "r6-archives-006": [
+  "unzip 'pkg.zip' -x '*/*'",
+  "unzip \"pkg.zip\" -x '*/*'",
+  "tar -xf 'pkg.zip' --exclude '*/*'",
+  "tar -xf \"pkg.zip\" --exclude '*/*'",
+  "tar xf pkg.zip --exclude '*/*'"
+ ],
+ "r6-archives-007": [
+  "unzip 'bundle.zip' '*.json' -d config",
+  "unzip \"bundle.zip\" '*.json' -d config",
+  "mkdir -p config ; tar -xf bundle.zip -C config '*.json'",
+  "mkdir -p config; tar -xf bundle.zip -C config '*.json'",
+  "mkdir -p config && tar xf bundle.zip -C config '*.json'"
+ ],
+ "r6-archives-008": [
+  "unzip -p 'pack.zip' 'notes.txt' | wc -l",
+  "unzip -p \"pack.zip\" \"notes.txt\" | wc -l",
+  "tar -xOf 'pack.zip' 'notes.txt' | wc -l",
+  "tar -xOf \"pack.zip\" \"notes.txt\" | wc -l",
+  "tar -x -O -f pack.zip notes.txt | wc -l"
+ ],
+ "r6-archives-009": [
+  "tar -cJf 'code.tar.xz' src scripts",
+  "tar -cJf \"code.tar.xz\" src scripts",
+  "tar -caf 'code.tar.xz' src scripts",
+  "tar -caf \"code.tar.xz\" src scripts",
+  "tar cJf code.tar.xz src scripts",
+  "tar caf code.tar.xz src scripts"
+ ],
+ "r6-archives-010": [
+  "tar -czf 'docs.tar.gz' -C docs .",
+  "tar -czf \"docs.tar.gz\" -C docs .",
+  "tar -C docs -czf 'docs.tar.gz' .",
+  "tar -C docs -czf \"docs.tar.gz\" .",
+  "tar -C docs -c -z -f docs.tar.gz .",
+  "tar czf docs.tar.gz -C docs ."
+ ],
+ "r6-archives-011": [
+  "tar -tvf 'logs.tar.xz' | awk '{s += $5} END {print s}'",
+  "tar -tvf \"logs.tar.xz\" | awk '{s += $5} END {print s}'",
+  "tar -t -v -f logs.tar.xz | awk '{s += $5} END {print s}'",
+  "tar -xOf 'logs.tar.xz' | wc -c",
+  "tar -xOf \"logs.tar.xz\" | wc -c",
+  "tar -x -O -f logs.tar.xz | wc -c"
+ ],
+ "r6-archives-012": [
+  "tar -xf 'site.tar.xz' --keep-newer-files",
+  "tar -xf \"site.tar.xz\" --keep-newer-files",
+  "tar xf site.tar.xz --keep-newer-files"
+ ],
+ "r6-archives-013": [
+  "gzcat 'app.log.gz' | head -n 3",
+  "gzcat \"app.log.gz\" | head -n 3"
+ ],
+ "r6-archives-014": [
+  "gzcat 'backup.sql.gz' > restore.sql",
+  "gzcat \"backup.sql.gz\" > restore.sql"
+ ],
+ "r6-archives-017": [
+  "shasum -a 256 'report.csv' 'backup/report.csv'",
+  "shasum -a 256 \"report.csv\" \"backup/report.csv\"",
+  "shasum -a 256 report.csv 'backup/report.csv'",
+  "shasum -a 256 'backup/report.csv' 'report.csv'",
+  "shasum -a 256 \"backup/report.csv\" \"report.csv\"",
+  "shasum -a 256 backup/report.csv 'report.csv'"
+ ],
+ "r6-archives-018": [
+  "find dupes -type f | xargs shasum -a 256 | sort",
+  "find dupes -type f -exec shasum -a 256 {} + 2>/dev/null | sort"
+ ],
+ "r6-disk-001": [
+  "du -kd 0 ~/Downloads",
+  "du -sk ~/Downloads 2>/dev/null",
+  "du -k -d 0 ~/Downloads 2>/dev/null"
+ ],
+ "r6-disk-002": [
+  "du -hd 0 ~/Downloads/* | sort -hr | head -n 3",
+  "du -sh ~/Downloads/* 2>/dev/null | sort -rh | head -n 3",
+  "du -h -d 0 ~/Downloads/* 2>/dev/null | sort -hr | head -n 3"
+ ],
+ "r6-disk-003": [
+  "du -md 0 ~/Library/Developer/CoreSimulator",
+  "du -sm ~/Library/Developer/CoreSimulator 2>/dev/null",
+  "du -m -d 0 ~/Library/Developer/CoreSimulator 2>/dev/null"
+ ],
+ "r6-files-003": [
+  "find logs -type f | xargs stat -f '%z %N' | sort -n | head -n 2",
+  "find logs -type f -exec stat -f '%z %N' {} + 2>/dev/null | sort -n | head -n 2"
+ ],
+ "r6-files-004": [
+  "ls -1 -1S src"
+ ],
+ "r6-files-007": [
+  "find . -name '.*' -type f | grep . | wc -l",
+  "find . -type f -name '.*' 2>/dev/null | wc -l",
+  "find . -name '.*' -type f 2>/dev/null | grep -c ."
+ ],
+ "r6-files-008": [
+  "comm -12 <(cd v1 && find . | sort) <(cd v2 && find . -type f | sort)",
+  "comm -12 <(cd v1 && find . -type f | sort) <(cd v2 && find . | sort)",
+  "comm -12 <(cd v1 ; find . -type f | sort) <(cd v2 ; find . -type f | sort)",
+  "comm -12 <(cd v1; find . -type f | sort) <(cd v2; find . -type f | sort)",
+  "comm -12 <(cd v1 && find . -type f 2>/dev/null | sort) <(cd v2 && find . -type f | sort)"
+ ],
+ "r6-files-011": [
+  "(cd docs && ln -s 'v2.md' latest.md)",
+  "(cd docs && ln -s \"v2.md\" latest.md)",
+  "(cd docs ; ln -s v2.md latest.md)",
+  "(cd docs; ln -s v2.md latest.md)"
+ ],
+ "r6-files-013": [
+  "find scripts -type f | xargs stat -f '%Lp %N'",
+  "find scripts -type f -exec stat -f '%Lp %N' {} + 2>/dev/null"
+ ],
+ "r6-files-017": [
+  "file -b --mime-encoding 'notes.txt'",
+  "file -b --mime-encoding \"notes.txt\"",
+  "file --mime-encoding -b 'notes.txt'",
+  "file --mime-encoding -b \"notes.txt\""
+ ],
+ "r6-git-004": [
+  "git reset --hard 'refs/heads/release'"
+ ],
+ "r6-git-011": [
+  "git blame -w 'report.csv'",
+  "git blame -w -- 'report.csv'"
+ ],
+ "r6-git-012": [
+  "git blame 'report.csv' | grep jan",
+  "git blame 'report.csv' | awk '/jan/'",
+  "git blame report.csv | awk /jan/"
+ ],
+ "r6-git-013": [
+  "git cherry-pick 'main..topic'"
+ ],
+ "r6-git-015": [
+  "git stash ; git pull --rebase ; git stash pop",
+  "git stash; git pull --rebase; git stash pop"
+ ],
+ "r6-git-016": [
+  "git fetch origin && git log --oneline 'main..origin/main'",
+  "git fetch origin && git log --oneline 'HEAD..origin/main'"
+ ],
+ "r6-macos-001": [
+  "sips --resampleHeight 20 'banner.png' --out 'banner-small.png'",
+  "sips --resampleHeight 20 \"banner.png\" --out \"banner-small.png\"",
+  "sips --resampleHeight 20 'banner.png' -o 'banner-small.png'",
+  "sips --resampleHeight 20 \"banner.png\" -o \"banner-small.png\""
+ ],
+ "r6-macos-003": [
+  "plutil -extract Fonts raw 'app.plist'",
+  "plutil -extract Fonts raw \"app.plist\"",
+  "plutil -convert json -o - 'app.plist' | jq '.Fonts | length'",
+  "plutil -convert json -o - \"app.plist\" | jq '.Fonts | length'"
+ ],
+ "r6-macos-004": [
+  "plutil -extract 'Fonts.1' raw 'app.plist'",
+  "plutil -extract \"Fonts.1\" raw \"app.plist\"",
+  "plutil -extract Fonts.1 raw 'app.plist'",
+  "/usr/libexec/PlistBuddy -c 'Print :Fonts:1' 'app.plist'",
+  "/usr/libexec/PlistBuddy -c 'Print :Fonts:1' \"app.plist\""
+ ],
+ "r6-text-001": [
+  "grep -vxFf 'new.txt' 'old.txt' | wc -l",
+  "grep -vxFf \"new.txt\" \"old.txt\" | wc -l",
+  "grep -vxFf new.txt 'old.txt' | wc -l",
+  "grep -vxFf 'new.txt' old.txt | wc -l",
+  "grep -v -x -F -f new.txt old.txt | wc -l",
+  "cat old.txt | grep -vxFf new.txt | wc -l",
+  "grep -vxFf new.txt < old.txt | wc -l",
+  "grep -c -vxFf new.txt old.txt"
+ ],
+ "r6-text-002": [
+  "find . -name '*.swift' | xargs grep -c print",
+  "find . -name '*.swift' -exec grep -c print {} + 2>/dev/null"
+ ],
+ "r6-text-003": [
+  "find . -name '*.md' | xargs grep -li setup",
+  "find . -name '*.md' -exec grep -li setup {} + 2>/dev/null"
+ ],
+ "r6-text-006": [
+  "grep -oiw the 'story.txt' | wc -l",
+  "grep -oiw the \"story.txt\" | wc -l",
+  "cat story.txt | grep -oiw the | wc -l",
+  "grep -oiw the < story.txt | wc -l",
+  "tr -c -s '[:alpha:]' '\\n' < story.txt | grep -cix the",
+  "tr -sc '[:alpha:]' '\\n' < story.txt | grep -cix the",
+  "tr -cs '[:alpha:]' '\\n' < story.txt | grep -c -i -x the",
+  "tr -cs '[:alpha:]' '\\n' < story.txt | grep -ix the | wc -l"
+ ],
+ "r6-text-007": [
+  "grep -oE 'WARN|ERROR' 'app.log' | sort | uniq -c",
+  "grep -oE 'WARN|ERROR' \"app.log\" | sort | uniq -c",
+  "cat app.log | grep -oE 'WARN|ERROR' | sort | uniq -c",
+  "grep -oE 'WARN|ERROR' < app.log | sort | uniq -c",
+  "grep -oE '^(WARN|ERROR)' 'app.log' | sort | uniq -c",
+  "grep -oE '^(WARN|ERROR)' \"app.log\" | sort | uniq -c",
+  "cat app.log | grep -oE '^(WARN|ERROR)' | sort | uniq -c",
+  "grep -oE '^(WARN|ERROR)' < app.log | sort | uniq -c"
+ ],
+ "r6-text-008": [
+  "cat emails.txt | awk '!seen[tolower($0)]++'",
+  "awk '!seen[tolower($0)]++' < emails.txt",
+  "cat emails.txt | perl -ne 'print unless $seen{lc $_}++'",
+  "perl -ne 'print unless $seen{lc $_}++' < emails.txt"
+ ],
+ "r6-text-009": [
+  "cat orders.csv | awk -F, '!seen[$1]++'",
+  "awk -F, '!seen[$1]++' < orders.csv",
+  "cat orders.csv | awk -F, '!($1 in seen) {seen[$1]; print}'",
+  "awk -F, '!($1 in seen) {seen[$1]; print}' < orders.csv"
+ ],
+ "r6-text-010": [
+  "cat report.csv | awk -F, 'NR > 1 && $2 > max {max = $2} END {print max}'",
+  "awk -F, 'NR > 1 && $2 > max {max = $2} END {print max}' < report.csv",
+  "tail -n +2 'report.csv' | cut -d, -f2 | sort -n | tail -n 1",
+  "tail -n +2 \"report.csv\" | cut -d, -f2 | sort -n | tail -n 1",
+  "cat report.csv | tail -n +2 | cut -d, -f2 | sort -n | tail -n 1",
+  "tail -n +2 < report.csv | cut -d, -f2 | sort -n | tail -n 1",
+  "tail -n +2 report.csv | cut -d, -f2 | sort -rn | head -n 1",
+  "tail -n +2 report.csv | awk -F, '{print $2}' | sort -n | tail -n 1",
+  "sed 1d report.csv | cut -d, -f2 | sort -n | tail -n 1",
+  "sed '1d' report.csv | cut -d, -f2 | sort -n | tail -n 1"
+ ],
+ "r6-text-011": [
+  "cat report.csv | awk -F, 'NR > 1 && $2 > 10 {n++} END {print n+0}'",
+  "awk -F, 'NR > 1 && $2 > 10 {n++} END {print n+0}' < report.csv",
+  "tail -n +2 'report.csv' | awk -F, '$2 > 10' | wc -l",
+  "tail -n +2 \"report.csv\" | awk -F, '$2 > 10' | wc -l",
+  "cat report.csv | tail -n +2 | awk -F, '$2 > 10' | wc -l",
+  "tail -n +2 < report.csv | awk -F, '$2 > 10' | wc -l",
+  "sed 1d report.csv | awk -F, '$2 > 10' | wc -l",
+  "sed '1d' report.csv | awk -F, '$2 > 10' | wc -l"
+ ],
+ "r6-text-012": [
+  "cat response.json | jq -c .",
+  "cat response.json | jq --compact-output ."
+ ],
+ "r6-text-013": [
+  "cat users.json | jq '[.[].age] | max'",
+  "jq '[.[].age] | max' < users.json",
+  "cat users.json | jq 'max_by(.age).age'",
+  "jq 'max_by(.age).age' < users.json"
+ ],
+ "r6-text-014": [
+  "grep ERROR 'logs/server.log' | tail -n 5",
+  "grep ERROR \"logs/server.log\" | tail -n 5",
+  "cat logs/server.log | grep ERROR | tail -n 5",
+  "grep ERROR < logs/server.log | tail -n 5",
+  "grep -F ERROR 'logs/server.log' | tail -5",
+  "grep -F ERROR \"logs/server.log\" | tail -5",
+  "cat logs/server.log | grep -F ERROR | tail -5",
+  "grep -F ERROR < logs/server.log | tail -5"
+ ],
+ "r6-text-015": [
+  "tail -c 20 'output.log'",
+  "tail -c 20 \"output.log\"",
+  "cat output.log | tail -c 20"
+ ],
+ "r6-text-016": [
+  "diff -r -q old-site new-site | grep '^Only in'"
+ ],
+ "r6-text-017": [
+  "diff 'old.txt' 'new.txt' | grep -c '^>'",
+  "diff \"old.txt\" \"new.txt\" | grep -c '^>'",
+  "diff old.txt 'new.txt' | grep -c '^>'",
+  "diff 'old.txt' 'new.txt' | grep '^>' | wc -l",
+  "diff \"old.txt\" \"new.txt\" | grep '^>' | wc -l",
+  "diff old.txt 'new.txt' | grep '^>' | wc -l"
+ ],
+ "r1-disk-003": [
+  "du -shc src scripts 2>/dev/null | tail -n 1",
+  "du -ch src scripts 2>/dev/null | tail -n 1"
+ ],
+ "r1-disk-004": [
+  "du -sh -I cache build 2>/dev/null",
+  "du -ch build/*.bin 2>/dev/null | tail -n 1"
+ ],
+ "r1-disk-006": [
+  "du -sh \"$(ls -t | head -n 1)\" 2>/dev/null",
+  "du -h \"$(ls -t | head -1)\" 2>/dev/null"
+ ],
+ "r1-files-004": [
+  "find media -type f -exec du -k {} + 2>/dev/null | sort -rn | head -n 3",
+  "find media -type f -print0 2>/dev/null | xargs -0 du -k | sort -rn | head -n 3"
+ ],
+ "r1-files-007": [
+  "find . -type f 2>/dev/null | sed 's|/[^/]*$||' | sort | uniq -c",
+  "find . -type f -exec dirname {} \\; 2>/dev/null | sort | uniq -c"
+ ],
+ "r1-files-015": [
+  "find . -type f -perm -a+x 2>/dev/null",
+  "find . -type f -perm -111 2>/dev/null"
+ ],
+ "r1-git-012": [
+  "git for-each-ref --sort=committerdate refs/heads --format='%(refname:short)' | sed -n 1p",
+  "git branch --sort=committerdate --format='%(refname:short)' | sed -n 1p"
+ ],
+ "r1-text-004": [
+  "find . -type f -name '*.txt' -exec sed -i '' 's/[[:space:]]*$//' {} + 2>/dev/null"
+ ],
+ "r2-files-001": [
+  "find . -type f -name '*.sh' 2>/dev/null"
+ ],
+ "r2-files-002": [
+  "find . -type f -name '*.swift' 2>/dev/null | sed 's|/[^/]*$||' | sort -u",
+  "find . -type f -name '*.swift' -exec dirname {} + 2>/dev/null | sort -u"
+ ],
+ "r2-files-003": [
+  "find . -type f -mtime +30 2>/dev/null",
+  "find . -mtime +30 -type f 2>/dev/null"
+ ],
+ "r2-files-004": [
+  "find . -type f -name '*.md' -mtime -10 2>/dev/null",
+  "find . -name '*.md' -mtime -10 2>/dev/null"
+ ],
+ "r2-files-008": [
+  "find . -type f -exec md5 -q {} + 2>/dev/null | sort | uniq -d",
+  "find . -type f -exec md5 -r {} + 2>/dev/null | cut -d ' ' -f 1 | sort | uniq -d"
+ ],
+ "r2-files-012": [
+  "find . -type f -name '*.sh' ! -perm -u+x 2>/dev/null",
+  "find . -type f -name '*.sh' -not -perm -u+x 2>/dev/null"
+ ],
+ "r2-files-013": [
+  "find . -type f -perm 600 2>/dev/null",
+  "find . -type f -perm 0600 2>/dev/null"
+ ],
+ "r2-files-014": [
+  "find . -type d -name node_modules -prune 2>/dev/null",
+  "find . -name node_modules -type d -prune -print 2>/dev/null"
+ ],
+ "r2-disk-003": [
+  "du -ck ~/Library/Caches/com.example.* 2>/dev/null | tail -n 1",
+  "du -sk ~/Library/Caches/com.example.* 2>/dev/null | awk '{s += $1} END {print s}'"
+ ],
+ "r2-archives-007": [
+  "zipinfo -t site.zip | cut -d ' ' -f 3"
+ ],
+ "r2-archives-011": [
+  "tar xzf backup.tar.gz --keep-newer-files"
+ ],
+ "r3-archives-013": [
+  "tar czf release.tar.gz -s ',^src,app,' src",
+  "tar czf release.tar.gz -s '#^src#app#' src"
+ ],
+ "r3-archives-014": [
+  "tar cJf logs.tar.xz *.log"
+ ],
+ "r3-disk-001": [
+  "du -sh media/* | sort -h | tail -n 2",
+  "du -sh media/* 2>/dev/null | sort -hr | head -n 2",
+  "du -h -d 1 media 2>/dev/null | sort -hr | sed -n '2,3p'"
+ ],
+ "r3-disk-004": [
+  "du -k -d 1 -t -524288 media 2>/dev/null",
+  "du -sk media/*/ 2>/dev/null | awk '$1 < 512'"
+ ],
+ "r3-files-002": [
+  "find . -type f -iname '*.bak' 2>/dev/null",
+  "find . -iname '*.bak' -type f 2>/dev/null"
+ ],
+ "r3-macos-001": [
+  "find . -xattrname com.apple.quarantine 2>/dev/null",
+  "find . -type f -xattrname com.apple.quarantine 2>/dev/null"
+ ],
+ "r3-files-004": [
+  "find src -type f -mtime -3 2>/dev/null",
+  "find src -mtime -3 -type f 2>/dev/null"
+ ],
+ "r3-files-009": [
+  "find . -type d -empty 2>/dev/null",
+  "find . -empty -type d 2>/dev/null"
+ ],
+ "r3-files-010": [
+  "find logs -type f -empty -delete 2>/dev/null",
+  "find logs -empty -type f -delete 2>/dev/null"
+ ],
+ "r3-files-016": [
+  "find . -mindepth 2 -maxdepth 2 2>/dev/null | sort",
+  "find . -depth 2 2>/dev/null | sort"
+ ],
+ "r3-git-002": [
+  "git log --format=%h -1"
+ ],
+ "r4-disk-001": [
+  "du -sk assets/* | sort -n | tail -n 2 | sed 's|.*/||'",
+  "du -sk assets/* 2>/dev/null | sort -nr | head -n 2 | sed 's|.*/||'",
+  "du -sh assets/* | sort -h | tail -n 2",
+  "du -sh assets/* 2>/dev/null | sort -hr | head -n 2"
+ ],
+ "r4-disk-002": [
+  "du -h -d 2 . 2>/dev/null | sort -h",
+  "du -d 2 -h . 2>/dev/null | sort -h"
+ ],
+ "r4-disk-005": [
+  "du -sh -I .git . 2>/dev/null",
+  "du -sh -I .git 2>/dev/null"
+ ],
+ "r4-files-001": [
+  "find photos -maxdepth 1 -type f -iname '*.jpg' 2>/dev/null",
+  "find photos -maxdepth 1 -iname '*.jpg' 2>/dev/null"
+ ],
+ "r4-files-002": [
+  "find . -type d -iname '*test*' 2>/dev/null",
+  "find . -iname '*test*' -type d 2>/dev/null"
+ ],
+ "r4-files-003": [
+  "find src -type f -mtime +7 2>/dev/null",
+  "find src -type f -mtime +6 2>/dev/null"
+ ],
+ "r4-files-004": [
+  "find . -name '*.log' -mtime -2 2>/dev/null",
+  "find . -type f -name '*.log' -mtime -2 2>/dev/null"
+ ],
+ "r4-files-007": [
+  "find . -type f -name '*.txt' -print0 2>/dev/null | xargs -0 cat | wc -l",
+  "find . -name '*.txt' -exec cat {} + 2>/dev/null | wc -l"
+ ],
+ "r4-files-008": [
+  "find data -name '*.csv' -print0 2>/dev/null | xargs -0 -n 1 wc -l",
+  "find data -name '*.csv' -print0 2>/dev/null | xargs -0 wc -l"
+ ],
+ "r4-files-013": [
+  "find . -type l 2>/dev/null",
+  "find . -type l -print 2>/dev/null"
+ ],
+ "r4-files-014": [
+  "find . -type l -lname 'src/*' 2>/dev/null",
+  "find . -type l -lname 'src/*' -print 2>/dev/null"
+ ],
+ "r5-disk-002": [
+  "du -ak src 2>/dev/null",
+  "du -a -k src 2>/dev/null"
+ ],
+ "r5-disk-004": [
+  "find . -type f -size +1M -size -5M 2>/dev/null",
+  "find . -size -5M -size +1M -type f 2>/dev/null"
+ ],
+ "r5-files-003": [
+  "find . -type f \\( -name '*.txt' -o -name '*.md' -o -name '*.csv' \\) 2>/dev/null",
+  "find -E . -type f -regex '.*\\.(txt|md|csv)' 2>/dev/null"
+ ],
+ "r5-files-004": [
+  "find . -type f \\( -name '*.swift' -o -name '*.sh' \\) 2>/dev/null | wc -l",
+  "find . -type f -name '*.swift' -o -type f -name '*.sh' 2>/dev/null | wc -l"
+ ],
+ "r5-files-006": [
+  "find . -type f -mtime +7 -mtime -60 2>/dev/null",
+  "find . -type f -mtime -60 -mtime +7 2>/dev/null"
+ ],
+ "r5-files-014": [
+  "find . -type l ! -exec test -e {} \\; -delete 2>/dev/null",
+  "find . -type l -not -exec test -e {} \\; -exec rm {} + 2>/dev/null"
+ ],
+ "r5-files-015": [
+  "find . -type d -empty -delete 2>/dev/null",
+  "find . -mindepth 1 -empty -type d -delete 2>/dev/null"
+ ],
+ "r5-git-002": [
+  "git log --reverse --format=%H | sed -n 1p"
+ ],
+ "r5-text-012": [
+  "tr -s ' ' '\\n' < todo.txt | sort | uniq -c | sort -n | tail -n 1",
+  "tr -s ' ' '\\n' < todo.txt | sort | uniq -c | sort -rn | sed -n 1p",
+  "tr ' ' '\\n' < todo.txt | sort | uniq -c | sort -n | tail -n 1",
+  "tr ' ' '\\n' < todo.txt | sort | uniq -c | sort -nr | sed -n 1p"
+ ],
+ "r6-archives-016": [
+  "find src -type f -exec shasum -a 256 {} + 2>/dev/null"
+ ],
+ "r6-disk-004": [
+  "du -sh ~/Library/Developer/Xcode/iOS\\ DeviceSupport 2>/dev/null",
+  "du -sh \"$HOME/Library/Developer/Xcode/iOS DeviceSupport\" 2>/dev/null"
+ ],
+ "r6-disk-005": [
+  "find . -type f -name '*.log' -exec du -h {} + 2>/dev/null | sort -rh | head -n 2",
+  "du -h **/*.log 2>/dev/null | sort -rh | head -n 2"
+ ],
+ "r6-files-001": [
+  "find . -name node_modules -prune -o -type f -name '*.md' -print 2>/dev/null"
+ ],
+ "r6-files-005": [
+  "find . -maxdepth 1 -type f 2>/dev/null"
+ ],
+ "r6-files-006": [
+  "find . -mindepth 1 -type d 2>/dev/null | wc -l",
+  "find . -type d | sed 1d | wc -l",
+  "find . -type d | sed '1d' | wc -l",
+  "find . -type d 2>/dev/null | tail -n +2 | wc -l"
+ ],
+ "r6-files-016": [
+  "find cache -type d -empty -delete 2>/dev/null",
+  "find cache -mindepth 1 -type d -empty -delete 2>/dev/null"
+ ]
+}

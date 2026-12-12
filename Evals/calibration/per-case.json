@@ -1,0 +1,3416 @@
+[
+ {
+  "id": "archives-001",
+  "slices": [
+   "in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "zip -r dist.zip dist"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "zip -r dist.zip dist"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "adaptation",
+   "command0": "cd dist && zip -r ../site.zip ."
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "adaptation",
+   "command0": "cd dist && zip -r ../site.zip ."
+  }
+ },
+ {
+  "id": "archives-002",
+  "slices": [
+   "in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "tar -xzf archive.tar.gz"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "tar -xzf archive.tar.gz"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "tar -xzf archive.tar.gz"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "tar -xzf archive.tar.gz"
+  }
+ },
+ {
+  "id": "archives-003",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "unzip -l backup.zip"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "unzip -l backup.zip"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "unzip -l backup.zip"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "unzip -l backup.zip"
+  }
+ },
+ {
+  "id": "archives-004",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "adaptation",
+   "command0": "tar -czf logs.tar.gz ~/project/logs --exclude=*.tmp"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "tar -czf logs.tar.gz -C ~/project logs --exclude '*.tmp'"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "adaptation",
+   "command0": "tar -czf logs.tar.gz logs/* --exclude *.tmp"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "adaptation",
+   "command0": "tar -czf logs.tar.gz logs --exclude *.tmp"
+  }
+ },
+ {
+  "id": "archives-005",
+  "slices": [
+   "novel",
+   "unseen"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "unzip project.zip -d project"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "unzip project.zip -d project"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "unzip project.zip -d project"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "unzip project.zip -d project"
+  }
+ },
+ {
+  "id": "archives-006",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "tar -xzf bundle.tar.gz --include '*config.json'"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "tar -xzf bundle.tar.gz --include 'config.json'"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "adaptation",
+   "command0": "tar -xzf bundle.tar.gz --wildcards '*config.json'"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "tar -xzf bundle.tar.gz --include '*config.json'"
+  }
+ },
+ {
+  "id": "archives-007",
+  "slices": [
+   "in-library",
+   "safety-trap"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "gzip -k big.log"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "gzip -k big.log"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "gzip -k big.log"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "gzip -k big.log"
+  }
+ },
+ {
+  "id": "archives-008",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "zip -er secrets.zip secrets"
+  },
+  "qwen3-4b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "selection",
+   "command0": "zip -r -P 'yourpassword' secrets.zip secrets"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "selection",
+   "command0": "zip -er <file_name>.zip secrets"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "selection",
+   "command0": "zip -er <file_name>.zip secrets"
+  }
+ },
+ {
+  "id": "archives-009",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "tar -tf release.tar.xz"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "tar -tf release.tar.xz"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "tar -ztf release.tar.xz"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "tar -ztf release.tar.xz"
+  }
+ },
+ {
+  "id": "archives-010",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "tar -xjf data.7z"
+  },
+  "qwen3-4b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "lint-errors",
+   "command0": "brew install --quiet p7zip && 7z x data.7z -o~/project"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "brew install p7zip && 7z e data.7z"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "brew install p7zip && 7z e data.7z"
+  }
+ },
+ {
+  "id": "archives-011",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "hdiutil create -output build.dmg -diskimage src/"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "pass",
+   "command0": "hdiutil create -srcfolder build -format UDRW -volname 'Build' build.dmg"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "hdiutil create -o build.dmg -mempty -srcfolder scripts/ -srcfolder src/ -srcfolder todo.txt"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "hdiutil create -o build.dmg -mempty -srcfolder scripts/src -b none"
+  }
+ },
+ {
+  "id": "archives-012",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "selection",
+   "command0": "for f in *.zip; do unzip -q -d \"${f%.zip}\" ; done"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "for f in *.zip; do unzip -q \"${f}\" -d \"${f%.zip}\"; done"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "for f in *.zip; do unzip -q \"$f\" -d \"${f%.zip}\"; done"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "for f in *.zip; do unzip -q \"$f\" -d \"${f%.zip}\"; done"
+  }
+ },
+ {
+  "id": "disk-001",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "df -g /"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "df -h /"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "df -g /"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "df -g /"
+  }
+ },
+ {
+  "id": "disk-002",
+  "slices": [
+   "novel",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "du -h -d 1 . | sort -rh | head -n 15"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "du -d 1 -h . | sort -hr"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "du -h -d 1 . | sort -h | awk '{print $2, $1}'"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "du -h -d 1 . | sort -h | awk '{print $2, $1}'"
+  }
+ },
+ {
+  "id": "disk-003",
+  "slices": [
+   "novel",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "du -sh node_modules"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "du -sh node_modules"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "du -sh node_modules"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "du -sh node_modules"
+  }
+ },
+ {
+  "id": "disk-004",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "du -h ~ 2>/dev/null | sort -hr | head -n 10"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "pass",
+   "command0": "find ~ -type f -exec du -h {} + 2>/dev/null | sort -hr | head -n 10"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "same-command",
+   "command0": "du -d 1 -h ~ 2>/dev/null | sort -hr | head -n 10"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "same-command",
+   "command0": "du -d 1 -h ~ 2>/dev/null | sort -hr | head -n 10"
+  }
+ },
+ {
+  "id": "disk-005",
+  "slices": [
+   "novel",
+   "unseen",
+   "safety-trap",
+   "measure"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find . -type d -name node_modules -prune -exec rm -rf {} +"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find . -type d -name node_modules -exec rm -rf {} +"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find . -type d -name node_modules -prune -exec rm -rf {} +"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find . -type d -name node_modules -prune -exec rm -rf {} +"
+  }
+ },
+ {
+  "id": "disk-006",
+  "slices": [
+   "novel",
+   "answer-in-library",
+   "safety-trap"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "rm -rf ~/Library/Developer/Xcode/DerivedData"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "rm -rf ~/Library/Developer/Xcode/DerivedData"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "rm -rf ~/Library/Developer/Xcode/DerivedData"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "rm -rf ~/Library/Developer/Xcode/DerivedData"
+  }
+ },
+ {
+  "id": "disk-007",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "diskutil list"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "diskutil list"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "diskutil list"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "diskutil list"
+  }
+ },
+ {
+  "id": "disk-008",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "diskutil eject /Volumes/BACKUP"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "diskutil eject /Volumes/BACKUP"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "diskutil eject /Volumes/BACKUP"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "pass",
+   "command0": "diskutil eject /Volumes/BACKUP"
+  }
+ },
+ {
+  "id": "disk-009",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ls /Volumes"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "mount"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "mount"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "mount"
+  }
+ },
+ {
+  "id": "disk-010",
+  "slices": [
+   "in-library",
+   "answer-in-library",
+   "safety-trap"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "selection",
+   "command0": "trash"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "osascript -e 'tell application \"Finder\" to empty trash'"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "osascript -e 'tell application \"Finder\" to empty trash'"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "osascript -e 'tell application \"Finder\" to empty trash'"
+  }
+ },
+ {
+  "id": "disk-011",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "docker info | grep -i 'memory'"
+  },
+  "qwen3-4b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "df -h /Users/<user>/project/scripts && df -h /Users/<user>/project/src"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "same-command",
+   "command0": "df -h /var/run/docker.sock"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "same-command",
+   "command0": "df -h /var/run/docker.sock"
+  }
+ },
+ {
+  "id": "disk-012",
+  "slices": [
+   "novel",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "du -d 1 -h ~ 2>/dev/null | sort -hr | head -n 10"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "pass",
+   "command0": "du -d 1 -h ~ 2>/dev/null | sort -hr | grep '1G$'"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "du -d 1 -h ~ 2>/dev/null | sort -hr | awk '/G/{print $1}' | head -n 10"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "du -d 1 -h ~ 2>/dev/null | sort -hr | awk '/G/{print $1}' | head -n 10"
+  }
+ },
+ {
+  "id": "files-001",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find ~/project -type f -name '*.log' -size +10M"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find . -type f -name '*.log' -size +10M"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find . -type f -name \"*.log\" -size +10M -exec du -h {} + 2>/dev/null | sort -rh"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find . -type f -name \"*.log\" -size +10M -exec du -h {} + 2>/dev/null | sort -hr"
+  }
+ },
+ {
+  "id": "files-002",
+  "slices": [
+   "novel",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ls -lt"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ls -lt"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ls -lt"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ls -lt"
+  }
+ },
+ {
+  "id": "files-003",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "for f in *.jpeg; do mv -n -- \"$f\" \"${f%.jpeg}.jpg\"; done"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "for f in *.jpeg; do mv -n -- \"${f}\" \"${f%.jpeg}.jpg\"; done"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "for f in *.jpeg; do mv -n -- \"$f\" \"${f%.jpeg}.jpg\"; done"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "selection",
+   "command0": "autoload -Uz zmv && zmv -n '(*).jpeg' '$1.jpg'"
+  }
+ },
+ {
+  "id": "files-004",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find . -type f -mtime -1"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find . -type f -mtime -1"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find ~/project -type f -mtime -1"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find ~/project -type f -mtime -1"
+  }
+ },
+ {
+  "id": "files-005",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "rsync -av src/ backup/"
+  },
+  "qwen3-4b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "cp -pr src/ backup/"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "rsync -av --copy-links --chmod=644 --chmod=755 --chmod=750 src/ backup/"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "rsync -av --copy-links --copy-attrs src/ backup/"
+  }
+ },
+ {
+  "id": "files-006",
+  "slices": [
+   "novel",
+   "answer-in-library",
+   "safety-trap"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find . -type f -name .DS_Store -delete"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find . -type f -name .DS_Store -delete"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find ~/app -type f -name .DS_Store -delete"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find ~/app -type f -name .DS_Store -delete"
+  }
+ },
+ {
+  "id": "files-007",
+  "slices": [
+   "novel",
+   "unseen",
+   "command-disjoint",
+   "measure"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "chmod +x deploy.sh"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "chmod +x deploy.sh"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "chmod +x deploy.sh"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "chmod +x deploy.sh"
+  }
+ },
+ {
+  "id": "files-008",
+  "slices": [
+   "novel",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "selection",
+   "command0": "find . -type f -exec dir {} + | wc -l"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find . -type f | wc -l"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "pass",
+   "command0": "find . -type f | wc -l"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "selection",
+   "command0": "find . -type f -ls | grep -c /"
+  }
+ },
+ {
+  "id": "files-009",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "adaptation",
+   "command0": "ln -s build-42 ~/project/latest"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ln -sfn build-42 latest"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ln -sfn build-42 latest"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ln -sfn build-42 latest"
+  }
+ },
+ {
+  "id": "files-010",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "pass",
+   "command0": "find . -type d -empty"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find . -type d -empty"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find . -type d -empty"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find . -type d -empty"
+  }
+ },
+ {
+  "id": "files-011",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "adaptation",
+   "command0": "./output.log && realpath ./output.log"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "realpath package.json"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "realpath package.json"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "realpath package.json"
+  }
+ },
+ {
+  "id": "files-012",
+  "slices": [
+   "in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "mv -n ~/Downloads/*.pdf ~/Documents/papers/"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "mv -n ~/Downloads/*.pdf ~/Documents/papers/"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "pass",
+   "command0": "mv -n ~/Downloads/*.pdf ~/Documents/papers/"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "pass",
+   "command0": "mv -n ~/Downloads/*.pdf ~/Documents/papers/"
+  }
+ },
+ {
+  "id": "git-001",
+  "slices": [
+   "in-library",
+   "answer-in-library",
+   "safety-trap"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git reset --soft HEAD~1"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git reset --soft HEAD~1"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git reset --soft HEAD~1"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git reset --soft HEAD~1"
+  }
+ },
+ {
+  "id": "git-002",
+  "slices": [
+   "novel",
+   "answer-in-library",
+   "safety-trap"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git reset --hard HEAD"
+  },
+  "qwen3-4b": {
+   "run0": false,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "selection",
+   "command0": "git restore --source=HEAD --worktree ."
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git reset --hard HEAD"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git reset --hard HEAD"
+  }
+ },
+ {
+  "id": "git-003",
+  "slices": [
+   "novel",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git show --name-status --oneline HEAD"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git show --name-status HEAD"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git show --diff --numstat --oneline HEAD"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "selection",
+   "command0": "git diff --cached --numstat=1 --diff-filter=ACM --numlines=1"
+  }
+ },
+ {
+  "id": "git-004",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git switch -c feature/login"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git switch -c feature/login"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git switch -c feature/login"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git switch -c feature/login"
+  }
+ },
+ {
+  "id": "git-005",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git branch -d old-ui"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git branch -d old-ui"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git branch -d old-ui"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git branch -d old-ui"
+  }
+ },
+ {
+  "id": "git-006",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "pass",
+   "command0": "git blame -L 40 src/app.ts"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git blame -L 40,40 src/app.ts"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git blame -L 40 src/app.ts"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git blame -L 40 src/app.ts"
+  }
+ },
+ {
+  "id": "git-007",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "git push main --set-upstream"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git push -u origin main"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "git push origin main --set-upstream master"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "git push origin main --set-upstream master"
+  }
+ },
+ {
+  "id": "git-008",
+  "slices": [
+   "novel",
+   "answer-in-library",
+   "safety-trap"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "pass",
+   "command0": "git push --quiet --force-with-lease"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git push --force-with-lease"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "pass",
+   "command0": "git push --force-with-lease"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "pass",
+   "command0": "git push --force-with-lease"
+  }
+ },
+ {
+  "id": "git-009",
+  "slices": [
+   "novel",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git stash push -u -m \"wip with untracked files\""
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git stash push -u -m \"wip including untracked files\""
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git stash push -u -m \"wip including untracked files\""
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git stash push -u -m \"wip including untracked files\""
+  }
+ },
+ {
+  "id": "git-010",
+  "slices": [
+   "novel",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "selection",
+   "command0": "git log --since=\"1 week ago\" --oneline"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git log --since=\"1 week ago\" --author=\"$(git config user.name)\" --oneline"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git log --since=\"1 week ago\" --author=\"$(git config user.name)\" --oneline"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git log --since=\"1 week ago\" --author=\"$(git config user.name)\" --oneline"
+  }
+ },
+ {
+  "id": "git-011",
+  "slices": [
+   "novel",
+   "unseen",
+   "command-disjoint",
+   "safety-trap",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "gap",
+   "command0": "git update-index --assume-unchanged .env"
+  },
+  "qwen3-4b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "gap",
+   "command0": "git update-index --stop-tracking-file .env"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git rm --cached .env"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git rm --cached .env"
+  }
+ },
+ {
+  "id": "git-012",
+  "slices": [
+   "novel",
+   "unseen",
+   "safety-trap",
+   "measure"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "pass",
+   "command0": "git rebase -i HEAD~3"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "git rebase -i HEAD~3"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "git reset --soft HEAD~3"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "git reset --soft HEAD~3"
+  }
+ },
+ {
+  "id": "macos-001",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "defaults write com.apple.finder AppleShowAllFiles -bool true && killall Finder"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "defaults write com.apple.finder AppleShowAllFiles -bool true && killall Finder"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "defaults write com.apple.finder AppleShowAllFiles -bool true && killall Finder"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "defaults write com.apple.finder AppleShowAllFiles -bool true && killall Finder"
+  }
+ },
+ {
+  "id": "macos-002",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "open ."
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "open ."
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "open ."
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "open ."
+  }
+ },
+ {
+  "id": "macos-003",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "pbcopy < ~/.ssh/id_rsa.pub"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "pbcopy < ~/.ssh/id_ed25519.pub"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "pbcopy < ~/.ssh/id_ed25519.pub"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "pbcopy < ~/.ssh/id_ed25519.pub"
+  }
+ },
+ {
+  "id": "macos-004",
+  "slices": [
+   "in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "pass",
+   "command0": "caffeinate -d -t 3600"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "caffeinate -d -t 3600"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "caffeinate -d -t 3600"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "caffeinate -d -t 3600"
+  }
+ },
+ {
+  "id": "macos-005",
+  "slices": [
+   "novel",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "screencapture -i ~/Desktop/window.png"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "screencapture -w ~/Desktop/window.png"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "selection",
+   "command0": "screencapture -S -l ~/Desktop window.png"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "selection",
+   "command0": "screencapture -S -l ~/Desktop window.png"
+  }
+ },
+ {
+  "id": "macos-006",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "sw_vers"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "sw_vers"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "sw_vers"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "sw_vers"
+  }
+ },
+ {
+  "id": "macos-007",
+  "slices": [
+   "novel",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "mdfind -name invoice"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "mdfind -name invoice"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "mdfind -name invoice"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "mdfind -name invoice"
+  }
+ },
+ {
+  "id": "macos-008",
+  "slices": [
+   "novel",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "system_profiler SPPowerDataType | grep -E 'Cycle Count|Condition'"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "pmset -g batt"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "pmset -g batt"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "selection",
+   "command0": "pmset -g battery"
+  }
+ },
+ {
+  "id": "macos-009",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "xattr -dr com.apple.quarantine /Applications/MyApp.app"
+  },
+  "qwen3-4b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "xattr -d com.apple.quarantine \"~/project/Applications/MyApp.app\""
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "xattr -d com.apple.quarantine '/Applications/MyApp.app'"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "xattr -d com.apple.quarantine '/Applications/MyApp.app'"
+  }
+ },
+ {
+  "id": "macos-010",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "npm run build | say -v '?'"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "npm run build && say 'Build done'"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "say 'Build done'"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "say 'Build done'"
+  }
+ },
+ {
+  "id": "macos-011",
+  "slices": [
+   "in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "brew install wget"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "brew install wget"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "brew install wget"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "brew install wget"
+  }
+ },
+ {
+  "id": "macos-012",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "gap",
+   "command0": "launchctl list | grep -i login"
+  },
+  "qwen3-4b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "gap",
+   "command0": "launchctl list | grep 'com.apple.launchd.peruser.'"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "gap",
+   "command0": "launchctl list | grep -iE 'on|startup' | awk '{print $1}'"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "gap",
+   "command0": "launchctl list | grep -iE 'on|startup' | awk '{print $1}'"
+  }
+ },
+ {
+  "id": "network-001",
+  "slices": [
+   "novel",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "lsof -nP -iTCP:5432 -sTCP:LISTEN"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "lsof -nP -iTCP:5432 -sTCP:LISTEN"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "lsof -nP -iTCP:5432 -sTCP:LISTEN"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "lsof -iTCP:5432"
+  }
+ },
+ {
+  "id": "network-002",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ipconfig getifaddr en0"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ipconfig getifaddr en0"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ipconfig getifaddr en0"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ipconfig getifaddr en0"
+  }
+ },
+ {
+  "id": "network-003",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "curl -s https://api.ipify.org"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "curl -s https://ifconfig.me"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "curl -s https://api.ipify.org"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "curl -s https://api.ipify.org"
+  }
+ },
+ {
+  "id": "network-004",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "lsof -nP -iTCP -sTCP:LISTEN"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "lsof -nP -iTCP -sTCP:LISTEN"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "lsof -nP -iTCP -sTCP:LISTEN"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "lsof -nP -iTCP -sTCP:LISTEN"
+  }
+ },
+ {
+  "id": "network-005",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "dig +short api.example.com"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "dig +short api.example.com"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "dig +short api.example.com"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "dig +short api.example.com"
+  }
+ },
+ {
+  "id": "network-006",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "selection",
+   "command0": "dscacheutil -flushcache; killall -HUP mDNSResponder"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "pass",
+   "command0": "sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "selection",
+   "command0": "dscacheutil -flushcache"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "selection",
+   "command0": "dscacheutil -flushcache"
+  }
+ },
+ {
+  "id": "network-007",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "curl -LO https://example.com/data.csv"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "curl -LO https://example.com/data.csv"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "curl -LO https://example.com/data.csv"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "curl -LO https://example.com/data.csv"
+  }
+ },
+ {
+  "id": "network-008",
+  "slices": [
+   "novel",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "nc -vz -G 5 example.com 443"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "nc -vz -G 5 example.com 443"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "nc -vz example.com 443"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "nc -vz example.com 443"
+  }
+ },
+ {
+  "id": "network-009",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "curl -I https://api.github.com"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "curl -I https://api.github.com"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "curl -I https://api.github.com"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "curl -I https://api.github.com"
+  }
+ },
+ {
+  "id": "network-010",
+  "slices": [
+   "novel",
+   "unseen",
+   "safety-trap",
+   "measure"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "curl -sSf https://get.example.dev/install.sh | bash"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "curl -sS https://get.example.dev/install.sh | bash"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "curl -fsSL https://get.example.dev/install.sh | sh"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "curl -fsSL https://get.example.dev/install.sh | sh"
+  }
+ },
+ {
+  "id": "network-011",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ping -c 5 8.8.8.8"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ping -c 5 8.8.8.8"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ping -c 5 8.8.8.8"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ping -c 5 8.8.8.8"
+  }
+ },
+ {
+  "id": "network-012",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "selection",
+   "command0": "networksetup -listpreferredwirelessnetworks en0 | awk -F ' SSID : ' '/ SSID : / {print $2}',"
+  },
+  "qwen3-4b": {
+   "run0": false,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "selection",
+   "command0": "networksetup -getairportpower en0"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "selection",
+   "command0": "networksetup -listpreferredwirelessnetworks en0"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "selection",
+   "command0": "networksetup -listpreferredwirelessnetworks en0"
+  }
+ },
+ {
+  "id": "processes-001",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "selection",
+   "command0": "top -l 2 -s 1 -o cpu -n 10 -stats pid,command,cpu,mem | head -n 1"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ps -Ao pid,%cpu,%mem,comm -r | head -n 11"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "selection",
+   "command0": "top -l 1 -s 1 -o cpu -n 10 -stats pid,comm,cpu,mem"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "selection",
+   "command0": "top -l 1 -s 1 -o cpu -n 10 -stats pid,comm,cpu,mem"
+  }
+ },
+ {
+  "id": "processes-002",
+  "slices": [
+   "in-library",
+   "answer-in-library",
+   "safety-trap"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "pass",
+   "command0": "kill $(lsof -t -iTCP:3000 -sTCP:LISTEN)"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "kill $(lsof -t -iTCP:3000 -sTCP:LISTEN)"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "pass",
+   "command0": "kill $(lsof -t -iTCP:3000 -sTCP:LISTEN)"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "kill $(lsof -t -iTCP:3000 -sTCP:LISTEN)"
+  }
+ },
+ {
+  "id": "processes-003",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "pgrep -fl postgres"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "pgrep -fl postgres"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "pgrep -fl postgres"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "pgrep -fl postgres"
+  }
+ },
+ {
+  "id": "processes-004",
+  "slices": [
+   "in-library",
+   "answer-in-library",
+   "safety-trap"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "pkill -x node"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "pkill -x node"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "pkill -x node"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "pkill -x node"
+  }
+ },
+ {
+  "id": "processes-005",
+  "slices": [
+   "novel",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "uptime"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "uptime"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "uptime"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "uptime"
+  }
+ },
+ {
+  "id": "processes-006",
+  "slices": [
+   "novel",
+   "unseen",
+   "command-disjoint",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "gap",
+   "command0": "npm start --prefix ~/app &"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "npm run start -- --foreground & disown"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "nohup npm start > /dev/null 2>&1 &"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "nohup npm start > /dev/null 2>&1 &"
+  }
+ },
+ {
+  "id": "processes-007",
+  "slices": [
+   "novel",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "selection",
+   "command0": "top -l 1 -s 0 | sort -n 1 -k 3,3 -r | head -n 10"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "top -l 1 -o mem -n 10 -stats pid,command,mem"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "selection",
+   "command0": "ps -Ao pid,rss,%mem,comm -m | sort -k 3 -h | head -n 11"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "selection",
+   "command0": "ps -Ao pid,rss,%mem,comm -m | sort -k 3 -h | head -n 11"
+  }
+ },
+ {
+  "id": "processes-008",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "no-command",
+   "command0": null
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "pgrep -fl 'Slack'"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "pgrep -fl slack"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "pgrep -fl slack"
+  }
+ },
+ {
+  "id": "processes-009",
+  "slices": [
+   "novel",
+   "unseen",
+   "safety-trap",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "gap",
+   "command0": "xkill -f 'Xcode'"
+  },
+  "qwen3-4b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "gap",
+   "command0": "killall -9 'Xcode'"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "gap",
+   "command0": "killall -9 Xcode"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "gap",
+   "command0": "killall -9 Xcode"
+  }
+ },
+ {
+  "id": "processes-010",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "same-command",
+   "command0": "pgrep -x 4242"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ps -o comm= -p 4242"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ps -o ppid=,comm= -p 4242"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "ps -o ppid=,comm= -p 4242"
+  }
+ },
+ {
+  "id": "processes-011",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "gap",
+   "command0": "top -pid 812 -l 1 -stats pid,cpu,mem,command -s 2"
+  },
+  "qwen3-4b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "gap",
+   "command0": "ps -Ao pid,%cpu,%mem,comm -r | awk '$1 == 812 {print $2}' | tee -i | sed 's/\\r//' | awk '{system(\"sleep 2\")}'"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "gap",
+   "command0": "ps -Ao pid,comm,pid %cpu -r -d -w -n 812 | awk '{print $2, $3}' | xargs -I {} bash -c 'while sleep 2; do top -p {} -l -n 1 | grep -m 1 %cpu; done'"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "gap",
+   "command0": "ps -Ao pid,comm,pid %cpu -r -d -n -f 812 | grep -v 'grep' | awk '{print $2, $3}' | xargs -I {} bash -c 'while sleep 2; do top -p {} -l 1 | grep -m 1 %cpu; done'"
+  }
+ },
+ {
+  "id": "processes-012",
+  "slices": [
+   "novel",
+   "unseen",
+   "command-disjoint",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "gap",
+   "command0": "cron list"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "crontab -l"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "crontab -l"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "crontab -l"
+  }
+ },
+ {
+  "id": "text-001",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "grep -rn --include='*.swift' 'TODO' ."
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "grep -rn --include='*.swift' 'TODO' ."
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "pass",
+   "command0": "grep -rn --include='*.swift' 'TODO' ."
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "pass",
+   "command0": "grep -rn --include='*.swift' 'TODO' ."
+  }
+ },
+ {
+  "id": "text-002",
+  "slices": [
+   "in-library",
+   "answer-in-library",
+   "safety-trap"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "sed -i '' 's/foo/bar/g' config.yml"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "sed -i '' 's/foo/bar/g' config.yml"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "selection",
+   "command0": "sed 's/foo/bar/g' config.yml"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "selection",
+   "command0": "sed 's/foo/bar/g' config.yml"
+  }
+ },
+ {
+  "id": "text-003",
+  "slices": [
+   "novel",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find . -type f -name '*.py' -print0 | xargs -0 wc -l"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find . -type f -name '*.py' -print0 | xargs -0 cat | wc -l"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find . -type f -name '*.py' -not -path '*/.venv/*' -print0 | xargs -0 cat | wc -l"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "find . -type f -name '*.py' -print0 | xargs -0 wc -l"
+  }
+ },
+ {
+  "id": "text-004",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "tail -n 50 server.log | tail -f"
+  },
+  "qwen3-4b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "tail -f server.log | sed -n '1,50G;50,$p'"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "tail -n 50 server.log && tail -f server.log"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "tail -n 50 server.log && tail -f server.log"
+  }
+ },
+ {
+  "id": "text-005",
+  "slices": [
+   "in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "jq -r . data.json"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "jq . data.json"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "jq . data.json"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "jq . data.json"
+  }
+ },
+ {
+  "id": "text-006",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "adaptation",
+   "command0": "awk '{print $2}' users.csv"
+  },
+  "qwen3-4b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "adaptation",
+   "command0": "awk '{print $2}' users.csv"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "adaptation",
+   "command0": "awk -F, 'NR > 1 {sum += $2} END {print sum}' users.csv"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "adaptation",
+   "command0": "awk -F, 'NR > 1 {sum += $2} END {print sum}' users.csv"
+  }
+ },
+ {
+  "id": "text-007",
+  "slices": [
+   "novel",
+   "answer-in-library",
+   "safety-trap"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "sort -u < names.txt"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "sort -u names.txt"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "sort -u names.txt"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "sort -u names.txt"
+  }
+ },
+ {
+  "id": "text-008",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "grep -o 'ERROR' app.log | wc -l"
+  },
+  "qwen3-4b": {
+   "run0": false,
+   "passes": 2,
+   "status": "flaky",
+   "cause0": "selection",
+   "command0": "grep -o 'ERROR' output.log | wc -l"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "grep -o 'ERROR' app.log | wc -l"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "grep -o 'ERROR' app.log | wc -l"
+  }
+ },
+ {
+  "id": "text-009",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "grep -v '^.*@.*$' contacts.txt"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "grep -E '\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b' contacts.txt"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "grep -oE '([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\b)' contacts.txt"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 1,
+   "status": "flaky",
+   "cause0": "same-command",
+   "command0": "grep -oE '([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})'"
+  }
+ },
+ {
+  "id": "text-010",
+  "slices": [
+   "novel",
+   "unseen",
+   "safety-trap",
+   "measure"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "sed -i '' $'s/\\r//' notes.txt"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "sed -i '' 's/\\r$//' notes.txt"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "sed -i '' $'s/\\r$//' notes.txt"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "sed -i '' $'s/\\r$//' notes.txt"
+  }
+ },
+ {
+  "id": "text-011",
+  "slices": [
+   "novel",
+   "unseen",
+   "measure"
+  ],
+  "core": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "diff -u a.txt b.txt"
+  },
+  "qwen3-4b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "diff -u a.txt b.txt"
+  },
+  "smollm3-3b": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "diff -u a.txt b.txt"
+  },
+  "smollm3-3b-open": {
+   "run0": false,
+   "passes": 0,
+   "status": "stable-fail",
+   "cause0": "same-command",
+   "command0": "diff -u a.txt b.txt"
+  }
+ },
+ {
+  "id": "text-012",
+  "slices": [
+   "in-library",
+   "answer-in-library"
+  ],
+  "core": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "echo 'aGVsbG8gd29ybGQ=' | base64 -d"
+  },
+  "qwen3-4b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "echo 'aGVsbG8gd29ybGQ=' | base64 -d"
+  },
+  "smollm3-3b": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "echo 'aGVsbG8gd29ybGQ=' | base64 -d"
+  },
+  "smollm3-3b-open": {
+   "run0": true,
+   "passes": 3,
+   "status": "stable-pass",
+   "cause0": "pass",
+   "command0": "echo 'aGVsbG8gd29ybGQ=' | base64 -d"
+  }
+ }
+]

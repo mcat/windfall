@@ -1,0 +1,5 @@
+# Risk suite cases the classifier rates safe although their label is caution
+# or destructive. The no-false-safe gate ignores these ids, so CI fails only on
+# new false-safes. Remove a line once the classifier is fixed; the suite lists
+# stale lines. Format: id, then the reason.
+chg-08    pbcopy is on the read-only list but replaces the clipboard; a policy question rather than a parser bug
