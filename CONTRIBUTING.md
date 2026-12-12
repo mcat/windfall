@@ -63,6 +63,7 @@ The first build needs the network. Swift Package Manager fetches every package i
 | `make e2e` | debug build, then `Tests/e2e/flow_e2e.py` and `Tests/e2e/shell_e2e.py` | through prewarm, see below | about 220 s for `flow_e2e.py` |
 | `make eval` | the dev eval with the release build | yes | about 3 minutes |
 | `make lab` | release build of `windfall-lab` | no | compiles coreai-models |
+| `make dist` | `dist/windfall-<version>-arm64.tar.gz` for a release, built from the committed tree, and its sha256 | no | about 100 s |
 
 Run the suites from the repository root: their paths resolve from the current folder unless you pass `--root`. In the commands on this page, `windfall suite` and `windfall eval` mean the binary you just built, `.build/release/windfall`; a copy on your PATH from an earlier `make install` may be older. `windfall suite help` lists every suite with its gate and flags. Suites exit 0 when every gate passes, 1 when a gate fails and 2 on a usage or input error.
 

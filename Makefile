@@ -10,6 +10,7 @@
 #   make e2e        run the pty end-to-end checks of wf, Ctrl-G and windfall shell
 #   make install    copy the binary and its recipe bundle to $(BINDIR)
 #   make uninstall  remove them again
+#   make dist       pack the binary and its recipe bundle into dist/ for a release
 #
 # The recipe library ships as windfall_WindfallRecall.bundle. It must sit next
 # to the binary (or in $(PREFIX)/share/windfall), because that is where windfall looks for it.
@@ -17,8 +18,10 @@
 PREFIX ?= $(HOME)/.local
 BINDIR ?= $(PREFIX)/bin
 BUNDLE := windfall_WindfallRecall.bundle
+VERSION := $(shell sed -n 's/.*static let version = "\(.*\)"/\1/p' Sources/WindfallCLI/Usage.swift)
+DISTNAME := windfall-$(VERSION)-$(shell uname -m)
 
-.PHONY: build lab test eval suites sandbox e2e install uninstall
+.PHONY: build lab test eval suites sandbox e2e install uninstall dist
 
 build:
 	swift build -c release --product windfall
@@ -61,3 +64,32 @@ install: build
 uninstall:
 	rm -f "$(BINDIR)/windfall" "$(BINDIR)/windfall-vm-canary"
 	rm -rf "$(BINDIR)/$(BUNDLE)"
+
+# The release tarball the Homebrew formula downloads: one folder, $(DISTNAME)/,
+# holding the binary, its recipe bundle and the licence files. The owner fields
+# are fixed so the archive names no account, and the last line prints the
+# sha256 the formula needs.
+#
+# dist builds the committed tree (HEAD), not the working folder, from a copy
+# under $TMPDIR. RecipeStore and SuitePaths compile in their own source path
+# (#filePath) to find the checkout, so a build inside your home folder would
+# publish that path, and -file-prefix-map does not change #filePath. The copy's
+# folder is named after the version and commit, so a rerun on the same commit
+# writes the same files and a new commit gets a new folder. Build products stay
+# in .build-dist here.
+dist:
+	@src="$${TMPDIR:-/tmp}/windfall-dist/$(VERSION)-$$(git rev-parse --short HEAD)"; \
+	build="swift build -c release --package-path $$src --scratch-path $(CURDIR)/.build-dist"; \
+	mkdir -p "$$src" dist || exit 1; \
+	git archive HEAD | tar -x -C "$$src" || exit 1; \
+	$$build --product windfall || exit 1; \
+	bin="$$($$build --show-bin-path)"; \
+	if strings -a "$$bin/windfall" | grep -q -e "$(CURDIR)" -e "$(HOME)/"; then \
+		echo "dist: the binary holds a path in your home folder, not packing it" >&2; exit 1; \
+	fi; \
+	COPYFILE_DISABLE=1 tar -czf "dist/$(DISTNAME).tar.gz" \
+		--uid 0 --gid 0 --uname root --gname wheel \
+		-s ",^,$(DISTNAME)/," \
+		-C "$$bin" windfall "$(BUNDLE)" \
+		-C "$$src" LICENSE THIRD_PARTY_NOTICES.md || exit 1; \
+	shasum -a 256 "dist/$(DISTNAME).tar.gz"
