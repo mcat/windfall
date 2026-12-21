@@ -4,7 +4,7 @@
 
 <!-- Name each check you ran and what it printed, such as "make test: 1,499 tests passed"
      and "make suites: all gates pass". CONTRIBUTING.md, "What a pull request needs",
-     lists the extra checks for each area. CI runs make test and make suites; it has
+     lists the extra checks for each area. CI runs make test (less three timed tests) and make suites; it has
      no on-device model, so live evals and most of make e2e are yours to run. -->
 
 ## Before you ask for review
