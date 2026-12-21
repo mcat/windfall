@@ -1,0 +1,4 @@
+# Recorded eval runs are machine output. GitHub folds them in pull request
+# diffs and leaves them out of the language statistics. git itself still
+# diffs them, so a change to a recorded number stays visible.
+Evals/experiments/runs/** linguist-generated

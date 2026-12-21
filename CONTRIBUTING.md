@@ -98,7 +98,7 @@ python3 -I Tests/e2e/shell_e2e.py --bin "$(swift build --show-bin-path)/windfall
 
 ## What a pull request needs
 
-Every pull request that touches code passes `make test` and `make suites`. Say in the description what you ran and what it printed. Changes in these areas need more:
+Every pull request that touches code passes `make test` and `make suites`. Say in the description what you ran and what it printed. CI (`.github/workflows/ci.yml`) runs both on every pull request, apart from three tests with wall-clock limits that the hosted runner is too slow for; the workflow names them. Its runner has no on-device model, so the checks below that need one are yours to run. Changes in these areas need more:
 
 | Change | Checks |
 |---|---|
