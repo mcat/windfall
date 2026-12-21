@@ -1,0 +1,48 @@
+name: Bug report
+description: windfall did something wrong, or failed
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security problems do not go here: report them privately, as [SECURITY.md](https://github.com/mcat/windfall/blob/main/SECURITY.md) describes.
+        Before you paste output, take out anything personal, such as your account name, home folder path, host name, tokens and keys.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you typed, what windfall did, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The request or command, and whether it came through `wf`, Ctrl-G, `wf ?` or `windfall shell`.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of windfall doctor
+      description: Run `windfall doctor` and paste what it prints, with personal paths taken out.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: windfall and macOS versions
+      description: From `windfall --version` and `sw_vers -productVersion`.
+      placeholder: windfall 0.1.0, macOS 27.2
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you installed it
+      options:
+        - Homebrew
+        - From source
+    validations:
+      required: true

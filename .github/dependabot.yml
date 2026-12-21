@@ -4,8 +4,8 @@
 # xgrammar and the rest) are pinned only in Package.resolved, so they change only through
 # Dependabot security updates. Such a bump also needs CoreAIStandIn.runtimePins
 # (Sources/WindfallCoreAI/CoreAIStandIn.swift) updated, or RuntimePinTests fails.
-# There is no github-actions entry: the repository has no workflows yet, and Dependabot
-# reports an error for that ecosystem when it finds none. Add the entry with the first workflow.
+# The github-actions entry keeps the actions in .github/workflows current. They are pinned
+# by commit, with the tag in a comment that Dependabot updates along with the pin.
 version: 2
 updates:
   - package-ecosystem: "swift"
@@ -13,3 +13,7 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
