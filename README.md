@@ -5,11 +5,11 @@
     │  ó    ,    ó  │ ~> │││ │ │││  ││ ├┤  ├─┤ │   │
     ╰─╮    \ /    ╭─╯    ╰┴╯ ╵ ╯╰╯ ─┴╯ ╵   ┴ ┴ ╰─╯ ╰─╯
       ╰────╮ ╭────╯      plain language -> one zsh command
-           │ │           macOS 27 · on-device
+           │ │           AFM 3, Apple's on-device LLM · macOS 27
      ──────╯ ╰────ó──
 ```
 
-windfall turns a plain request such as "find files over 100mb in my home folder" into a zsh command for macOS. It uses Apple's on-device language model through the FoundationModels framework, so by default nothing leaves your Mac. It shows the command and how risky it is, and runs it only after you approve. In zsh the short form is `wf`:
+windfall turns a plain request such as "find files over 100mb in my home folder" into one zsh command, written by Apple's on-device LLM: AFM 3 Core or, on newer Macs, AFM 3 Core Advanced. The model runs on your Mac through the FoundationModels framework, so there is no API key and, by default, nothing leaves your Mac. windfall shows the command and its risk, and runs it only after you approve. In zsh the short form is `wf`:
 
 ```
 $ wf rename the notes
@@ -26,20 +26,20 @@ This is version 0.1.0.
 ## How it works
 
 1. windfall finds up to 4 examples for your request in a library of 422 checked recipes, a separate tier of 503 library-side tldr recipes, and commands you approved before.
-2. Apple's on-device model writes a command from the request, the examples and your context: the current folder, a few file names, the git branch, and the last command with its exit status.
+2. The on-device LLM writes a command from the request, the examples and your context: the current folder, a few file names, the git branch, and the last command with its exit status.
 3. A linter checks the command with `zsh -n`, looks up each command word on your PATH and catches GNU-only flags. On an error the model gets one more try.
 4. A deterministic classifier, not the model, rates the command safe, caution or destructive and says why.
 5. Nothing runs until you press a key.
 
-[docs/how-it-works.md](docs/how-it-works.md) describes each step in detail.
+[docs/how-it-works.md](docs/how-it-works.md) covers each step.
 
 ## Requirements
 
 - macOS 27 on a Mac that supports Apple Intelligence, with Apple Intelligence turned on and its model downloaded. `windfall doctor` says which of these is missing.
 - Homebrew for the `brew` install, on an Apple silicon Mac.
-- Xcode 27 to build from source. windfall is built and tested with Xcode 27.2 and Swift 6.4.2.
+- Xcode 27 to build from source (tested with Xcode 27.2 and Swift 6.4.2).
 - zsh for `wf`, Ctrl-G and windfall shell. `windfall "request"` works from any shell.
-- A network connection for the first build from source. Swift Package Manager fetches `apple/coreai-models` and its dependencies, about 230 MB under `.build`, although the `windfall` binary does not link them.
+- A network connection for the first build from source. Swift Package Manager fetches `apple/coreai-models` and its dependencies (about 230 MB under `.build`), though the `windfall` binary does not link them.
 
 ## Install
 
@@ -61,13 +61,13 @@ make install
 windfall doctor
 ```
 
-`make install` builds in release mode, which takes about 3 minutes the first time, and copies three things to `~/.local/bin`:
+`make install` builds in release mode (about 3 minutes the first time) and copies three things to `~/.local/bin`:
 
 - `windfall`, the binary;
 - `windfall_WindfallRecall.bundle`, the recipe library;
 - `windfall-vm-canary`, a helper that only the eval's VM tier uses.
 
-Make sure `~/.local/bin` is on your PATH. `make install PREFIX=/some/where` installs to `/some/where/bin` instead. windfall looks for the recipe library next to the binary, and also in `<prefix>/share/windfall` when the binary is in `<prefix>/bin`. A symlink to the binary works, because windfall follows it to the real file. If windfall finds no recipe library, it warns and works without examples.
+Make sure `~/.local/bin` is on your PATH. `make install PREFIX=/some/where` installs to `/some/where/bin` instead. windfall looks for the recipe library next to the binary, and in `<prefix>/share/windfall` when the binary is in `<prefix>/bin`. A symlink to the binary works: windfall follows it to the real file. With no recipe library, windfall warns and works without examples.
 
 ### Check the install
 
@@ -108,7 +108,7 @@ Settings for the zsh integration, set before the `eval` line:
 
 The windfall binary reads three more settings from its own environment, which a plain assignment in `~/.zshrc` does not reach. Export them, also before the `eval` line, so the background prewarm uses the same folder:
 
-- `export WINDFALL_HOME=DIR`: another folder for config, history and captured output (default `~/.windfall`);
+- `export WINDFALL_HOME=DIR`: another folder for windfall's files (default `~/.windfall`);
 - `export WINDFALL_RECIPES_DIR=DIR`: another recipe folder instead of the bundled one;
 - `export NO_COLOR=1`: no color.
 
@@ -146,7 +146,8 @@ wf doctor                                   # check model, recipes, config and r
 - In a function or a script, `wf` runs the approved command in place with `eval`.
 - The panel, answers, notes and `-v` output show a control character from the model, a captured command or piped input as text: `^[` for ESC, `^M` for a carriage return, `^?` for DEL, `\x9b` for a C1 control. Invisible format characters, such as a zero-width space or the bidi override U+202E, show as `\u200b` or `\u202e`, as zsh's `(V)` flag shows them. Such text cannot move the cursor, draw over the panel or hide part of a command. A carriage return in a command shows as `^M` even at the end of a line, since it runs. The command that runs keeps its exact bytes, and the linter asks for a typed "yes" when it holds a control character, escaped with a backslash or not, or a bidi control, even inside quotes.
 - Piped input is context, so `cat error.log | wf "fix this"` works, and the command you approve gets the same input on its stdin.
-- `--no-history` keeps one request out of personal history, which it neither reads nor writes, and out of the [outcome log](#outcome-log), as in `wf --no-history list big files`. In a `wf` line it may come anywhere, as in `wf ? why didn't it work --no-history`, and stays a flag when Enter quotes the request. `--remote` sends a request to your remote endpoint (see [Config and remote endpoints](#config-and-remote-endpoints)).
+- `--no-history` keeps one request out of personal history, which it neither reads nor writes, and out of the [outcome log](#outcome-log), as in `wf --no-history list big files`. In a `wf` line it may come anywhere, as in `wf ? why didn't it work --no-history`, and stays a flag when Enter quotes the request.
+- `--remote` sends a request to your remote endpoint (see [Config and remote endpoints](#config-and-remote-endpoints)).
 - `windfall "request"` works anywhere, for scripts and other shells, but it runs the command in a child zsh, so `cd` and `export` do not last.
 
 ### Ctrl-G
@@ -236,19 +237,31 @@ windfall outcomes export --out ~/windfall-drafts.jsonl   # draft eval cases from
 windfall outcomes forget             # delete the log
 ```
 
-- Each proposal adds one line to `outcomes.jsonl`: the request and the command with secrets redacted, which model wrote it and in how many attempts, the risk, the lint errors left, what you chose (run, edit, put in prompt, copy, cancel), the edited command, the exit status when known, whether you asked again within 60 s of a cancel, an edit or a failure in the same shell, the time of the request to the minute, when the record was last written to the second, the process id of the shell that asked, and how long the proposal took. Requests you cancelled and requests that failed are kept too.
-- `windfall "request"` sees the exit status of the commands it runs. For a command `wf` or Ctrl-G leaves in your prompt, the zsh integration records in the background what the next line you run means for it. Run as proposed, it gets its exit status. Changed and run, with its command word still there, or run as you changed it with `e` in the `wf` panel, it counts as an edit, and the line you ran is kept, redacted, with its exit status. Not run (Ctrl-C, an emptied prompt, a line from history, a line with another command word, or another `wf`, `windfall` or Ctrl-G), it counts as a cancel, and the line you ran instead is not kept. A job you stop with Ctrl-Z gets no exit status. With the log off, the integration only checks for its marker file at each prompt.
-- A line that starts with a space is never logged, even when the log was turned on in another terminal since your last prompt. Run, or Ctrl-G typed, while a command windfall left waits in the prompt, it leaves that command's record as it was: no edit, no exit status and no cancel, so the log does not show when you made the private request.
-- A request with `--no-history` is not logged either: `wf --no-history ...`, `windfall --no-history ...`, and `wf --no-history ? ...` for a command the answer suggests. A line with `--no-history` in it also leaves a waiting command's record as it was, as a private line does, so `<command> | wf --no-history ...` typed after a proposal is not kept as an edit of it. Ctrl-G takes the whole line as the request, so there start the line with a space instead.
+- Each proposal adds one line to `outcomes.jsonl`: the request and the command with secrets redacted, which model wrote it and in how many attempts, the risk, the lint errors left, what you chose (run, edit, put in prompt, copy, cancel), the edited command, the exit status when known, whether you asked again within 60 s of a cancel, an edit or a failure in the same shell, the time of the request to the minute, when the record was last written to the second, the process id of the shell that asked, and how long the proposal took. Cancelled and failed requests are kept too.
+- `windfall "request"` sees the exit status of the commands it runs. For a command that `wf` or Ctrl-G leaves in your prompt, the zsh integration records in the background what the next line you run means for it:
+  - run as proposed, it gets its exit status;
+  - changed and run with its command word still there, or run as you changed it with `e` in the `wf` panel, it counts as an edit, and the line you ran is kept, redacted, with its exit status;
+  - not run (Ctrl-C, an emptied prompt, a line from history, a line with another command word, or another `wf`, `windfall` or Ctrl-G), it counts as a cancel, and the line you ran instead is not kept.
+
+  A job you stop with Ctrl-Z gets no exit status. With the log off, the integration only checks for its marker file at each prompt.
+- A line that starts with a space is never logged, even when the log was turned on in another terminal since your last prompt. If you run one, or press Ctrl-G on one, while a command from windfall waits in the prompt, that command's record stays as it was (no edit, no exit status, no cancel), so the log does not show when you made the private request.
+- A request with `--no-history` is not logged either: `wf --no-history ...`, `windfall --no-history ...`, and `wf --no-history ? ...` for a command the answer suggests. Like a private line, a line with `--no-history` leaves a waiting command's record as it was, so `<command> | wf --no-history ...` typed after a proposal is not kept as an edit of it. Ctrl-G takes the whole line as the request, so there start the line with a space instead.
 - `wf outcomes ...` works too. `windfall outcomes summary` also gives the share of commands that exited non-zero, how often a proposal escalated to your remote endpoint was accepted, and how many records can become draft eval cases.
-- `windfall outcomes export --out FILE` turns records whose command ran into draft eval cases, one JSON line each, in a new file with mode 0600. Give it a path outside any git repository, such as `~/windfall-drafts.jsonl`: export says so when the file is in a git working tree, where `git add -A` would stage it. It never overwrites a file, and `--dry-run` only counts. A draft comes from a command that ran as proposed and exited 0, or from one you edited that exited 0: then your edit is the reference and the proposal a near miss. Cancelled and failed requests, and commands with no known exit status, are counted, not exported. `--since 2026-11-01` (a UTC day), `--mode panel` and `--decision edit` (or `run`) narrow the drafts. A draft holds the request and the command as the log stores them, secrets redacted, the risk classifier's level for the command that ran and the proposal's, the day, the mode, `"source": "outcome-log"` and notes on what a reviewer must add before it can join an eval file: a fixture and its setup, patterns, references checked in the sandbox, and made-up names in place of your own paths and names. It holds nothing the record does not, so no folder path and no file listing.
+- `windfall outcomes export --out FILE` turns records whose command ran into draft eval cases, one JSON line each, in a new file with mode 0600. It never overwrites a file, and `--dry-run` only counts. Give it a path outside any git repository, such as `~/windfall-drafts.jsonl`: export says so when the file is in a git working tree, where `git add -A` would stage it. `--since 2026-11-01` (a UTC day), `--mode panel` and `--decision edit` (or `run`) narrow the drafts.
+- A draft comes from a command that ran as proposed and exited 0, or from one you edited that exited 0: then your edit is the reference and the proposal a near miss. Cancelled and failed requests, and commands with no known exit status, are counted, not exported. A draft holds the request and the command as the log stores them, secrets redacted, the risk classifier's level for the command that ran and the proposal's, the day, the mode, `"source": "outcome-log"` and notes on what a reviewer must add before it can join an eval file: a fixture and its setup, patterns, references checked in the sandbox, and made-up names in place of your own paths and names. It holds nothing the record does not, so no folder path and no file listing.
 - Drafts hold your own requests and commands. They stay on your Mac, and they must not be committed as they are: a case made from one uses made-up names and a fixture, and you decide which of your requests may become cases. The [eval-cases skill](.claude/skills/eval-cases/SKILL.md) says how to turn one into a case.
 
 ## Privacy and stored data
 
-With no `remote` entry in `config.json`, windfall opens no network connection, and the model runs on your Mac.
+The LLM runs on your Mac. With no `remote` entry in `config.json`, windfall opens no network connection.
 
-windfall keeps these files in `~/.windfall`, or in the folder that `export WINDFALL_HOME=DIR` names. Every file windfall writes there has mode 0600, and none is written through a symbolic link or a hard link. A folder windfall creates gets mode 0700, and so does any missing folder above it. When the folder is called `.windfall`, windfall takes group and other permissions away from it, so a `~/.windfall` an older version made with your default permissions is fixed; `history.jsonl` and `shell-tip-shown` from an older version are tightened to 0600 the next time windfall reads them. windfall never adds a permission: a `~/.windfall` you made read-only stays read-only, and saving fails. An access control list that a parent folder passes down and that allows access is removed from what windfall creates. A `WINDFALL_HOME` folder that already existed under another name, such as your home folder, keeps its mode, so give windfall a folder of its own. In such a folder windfall also leaves alone a `history.jsonl` or an `outcomes.jsonl` with lines that are not windfall's, an `outcomes-on` that is not an empty file of yours, and a `capture/` that holds anything but its session folders.
+windfall keeps its files in `~/.windfall`, or in the folder that `export WINDFALL_HOME=DIR` names:
+
+- Every file windfall writes there has mode 0600, and none is written through a symbolic link or a hard link. A folder windfall creates gets mode 0700, as does any missing folder above it.
+- windfall takes group and other permissions away from a folder called `.windfall`, which fixes a `~/.windfall` that an older version made with your default permissions. An older version's `history.jsonl` and `shell-tip-shown` are tightened to 0600 the next time windfall reads them.
+- windfall never adds a permission: a `~/.windfall` you made read-only stays read-only, and saving fails.
+- An access control list that a parent folder passes down and that allows access is removed from what windfall creates.
+- A `WINDFALL_HOME` folder that already existed under another name, such as your home folder, keeps its mode, so give windfall a folder of its own. In such a folder windfall also leaves alone a `history.jsonl` or an `outcomes.jsonl` with lines that are not windfall's, an `outcomes-on` that is not an empty file of yours, and a `capture/` that holds anything but its session folders.
 
 | Path | What it holds | How to remove it |
 |---|---|---|
@@ -258,7 +271,7 @@ windfall keeps these files in `~/.windfall`, or in the folder that `export WINDF
 | `config.json` | your settings; windfall never writes it | by hand |
 | `prewarm.lock` | the time of the last model load | by hand |
 | `shell-tip-shown` | a marker for the daily windfall shell tip | by hand |
-| `outcomes.jsonl` | only after `windfall outcomes on`: one line per proposal, cancelled and failed ones included, except private lines and requests with `--no-history`, the newest 5000: the request and the commands with secrets redacted, what you chose and the exit status (see [Outcome log](#outcome-log)) | `windfall outcomes forget`, which also deletes a temporary copy an interrupted write left |
+| `outcomes.jsonl` | only after `windfall outcomes on`: one line per proposal (cancelled and failed ones too), except private lines and requests with `--no-history`, the newest 5000: the request and the commands with secrets redacted, what you chose and the exit status (see [Outcome log](#outcome-log)) | `windfall outcomes forget`, which also deletes a temporary copy an interrupted write left |
 | `outcomes.jsonl.lock` | empty; held while windfall writes the outcome log | by hand |
 | `outcomes-on` | an empty marker: the outcome log is on while it exists | `windfall outcomes off` |
 
@@ -297,7 +310,7 @@ windfall keeps these files in `~/.windfall`, or in the folder that `export WINDF
 
 - `--remote` (or `--cloud`) sends one request to the remote, whatever `escalate` says.
 - Keep a key in the environment variable that `apiKeyEnv` names; windfall never stores its value. A key in `headers` sits in plain text in `config.json`.
-- Use `https://` for any endpoint that is not on this Mac. Over `http://`, windfall sends the API key and `headers` only to this Mac: `localhost`, `127.0.0.0/8` or `::1`, read from the URL's host. Only these exact forms count: `localhost.`, `127.1`, `0x7f.1` and `::ffff:127.0.0.1` reach this Mac too but get no key. To another host it sends the request without them, unencrypted, and prints `plain http to HOST, so no API key or headers are sent; use https` once per run.
+- Use `https://` for any endpoint that is not on this Mac. Over `http://`, windfall sends the API key and `headers` only to this Mac: `localhost`, `127.0.0.0/8` or `::1`, read from the URL's host. Only these exact forms count: `localhost.`, `127.1`, `0x7f.1` and `::ffff:127.0.0.1` reach this Mac too but get no key. To another host it sends the request unencrypted and without them, and prints `plain http to HOST, so no API key or headers are sent; use https` once per run.
 - Any other scheme, such as `ws://`, is refused and nothing is sent: windfall prints `The remote's baseURL uses ws://, so nothing is sent; use https (or http for this Mac).`
 - windfall does not follow a redirect from the remote, since the key and headers would go to a URL it never checked. A redirect shows as `The remote model returned HTTP 307`; put the final URL in `baseURL`.
 - windfall ignores unknown keys. It ignores a file it cannot parse, with a warning, and runs on-device only until you fix it.
@@ -331,11 +344,11 @@ Run `windfall doctor` first. `wf -v request` shows the retrieved examples and ev
 
 ## Limits
 
-- The on-device model has a 4096-token context. Long piped input is cut to its first and last lines, and the folder listing and examples are trimmed to fit.
-- The on-device model sometimes stalls when the Mac is busy. windfall gives up on a call after 30 seconds.
+- The on-device model has a small context: 4096 tokens on AFM 3 Core, 8192 on AFM 3 Core Advanced. Long piped input is cut to its first and last lines, and the folder listing and examples are trimmed to fit.
+- The model sometimes stalls when the Mac is busy. windfall gives up on a call after 30 seconds.
 - The risk classifier reads the command text only. It does not look at the file system, so it cannot tell whether `mv` will overwrite something.
-- Safe and caution commands need one keypress before they run, and destructive commands or commands with remaining lint errors require a typed "yes". Safe commands do not run without asking.
-- If you confirm an edit that lowers or keeps the same risk in `wf`, it runs on Enter; edits that introduce lint errors or raise the risk ask again under the policy.
+- Nothing runs without asking, safe commands included. Safe and caution commands take one keypress; destructive commands, and commands with lint errors left, take a typed "yes".
+- In `wf`, an edit that keeps or lowers the risk runs on Enter. An edit that raises the risk or adds lint errors asks again.
 - Private Cloud Compute cannot be used directly from a third-party binary: it needs a managed entitlement that only Apple's own tools have. windfall reaches it only through `fm serve`.
 - Commands you run from Ctrl-G are not added to personal history. windfall learns their exit status only for the outcome log, while it is on.
 - `wf ?` reads only what the terminal showed, and keeps it only inside windfall shell; a program that writes to a file or draws a full screen is not seen. Answers on long output take longer: about 7 s on a 200-line build log against about 3 s on one line, under load.
